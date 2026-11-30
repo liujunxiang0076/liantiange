@@ -107,3 +107,75 @@ body {
     gap: 16px;
   }
 }
+
+/* ---------- 动效关键帧（时长全部走变量，reduced-motion 由上面的统一开关归零） ---------- */
+
+/* A14 页面/区块淡入 120–150ms */
+@keyframes lt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* A5 切题：淡入 + 4px 上移（不做左右滑屏） */
+@keyframes lt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* A7 底部抽屉：translateY(100%) → 0，220ms cubic-bezier(0.32,0.72,0,1) */
+@keyframes lt-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* A11 结果页分数入场：淡入 + 6px 上移 300ms */
+@keyframes lt-score-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: lt-fade var(--dur-fade) ease-out both;
+}
+
+.rise-in {
+  animation: lt-rise var(--dur-fade) ease-out both;
+}
+
+.sheet-panel {
+  animation: lt-sheet-in var(--dur-slide) cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.score-in {
+  animation: lt-score-in 300ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-panel {
+    animation: none;
+  }
+  .rise-in,
+  .score-in {
+    animation: lt-fade 60ms ease-out both;
+  }
+}

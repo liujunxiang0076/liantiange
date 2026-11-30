@@ -1,0 +1,25 @@
+---
+/**
+ * 登录后布局：AppHeader + 内容区 + 底部安全留白。
+ * 正文统一加 .app-main（padding-bottom = 操作条 56px + 安全区 + 24px），永不遮挡内容（PRD M2）。
+ */
+import BaseLayout from './BaseLayout.astro';
+import AppHeader from '../components/AppHeader.astro';
+
+interface Props {
+  title: string;
+  /** 当前高亮的导航项：home | wrong | exam | me */
+  active?: 'home' | 'wrong' | 'exam' | 'me' | '';
+  /** 为 true 时不加 max-width（答题页三栏用满宽） */
+  wide?: boolean;
+}
+
+const { title, active = '', wide = false } = Astro.props;
+---
+
+<BaseLayout title={title} shell="app">
+  <AppHeader active={active} />
+  <main class:list={['app-main mx-auto w-full px-4', wide ? 'max-w-none' : 'max-w-page']}>
+    <slot />
+  </main>
+</BaseLayout>

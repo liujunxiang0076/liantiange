@@ -1,0 +1,14 @@
+---
+/**
+ * 空状态：一行灰字，不配插图（PRD 通用状态）。
+ */
+interface Props {
+  text?: string;
+  class?: string;
+}
+const { text, class: extra = '' } = Astro.props;
+---
+
+<p class:list={['py-6 text-center text-aux text-ink-2', extra]}>
+  <slot>{text}</slot>
+</p>

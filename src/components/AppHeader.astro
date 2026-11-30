@@ -1,0 +1,50 @@
+---
+/**
+ * 顶部导航（PRD 5.0）：
+ *   ≤768px：左站名 + 右「我的」（不做汉堡菜单，错题本/模拟考试从首页与「我的」进）
+ *   >768px：站名 + 错题本 / 模拟考试 / 我的
+ * 触控目标：所有链接命中区 ≥44px（用 min-h + 负 margin 补足，不撑高导航条）。
+ */
+interface Props {
+  active?: 'home' | 'wrong' | 'exam' | 'me' | '';
+}
+const { active = '' } = Astro.props;
+
+const nav = [
+  { href: '/wrong', label: '错题本', key: 'wrong', desktopOnly: true },
+  { href: '/exam', label: '模拟考试', key: 'exam', desktopOnly: true },
+  { href: '/me', label: '我的', key: 'me', desktopOnly: false },
+];
+---
+
+<header class="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
+  <div
+    class="mx-auto flex h-[52px] w-full max-w-page items-center justify-between pl-4 pr-2"
+    style="padding-top: var(--safe-t)"
+  >
+    <a
+      href="/"
+      class="flex min-h-[44px] items-center text-body font-semibold tracking-tight text-ink"
+      aria-current={active === 'home' ? 'page' : undefined}
+    >
+      练题阁
+    </a>
+    <nav class="flex items-center gap-2" aria-label="主导航">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'flex min-h-[44px] min-w-[44px] items-center justify-center rounded-control px-2 text-aux transition-colors duration-press',
+              item.desktopOnly ? 'hidden md:flex' : 'flex',
+              active === item.key ? 'text-brand' : 'text-ink-2 hover:text-ink',
+            ]}
+            aria-current={active === item.key ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,17 @@
+---
+/**
+ * 登录页布局：无导航，内容垂直居中偏上（避免被软键盘顶掉，PRD 5.1）。
+ */
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<BaseLayout title={title} shell="auth">
+  <main class="mx-auto flex min-h-[100dvh] w-full max-w-page flex-col items-center px-4 pt-8 pb-8">
+    <slot />
+  </main>
+</BaseLayout>

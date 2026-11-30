@@ -1,0 +1,52 @@
+---
+/**
+ * 科目卡（首页 SSR，零 JS）：题量 + 进度条 + 主按钮。
+ * 主按钮带 data-open-sheet，由 HomeDashboard island 用事件委托打开专项抽屉（不新增路由）。
+ */
+import type { SubjectWithCounts } from '../shared/types.ts';
+
+interface Props {
+  subject: SubjectWithCounts;
+}
+const { subject } = Astro.props;
+
+const total = subject.questionCount;
+const attempted = subject.attemptedCount;
+const percent = total > 0 ? Math.min(100, Math.round((attempted / total) * 100)) : 0;
+const started = attempted > 0;
+const accuracy = `${Math.round(subject.accuracy * 100)}%`;
+---
+
+<article class="rounded-card border border-line bg-white p-4">
+  <div class="flex items-baseline justify-between gap-2">
+    <h2 class="text-body font-semibold text-ink">{subject.name}</h2>
+    <span class="text-aux tabular-nums text-ink-2">{total} 题</span>
+  </div>
+
+  <div
+    class="mt-2 h-1 w-full overflow-hidden rounded-full bg-surface-2"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax={total}
+    aria-valuenow={attempted}
+    aria-label={`${subject.name} 已练 ${attempted} / ${total} 题`}
+  >
+    <div
+      class="h-full rounded-full bg-brand transition-[width] duration-count ease-out"
+      style={`width:${percent}%`}
+    >
+    </div>
+  </div>
+
+  <p class="mt-1 text-tiny text-ink-2">
+    {started ? `已练 ${attempted} 题 · 正确率 ${accuracy}` : '还没开始，先练 20 题试试'}
+  </p>
+
+  <button
+    type="button"
+    data-open-sheet={subject.id}
+    class="mt-4 flex h-[48px] w-full items-center justify-center rounded-control bg-brand text-body font-medium text-white transition-colors duration-press active:bg-brand-press"
+  >
+    {started ? '继续练习' : '开始练习'}
+  </button>
+</article>

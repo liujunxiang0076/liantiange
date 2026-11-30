@@ -1,0 +1,21 @@
+---
+/**
+ * 骨架块：尺寸受控（宽高与真实布局一致，避免注水后跳动）。
+ * 微光动画在 global.css 的 .skeleton::after，reduced-motion 下自动停。
+ */
+interface Props {
+  height?: string;
+  width?: string;
+  /** 圆角：默认 6px */
+  radius?: string;
+  class?: string;
+}
+const { height = '16px', width = '100%', radius = '6px', class: extra = '' } = Astro.props;
+---
+
+<div
+  class:list={['skeleton', extra]}
+  style={`height:${height};width:${width};border-radius:${radius}`}
+  aria-hidden="true"
+>
+</div>

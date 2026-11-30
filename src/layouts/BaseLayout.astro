@@ -1,0 +1,36 @@
+---
+/**
+ * 基础文档外壳：viewport-fit=cover（安全区）+ 全局样式 + 字体栈。
+ * 移动端优先：所有宽度自适应，正文不产生横向滚动（global.css 已 overflow-x:hidden）。
+ */
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** 登录页等不需要导航的页面传 false，仅影响 body 的 data 标记 */
+  shell?: 'app' | 'auth';
+}
+
+const {
+  title,
+  description = '练题阁 · 个人刷题：练 → 判 → 懂 → 复盘 → 模拟考',
+  shell = 'app',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body data-shell={shell}>
+    <slot />
+  </body>
+</html>

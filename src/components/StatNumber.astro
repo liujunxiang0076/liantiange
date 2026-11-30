@@ -1,0 +1,35 @@
+---
+/**
+ * 数字 + 标签（今日进度 / 统计复用）：数字大字、标签灰字。
+ */
+interface Props {
+  label: string;
+  value: string | number;
+  /** 数字字号：num（移动端 24px）/ numlg（桌面 34px） */
+  size?: 'num' | 'numlg';
+  /** 语义色：默认主文字色；wrong 用错误色仅限「错误次数」类小字，不要整块变红 */
+  tone?: 'default' | 'brand' | 'wrong';
+  /** 是否等宽数字（表格/进度对齐用） */
+  tabular?: boolean;
+  class?: string;
+}
+const {
+  label,
+  value,
+  size = 'num',
+  tone = 'default',
+  tabular = true,
+  class: extra = '',
+} = Astro.props;
+
+const toneClass =
+  tone === 'brand' ? 'text-brand' : tone === 'wrong' ? 'text-wrong' : 'text-ink';
+const sizeClass = size === 'numlg' ? 'text-numlg md:text-numlg' : 'text-num md:text-numlg';
+---
+
+<div class:list={['flex flex-col gap-1', extra]}>
+  <span class:list={[sizeClass, toneClass, 'font-semibold leading-none', tabular ? 'tabular-nums' : '']}>
+    {value}
+  </span>
+  <span class="text-tiny text-ink-2">{label}</span>
+</div>
