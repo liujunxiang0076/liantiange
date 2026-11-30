@@ -1,0 +1,3573 @@
+{
+  "subjectId": "english4",
+  "subjectName": "大学英语（4）",
+  "source": "english4.docx",
+  "generatedAt": "2026-11-30T09:44:41.315Z",
+  "counts": {
+    "cloze": 70,
+    "reading_judge": 35,
+    "reading_choice": 35,
+    "total": 140
+  },
+  "warnings": [],
+  "passages": [
+    {
+      "id": "en-cloze-01",
+      "subjectId": "english4",
+      "type": "cloze",
+      "title": "Close Encounters",
+      "content": "These days, you can find love in all kinds of places. We talked to four couples from around the world who met their partner in a memorable way.\n\nTammy\n\nI was very sceptical about meeting people ____1____ the Internet. But one day I was ____2____ the net and decided to go into a chat room. It was quite boring until a guy ____3____ Brad came in. We chatted for a long time and then ____4____ photos. It was difficult because we were both going out with someone at the time and we were living in ____5____ states, but eventually we arranged to meet. And now we’re together!\n\nAlbert\n\nI live in an old people’s home and I really thought I was ____6____ old to meet anybody special. I wasn’t looking ____7____ love, but I suppose I needed a friend. One day, I was ____8____ the newspaper in the garden when Joyce came over to have a chat. We talked and talked, day after day, and we became very ____9____. Now, we do everything together. I have one regret – that I didn’t ____10____ Joyce years ago!",
+      "sourceNote": "From: U2L2 P23",
+      "source": "english4.docx",
+      "sortOrder": 1,
+      "questionCount": 10
+    },
+    {
+      "id": "en-cloze-02",
+      "subjectId": "english4",
+      "type": "cloze",
+      "title": "Close Encounters",
+      "content": "These days, you can find love in all kinds of places. We talked to four couples from around the world who met their partner in a memorable way.\n\nPetra\n\nIt ____1____ one night at our local nightclub. I was dancing, and suddenly I ____2____ the feeling that someone was watching me. I looked around and saw a boy on the other side of the room staring at me. I ____3____ to be brave and walked over to him. Hans was very shy but we had a drink and started talking. We just clicked and we quickly became friends.\n\nRicardo\n\nIt was New Year’s Eve and I ___4____ some people around to my house to celebrate. I planned a quiet party but my friends brought other friends and by twelve o’clock there were lots of people. I was ____5____ some drinks in the kitchen when I noticed this woman on her ____6____. She didn’t seem to know anybody, so I ____7____ over to her and ____8____ myself. She said, “So you’re not Antonio, then?!” She was at the wrong party– she had made a____9____ with the address! I asked her to stay and we got on really ____10____…and now we’re together.",
+      "sourceNote": "From: U2L2 P23",
+      "source": "english4.docx",
+      "sortOrder": 2,
+      "questionCount": 10
+    },
+    {
+      "id": "en-cloze-03",
+      "subjectId": "english4",
+      "type": "cloze",
+      "title": "15 months that can change your life",
+      "content": "Teachers and students agree – a gap year is a unique experience that can ____1____ your life forever. Gap years usually____2____when a student leaves schools in June and last ____3____ they start higher education in October of the following year. Prince William’s decision to have a gap year in Patagonia was typical of ____4____ people in the UK – they take a____5____ from studying and see some of the world ____6____ going on to university or____7____. It’s ____8____ opportunity to enjoy a bit of adventure, travel, maybe ____9____ some work experience or spend some time ____10____ other people.",
+      "sourceNote": "From: U5L3 P73",
+      "source": "english4.docx",
+      "sortOrder": 3,
+      "questionCount": 10
+    },
+    {
+      "id": "en-cloze-04",
+      "subjectId": "english4",
+      "type": "cloze",
+      "title": "Paparazzi Pirate: Blog 139",
+      "content": "I had just woken up when I ____1____a call from Pepe at La Gaviota restaurant. He told me that some big names were coming for lunch. I left my house as soon as I had phoned my editor to check what shots he wanted. I arrived at 11 am and ____2____ behind the bushes with my camera.\n\nI had been there ____3____ about two hours before an interesting car arrived. I saw George Clooney and his new girlfriend get out.____4____, I couldn’t get a good photo. Then, suddenly, I realised that they were going to the back door of the restaurant. I got on my motorbike and____5____their limousine. This time, I took a ____6____ shot of Clooney; he even smiled at me! I put the film in my pocket.\n\nJust then Clooney’s bodyguard saw me. He wanted the film. We fought and I just managed to ____7____. I rushed to the office on my bike, but when I arrived andsearched____8____ the film, I realised that it had ____9____out of my pocket during the fight. I felt really ____10____!",
+      "sourceNote": "From: U8L2 P119",
+      "source": "english4.docx",
+      "sortOrder": 4,
+      "questionCount": 10
+    },
+    {
+      "id": "en-cloze-05",
+      "subjectId": "english4",
+      "type": "cloze",
+      "title": "THE YOUNG AND ANGRY: in their own words",
+      "content": "A Tree Dweller\n\nNoah Rose, 29, is living in a tree house to protest about a new road ____1____ the local council is planning to build.\n\n“Sometimes you can get a bit bored of ____2____ in a tree house. I mean, you don’t have any of the basic things that you’re used to. I’m here because I really feel that this road should not be ____3____. It will just add to pollution and ____4____ some beautiful countryside. I know we’ll succeed ____5____ the end– I’m sure we can beat the Department of Transport. Who needs more roads anyway?”\n\nA Squatter\n\nNancy Barrett, 23, lives in a squat in New Cross Road. The police want to evict her and other squatters from the houses in the area.\n\n“We have tied ourselves ____6____ the house, so the police can’t move us out. They’ve got no right. This house has been empty ____7____ years and nobody owns it. We live here peacefully and don’t do any ____8____ to anyone. We don’t believe ____9____ capitalism or consumerism, and that’s why this protest is important. A home is a home and you shouldn’t have to be grateful to the banks for that. ____10____happens, I know we’ll have to leave in the end. It’s depressing but that’s how it is – the police always win.”",
+      "sourceNote": "From: U12L2 P180",
+      "source": "english4.docx",
+      "sortOrder": 5,
+      "questionCount": 10
+    },
+    {
+      "id": "en-cloze-06",
+      "subjectId": "english4",
+      "type": "cloze",
+      "title": "2050 – A Day in the Life of Citizen KYZ606 and his Pet Computer Daniel",
+      "content": "Friday\n\n8:00 When I wake up, my pet computer, Daniel, smiles at me and says “Good morning”. He makes me a coffee and chooses my “look” for the day.\n\n9:00 At the office again. I want sunshine today so Daniel changes the lighting and air conditioning to create a ____1____day. It’s great here, because I don’t have to think – the computers do everything. While Daniel organizes my schedule, I talk to friends ____2____my mobile videophone.\n\n11:30 At the gym. My computer knows exactly ____3____I need to do. I don’t like doing so ____4____exercise, but Daniel says I’ll have a heart attack at the age of 53 if I don’t.\n\n13:00 Lunch in the office restaurant. We press some ____5____on the food-ordering machine, and the pills arrive quickly through a hole in the table. Everything tastes really good today.\n\n13:30 Back in the office, there’s nothing to do so I take a ____6____. Daniel will wake me up when I’ve had enough sleep.\n\n16:00 Daniel has woken me up, but there’s no work to do so I do a bit of ____7____online. I love shopping. Daniel helps me find a shirt that will look good at the party tonight. He really knows what I like.\n\n19:00 Back at home, I watch a football match, although it’s not very exciting ____8____Daniel tells me the result before the end. He does that with films as well – I get really annoyed with him.\n\n21:00 Party in full swing. As soon as I arrive, Daniel chooses me a partner ____9____will be compatible. She seems very nice. I order another whisky and a red warning light goes on – I am drinking too much again!\n\n23:00 Time ____10____bed. Daniel prepares my pyjamas and my dreams for the night. I think I would prefer to dream on my own, but anyway… It’s been a good day… I think!",
+      "sourceNote": "From: U12L3 P184",
+      "source": "english4.docx",
+      "sortOrder": 6,
+      "questionCount": 10
+    },
+    {
+      "id": "en-cloze-07",
+      "subjectId": "english4",
+      "type": "cloze",
+      "title": "London: Melting Pot of Cultures",
+      "content": "A  China\n\nChinese people first came to Britain ____1____ 1885. The first arrivals were mostly seamen ____2____ worked on steamships. In the 1950s, many Chinese people settled in the central Soho area of London. This area is ____3____ Chinatown. Here, you can experience a taste of China by ____4____ in London’s best Chinese ____5____ and shopping for Chinese vegetables, herbal medicines and gifts.\n\nB  The Caribbean\n\nDuring the 1950s, people from the Caribbean islands ____6____ in London to start a new life. Their reggae music, steel drums and culture ____7____ all now part of the capital’s atmosphere, especially during the Notting Hill Carnival, Europe’s ____8____ and most vibrant street party. When does it ____9____ place? You can catch it every year at the end of August. One of the ____10____ of the Caribbean community is in Brixton, in the south of London.",
+      "sourceNote": "From: U1L2 P10",
+      "source": "english4.docx",
+      "sortOrder": 7,
+      "questionCount": 10
+    },
+    {
+      "id": "en-rjudge-01",
+      "subjectId": "english4",
+      "type": "reading_judge",
+      "title": "Profiles",
+      "content": "Carolina\n\nHi, I’m Carolina and I’m 21 years old. I live in Berlin, but I was born in the south of Italy. We moved here from Italy when I was 14 because of my father’s work. I’m half German, half Italian. I started working in the family business a few years ago – we have a jeweller’s shop. I work in the shop every afternoon except Sundays, but it’s a bit boring. The city is OK but I never have time to enjoy it – everything is so hectic. I often miss Italy.\n\nRashid\n\nMy name’s Rashid. I’m 24 and I live in London. I’m Indian, but I was born here in the UK. My parents came here from Bombay (we call it Mumbai now) at the end of the 1960s. London’s a great place to be for me because I study architecture and there are lots of interesting buildings around. Every day I see something new. I don’t want to live anywhere else.\n\nLinda\n\nMy name’s Linda. I’m 25 and live in a small town outside Vancouver. My mother is Spanish and my father comes from Lagos in Nigeria. We speak English, French and Spanish at home. I work as a teacher in the local school. It’s a great job but very tiring because I get up very early every morning. Before, I worked as a secretary – I didn’t like it at all! I really like the town I live in, although it’s very cold in winter. Cities like Vancouver are just too big for me.",
+      "sourceNote": "From: U1L1 P6",
+      "source": "english4.docx",
+      "sortOrder": 8,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rjudge-02",
+      "subjectId": "english4",
+      "type": "reading_judge",
+      "title": "Rat race rebels",
+      "content": "Most of us are trapped in a nine-to-five office routine and many of us would like to escape. We interviewed three people who have said “No!” to this rat race…\n\nFiona\n\nAfter university, I was on the dole for a few months. I didn’t have any money, so I was really pleased to get an office job… but it was very boring! I gave it up and went to do voluntary work for the VSO – Voluntary Service Overseas – in Rwanda. I teach old people and children to read and write. It’s not the most comfortable of jobs but it’s great to be doing something of real use for once.\n\nAndy\n\nI used to be a freelance news journalist. It was very stressful and I had to travel a lot. I applied for loads of other jobs with no success, so I started to think about my real interest – football! Now, I work from home and write football articles for press agencies around the world. It’s a full-time job but I have much more free time. I’m my own boss and I can get up when I want!\n\nEmma\n\nI used to be a teacher and I worked 40 hours a week. Then, I saw the movie American Beauty and thought I could change my life too! I did a course in acupuncture and shiatsu massage. I took four years to get qualified but now I have set up my own business. Shiatsu is very popular these days because people are so stressed and you can earn quite good money.",
+      "sourceNote": "From: U3L3 P42",
+      "source": "english4.docx",
+      "sortOrder": 9,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rjudge-03",
+      "subjectId": "english4",
+      "type": "reading_judge",
+      "title": "Your Weekend in Lisbon with Sunshine Tours",
+      "content": "Congratulations on booking your holiday with Sunshine Tours!!Here’s your travel itinerary for the long weekend.\n\nTHURSDAY 18th June\n\nA Sunshine Tours rep will meet you at Lisbon airport and a coach will take you to your hotel.\n\nFRIDAY 19th June\n\nIn the morning，we will take one of the city’s famous yellow trams up to the Castelo de São Jorge, with fabulous views over the city. The afternoon is free for you to explore the Baixa district with its interesting shops and cafés. In the evening, we will go to the Bairro Alto area for dinner and to hear the wonderfully melancholy fado music.\n\nSATURDAY 20th June\n\nA day of contrasts. In the morning, a trip to the oldest neighbourhood, Alfama. Its little cobbled streets are charming but it is also one of the poorest parts of the city. We will have lunch in the central Praça do Comércio and then take the metro to the modern Parque das Nações — the site of the Expo, which has some stunning architecture. In the evening, you are free to enjoy whatever part of the city you wish.\n\nSUNDAY 21st June\n\nA coach will take us out of the city to visit Sintra, summer residence of the kings of Portugal. Here, we will see the breathtaking Palácio Nacional and walk around Sintra’s beautiful woods and parks. On our way back, we will stop at Cascais, just half an hour from the capital. This is a real Portuguese beach resort, full of local people and crammed with restaurants, beach cafés and discos. After a relaxing dinner on the beach, the coach will take us back to the hotel. Our return flight leaves early on Monday morning.",
+      "sourceNote": "From: U5L2 P71",
+      "source": "english4.docx",
+      "sortOrder": 10,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rjudge-04",
+      "subjectId": "english4",
+      "type": "reading_judge",
+      "title": "Chocoholics",
+      "content": "Everybody loves chocolate. A cup of cocoa before going to bed or a Mars bar on the bus – the British are obsessed with it. The average Briton eats 10kg of chocolate a year. Women eat far more chocolate than men, an amazing 67% of total chocolate consumption. And the most popular snack is KitKat – fifty are eaten every second in the UK.\n\nChocoholics are people with a chocolate obsession. But are they addicts? Not according to recent research. This shows that chocolate is not as addictive as coffee – in fact，there is no proof that chocolate creates addiction at all. And it’s a lot better for you than we thought. Some scientists say that it releases the same chemicals that your body produces when you are in love. Now that can’t be a bad thing!\n\nSome more good news – it doesn’t raise your cholesterol level or give you acne, as people believe, and it can even be good for your teeth! It does, however, contain caffeine and is bad if you get headaches. So the least sensible time to eat it is at night.\n\nThe British love chocolate but they are not as obsessed as the Swiss. The Swiss are officially the world’ greatest chocolate eaters – but then Swiss chocolate is the best!",
+      "sourceNote": "From: U6L2 P85",
+      "source": "english4.docx",
+      "sortOrder": 11,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rjudge-05",
+      "subjectId": "english4",
+      "type": "reading_judge",
+      "title": "Found Safe and Sound",
+      "content": "The monkey who escaped from Bristol Zoo last weekend was discovered by school children yesterday. Police say that the animal, who was found in a school playground, was fine but a little hungry. The zoo admitted that it needed to improve its security.\n\nDiscovered…Naked and Drunk\n\nHollywood resident Helen Hicks was stopped by police early on Sunday morning after dancing around her neighbourhood with no clothes on. Hicks has drunk half a bottle of vodka after an argument with her rock guitarist boyfriend Johnny Hedges. A friend says that Ms Hicks was suffering depression.\n\nHospitalised\n\nLion tamer Sergei Ivanov was seriously injured by his lion, Sheba, during last night’s performance of the Moscow Circus. Ivanov has worked in the circus for over 25 years. He was taken to Springfields General Hospital last night. Doctors say that he is lucky to be alive.\n\nCaught on Camera\n\nSuper-rich male model Justin Orlando’s love affair with British pop singer Ross Curtis was exposed this week. The two men were photographed together in a London restaurant. Orlando, who has never tried to hide his sexuality, said that he was very happy with his new partner.",
+      "sourceNote": "From: U8L3 P121",
+      "source": "english4.docx",
+      "sortOrder": 12,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rjudge-06",
+      "subjectId": "english4",
+      "type": "reading_judge",
+      "title": "Digital Natives",
+      "content": "David is not very comfortable with new technology and he does not have many gadgets. Lucy loves new technology. She owns a games console, an MP3 player, and a mobile phone with a built-in digital camera. David is a teacher. Lucy is his student.\n\nLike Lucy, many children grow up using computers almost every day and often know more about technology than adults. Educator Marc Prensky calls children like Lucy “digital natives”. Digital natives can quickly learn how to use new gadgets and new software, while non-digital natives spend a lot of time reading manuals and worrying about computer viruses. In fact, many parents try to save time by asking their children to teach them how to use new technology!\n\nThe divide between digital natives and non-digital natives can cause problems at school because students and teachers grow up with very different ideas about technology. Many teachers think that playing computer games is a waste of time and that technology has made children unable to concentrate. However, many students think their classes are slow and boring, and want to use computers to study.\n\nPrensky believes that digital natives have learned a lot from technology, but that they learn things in a different way. For example, reading a website is different from reading a book, so digital natives are good at finding the information they need and choosing what they want to read. So perhaps teachers need to change the way they teach and use more technology in class – because the number of digital natives will keep increasing!",
+      "sourceNote": "From: U9L1 P132",
+      "source": "english4.docx",
+      "sortOrder": 13,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rjudge-07",
+      "subjectId": "english4",
+      "type": "reading_judge",
+      "title": "Spanglish",
+      "content": "In which city can you read signs like “Aparca your car aquí” or “Cuidado con los pickpockets”? Travelguide investigates.\n\n1.2 million Hispanics live in the Big Apple and one in five New Yorkers speaks Spanish at home. In the last ten years, the Hispanic population has grown by 400 000. This reflects the enormous increase in the Hispanic population in the States. There are now 42 million Hispanics resident in the USA, representing 15% of the total population.\n\nThere is a new language, SPANGLISH – a strange mixture of Spanish and English – which is invading the city. The New York Times recently said that it had become the city’s third official language. Its use is colloquial and often limited to short sentences and signs. Many New Yorkers now wear socketines on their feet, drop something on the carpeta, shop for grocerias and have cornfley (“cornflakes”) for breakfast.\n\nNorma Rodríguez, a 45-year-old Cuban living in Washington Heights, says it forms a part of her life now: “Sometimes, you don’t realize that you’re mixing the two languages. You just hear them both all the time and find that you’re inventing new words.” Other people, however, are fighting against this new street language. Businessman Juan Cortés sees it as a sign that the Spanish language is being destroyed. “It’s difficult, but I try not to speak it – it feels vulgar to me.”\n\nMeanwhile, a surprising number of academics have spoken in favour of Spanglish. José María Ruiz, from NY State University, even runs courses in Spanglish and has written a dictionary. “It is a dialogue between two languages and cultures. We have to accept that languages change and evolve. The only languages that never change are dead ones.”",
+      "sourceNote": "From: U10L2 P153",
+      "source": "english4.docx",
+      "sortOrder": 14,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rchoice-01",
+      "subjectId": "english4",
+      "type": "reading_choice",
+      "title": "London: Melting Pot of Cultures",
+      "content": "Did you know that London is one of the most multicultural cities in the world? Here, there are about 300 different cultures living side by side. Forget tea and sandwiches, now it is more common for a Londoner to drink cappuccino for breakfast, and eat Thai food for lunch in the local pub. Let’s see how life has changed in Britain’s capital.\n\nA  India\n\nMost people from India arrived in London in the 1950s and 60s. Now there is a strong Asian presence here – in the shops, markets and, of course, the restaurants. In fact, curry is Britain’s favorite takeaway meal. A typical family has a curry every two weeks, either delivered or bought ready-made from the supermarket. Indian people live all over London. Southall, in the far west of the city, is one of many places well known for its Indian culture.\n\nB  Poland\n\nThis community represents more than 1% of the UK’s total population and is growing rapidly. In London, many Polish people live in the Hammersmith area, in the west of the city. Here, there are several Catholic churches, and delicatessens which sell the country’s specialities such as beetroot soup (barszcz) or Polish cakes and snacks. Were they right to come? Young Poles say they can easily earn three times as much money here as at home, where unemployment remains high.\n\nC  West Africa\n\nWest Africans – mainly from Ghana and Nigeria – have brought a wealth of languages, music and culture to the British capital. Many London markets sell their traditional foods like yams and different types of rice. A lot of Nigerians live in the south-east London area, in suburbs like Deptford.",
+      "sourceNote": "From: U1L2 P10",
+      "source": "english4.docx",
+      "sortOrder": 15,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rchoice-02",
+      "subjectId": "english4",
+      "type": "reading_choice",
+      "title": "Clothes of champions",
+      "content": "NIKE\n\nThe history\n\nNike started business in the sixties when its founders Phil Knight and Bill Bowerman met at the University of Oregon. In the mid-eighties, their success grew when famous sportsmen such as basketball king Michael Jordan wore Nike gear. In 1987, they launched the Nike Air range and a year later the famous “Just do it” slogan. Nike now sell more sports clothes and equipment than any other company.\n\nThe logo\n\nThe Nike logo is called the “Swoosh”. It represents the wing of Nike, the Ancient Greek goddess of victory. Caroline Davidson created it in 1971. She earned only $35 for her design. The first shoe with this logo came out in 1972 and now it is everywhere.\n\nThe stars\n\nOther famous sports stars who have worn the Nike logo include the Brazilian footballer Ronaldo, the American golfer Tiger Woods and the British marathon runner Paula Radcliffe.\n\nUMBRO\n\nThe history\n\nHarold C Humphreys left school at the age of 13, and in 1920 started a small workshop in the north-east of England. Over the years this little enterprise expanded, and in 1924 Umbro (Humphreys Brothers) was founded. Since then, Umbro has had links with some of the world’s greatest football clubs, teams and players. In the 1966 World Cup, 15 out of the 16 teams, including the winners, England, wore Umbro shirts.\n\nThe logo\n\nThe famous “double diamond” logo has not changed in half a century. Indeed, between 1954 and 1994 Brazil won four World Cups wearing this famous design.\n\nThe stars\n\nNowadays, the most well-known stars who wear Umbro are John Terry and Michael Owen, along with members of England’s national football squad. Umbro currently make shirts for more than 30 national football teams.",
+      "sourceNote": "From: U4L2 P56",
+      "source": "english4.docx",
+      "sortOrder": 16,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rchoice-03",
+      "subjectId": "english4",
+      "type": "reading_choice",
+      "title": "THORPEDO!",
+      "content": "Ian Thorpe was born in Paddington, Australia on 13th October 1982. His father, Ken, always wanted him to be a cricketer. But when Ian overcame a childhood allergy to chlorine, his only dream was to join his sister Christine in the pool.\n\nIt’s easy to see why. His 1.95 metres, 96 kilos and size 54 feet give him an awesome presence in the water. It was his feet which brought him his first nickname, “Flipper”. He swims so fast that he seems to fly through the water. So how did it all start?\n\nThorpe made his first appearance in international competition at the age of 14. His greatest feat came only three years later when he won three gold medals at the 2000 Sydney Olympic Games. His success and popularity have done much to raise the profile of the sport.\n\nAustralia is a nation of water babies. 85% of its population live within 30 miles of the beach and its swimmers enjoy a pin-up status similar to footballers like David Beckham in the UK. In fact, for a time, Thorpe was Australia’s number one national hero. There were special Australian stamps to celebrate his victories in the Olympics. Now, there is even a fragrance called “Ian Thorpe for Men” and a range of men’s underwear.\n\nBut in spite of this superstar status, Ian has a friendly relationship with the media. He is happy to discuss his love of philosophy, grunge music, Japanese food, computer games and Armani clothes.  However, not all media work is light-hearted. Since his retirement from professional swimming in 2006, he has founded his own charity called “Fountain for Youth”. This organisation fights to bring positive changes to children’s lives by improving health and education, especially for Aboriginal communities in Australia.",
+      "sourceNote": "From: U4L3 P60",
+      "source": "english4.docx",
+      "sortOrder": 17,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rchoice-04",
+      "subjectId": "english4",
+      "type": "reading_choice",
+      "title": "McDonald’s",
+      "content": "The hamburger was invented in 1889, and the first McDonald’s opened in 1948 in San Bernadino, California. Now a new McDonald’s restaurant opens every eight hours somewhere in the world. The restaurant chain serves about 45 million customers every day. The corporation’s yellow M is recognized by people all over the world as a symbol of dynamism, happiness and, above all, America. The busiest restaurant, however, is in Moscow.\n\nCoca-Cola\n\nCoca-Cola is the most successful product in history and today it is sold in 185 countries. The drink was invented in 1886 by pharmacist John Pemberton in Atlanta, Georgia, while he was trying to stop his addiction to morphine. It is estimated that 200 million cans or bottles of coke are sold every 24 hours. 80% of Coca-Cola’s profits now come from outside the United States.\n\nNokia\n\nIronically, the Nokia Corporation started life as a paper manufacturer – the original form of communication. Nearly 150 years later, this Finnish company is the world’s largest mobile phone producer and accounts for more than a quarter of Finland’s total economy. Nokia was the pioneer of mobile phone communication. In fact, the first text message was sent by the mayor of Helsinki on a Nokia mobile in 1991.\n\nLevi’s\n\nLevi Strauss & Co. was founded in 1853 and 20 years later they produced their first pair of jeans. The trousers were designed as tough, long-lasting work clothes for the worker of San Francisco. In the 1960s, blue jeans became very popular and since then they have never gone out of fashion. It is estimated that Levi Strauss & Co. now make approximately 2% of the world’s clothes.",
+      "sourceNote": "From: U7L2 P104",
+      "source": "english4.docx",
+      "sortOrder": 18,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rchoice-05",
+      "subjectId": "english4",
+      "type": "reading_choice",
+      "title": "HELEN HICKS ARRESTED",
+      "content": "HOLLYWOOD. 36-year-old multi-millionairess divorcee Helen Hicks was arrested early on Sunday morning by Los Angeles police after she had walked around her neighbourhood drunk and completely naked.\n\nHelen is the close friend of a number of Hollywood stars. She had spent the night with her rock guitarist boyfriend Johnny Hedges at her home. The house is in Somerset Gardens Paradise, one of the most exclusive neighbourhoods in Hollywood.\n\nNeighbours say that at about 1 a.m. they heard people shouting inside the house. Then Ms Hicks ran out of the house wearing only her nightclothes. “She was really drunk. She couldn’t even walk in a straight line,” said neighbour Dorothy Sánchez. “I saw her walking down the road in a terrible state and then she started taking off her nightdress. I was so embarrassed!”\n\nAt around 1:45 a.m., a Los Angeles police car picked up Ms Hicks. She was taken to Mount Pleasant police station where she gave evidence and was charged with indecent exposure. At about 5 am she was allowed to go home.\n\n“I had drunk too much and I didn’t know what I was doing. I have been very depressed recently,” said Ms Hicks in the morning. She admitted that she had a terrible hangover.",
+      "sourceNote": "From: U8L3 P125",
+      "source": "english4.docx",
+      "sortOrder": 19,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rchoice-06",
+      "subjectId": "english4",
+      "type": "reading_choice",
+      "title": "Languages in Danger!",
+      "content": "There are over 6 000 languages in the world today, but experts have published a study which predicts that more than half of these will become extinct within the next hundred years. They give three main reasons why these languages are in danger.\n\nOne reason is invasion. Countries take over other areas where people speak a different language. This means that the people need to start speaking the language of their new rulers.\n\nAnother reason is migration. This could be because of war, disaster or the search for work. When they move to a new country, these people need to learn the local language.\n\nBecause so many people speak these languages, they have become the major global languages in business, films, music, and the internet. This means that even more people want to learn them and, as a result, they become even more dominant. English, for example, is now spoken as a first or additional language by over 1 billion people – nearly a sixth of the world’s population.\n\nThis dominance clearly causes smaller languages to die out. Some people think that this is a good thing. They say that communication will be easier, cheaper and quicker. Others believe we should protect endangered languages. These people believe that when a language dies, many of the traditions of the speakers are lost too. They argue that we can use the language to learn a lot about the history and culture of the people that speak it.",
+      "sourceNote": "From: U10L3 P155",
+      "source": "english4.docx",
+      "sortOrder": 20,
+      "questionCount": 5
+    },
+    {
+      "id": "en-rchoice-07",
+      "subjectId": "english4",
+      "type": "reading_choice",
+      "title": "Cars – curse or craze?",
+      "content": "Johnny Watson, 30\n\nIt is easy to criticize cars – they cause pollution and accidents, and so on. But what are alternatives? Nobody wants to travel in a slow, smelly old bus when you can relax in the comfort of your own car. In most countries, the public transport system is inadequate, expensive and inefficient – and anyway, cities today are designed to meet drivers’ needs, with fast roads and car parks everywhere. The car industry also provides thousands of jobs. Roads are getting safer and more efficient every year, and cars are causing less pollution because of lead-free petrol and other technological improvement. What’s the problem?\n\nAmanda Rees, 33\n\nI am much happier now that I don’t have my car. I used to spend an hour stuck in a traffic jam each morning and that made me angry and irritable for the rest of the day. I was so stressed! The worst thing about cars, though, is the number of accidents. Did you know that somebody dies in a road accident in Britain every two and a half hours? Another thing I hate is the way that road building is destroying the countryside. Finally, I would love to live without that constant traffic noise coming through the window. In fact, I think it’s the noise that bothers me most.",
+      "sourceNote": "From: U12L1 P178",
+      "source": "english4.docx",
+      "sortOrder": 21,
+      "questionCount": 5
+    }
+  ],
+  "questions": [
+    {
+      "id": "en-cloze-01-q01",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "I was very sceptical about meeting people ____1____ the Internet.",
+      "options": [
+        {
+          "key": "A",
+          "text": "on"
+        },
+        {
+          "key": "B",
+          "text": "in"
+        },
+        {
+          "key": "C",
+          "text": "through"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 284
+    },
+    {
+      "id": "en-rjudge-01-q01",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-01",
+      "subjectId": "english4",
+      "stem": "Everybody’s parents have different nationalities.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 285
+    },
+    {
+      "id": "en-rchoice-01-q01",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-01",
+      "subjectId": "english4",
+      "stem": "When did most people from India arrive in London?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The 1950s and 60s."
+        },
+        {
+          "key": "B",
+          "text": "The 1950s."
+        },
+        {
+          "key": "C",
+          "text": "The 1960s."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 286
+    },
+    {
+      "id": "en-cloze-01-q02",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "But one day I was ____2____ the net and decided to go into a chat room.",
+      "options": [
+        {
+          "key": "A",
+          "text": "surf"
+        },
+        {
+          "key": "B",
+          "text": "surfed"
+        },
+        {
+          "key": "C",
+          "text": "surfing"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 287
+    },
+    {
+      "id": "en-rjudge-01-q02",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-01",
+      "subjectId": "english4",
+      "stem": "Everybody likes cities.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 288
+    },
+    {
+      "id": "en-rchoice-01-q02",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-01",
+      "subjectId": "english4",
+      "stem": "How often does a typical family have a curry?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Two times."
+        },
+        {
+          "key": "B",
+          "text": "Every two weeks."
+        },
+        {
+          "key": "C",
+          "text": "Two weeks."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 289
+    },
+    {
+      "id": "en-cloze-01-q03",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "It was quite boring until a guy ____3____ Brad came in.",
+      "options": [
+        {
+          "key": "A",
+          "text": "call"
+        },
+        {
+          "key": "B",
+          "text": "called"
+        },
+        {
+          "key": "C",
+          "text": "calling"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 290
+    },
+    {
+      "id": "en-rjudge-01-q03",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-01",
+      "subjectId": "english4",
+      "stem": "Linda likes her job.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 291
+    },
+    {
+      "id": "en-rchoice-01-q03",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-01",
+      "subjectId": "english4",
+      "stem": "Where do many Polish people live?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The east of the city."
+        },
+        {
+          "key": "B",
+          "text": "Catholic churches."
+        },
+        {
+          "key": "C",
+          "text": "The Hammersmith area."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 292
+    },
+    {
+      "id": "en-cloze-01-q04",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "We chatted for a long time and then ____4____ photos.",
+      "options": [
+        {
+          "key": "A",
+          "text": "exchanged"
+        },
+        {
+          "key": "B",
+          "text": "charged"
+        },
+        {
+          "key": "C",
+          "text": "changed"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 293
+    },
+    {
+      "id": "en-rjudge-01-q04",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-01",
+      "subjectId": "english4",
+      "stem": "Carolina is the most positive about her city.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 294
+    },
+    {
+      "id": "en-rchoice-01-q04",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-01",
+      "subjectId": "english4",
+      "stem": "Why do Polish people come to London?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They can earn three times as much money in the UK."
+        },
+        {
+          "key": "B",
+          "text": "Unemployment remains high in the UK."
+        },
+        {
+          "key": "C",
+          "text": "They are growing rapidly."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 295
+    },
+    {
+      "id": "en-cloze-01-q05",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "It was difficult because we were both going out with someone at the time and we were living in ____5____ states, but eventually we arranged to meet.",
+      "options": [
+        {
+          "key": "A",
+          "text": "the same"
+        },
+        {
+          "key": "B",
+          "text": "other"
+        },
+        {
+          "key": "C",
+          "text": "different"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 296
+    },
+    {
+      "id": "en-rjudge-01-q05",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-01",
+      "subjectId": "english4",
+      "stem": "Rashid was born in Bombay.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 297
+    },
+    {
+      "id": "en-rchoice-01-q05",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-01",
+      "subjectId": "english4",
+      "stem": "What kind of traditional West Africa foods do markets sell?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ghana and Nigeria."
+        },
+        {
+          "key": "B",
+          "text": "Languages, music and culture."
+        },
+        {
+          "key": "C",
+          "text": "Yams and different types of rice."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 298
+    },
+    {
+      "id": "en-cloze-01-q06",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "I live in an old people’s home and I really thought I was ____6____ old to meet anybody special.",
+      "options": [
+        {
+          "key": "A",
+          "text": "so"
+        },
+        {
+          "key": "B",
+          "text": "too"
+        },
+        {
+          "key": "C",
+          "text": "very"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 299
+    },
+    {
+      "id": "en-cloze-01-q07",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "I wasn’t looking ____7____ love, but I suppose I needed a friend.",
+      "options": [
+        {
+          "key": "A",
+          "text": "at"
+        },
+        {
+          "key": "B",
+          "text": "for"
+        },
+        {
+          "key": "C",
+          "text": "after"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 300
+    },
+    {
+      "id": "en-cloze-01-q08",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "One day, I was ____8____ the newspaper in the garden when Joyce came over to have a chat.",
+      "options": [
+        {
+          "key": "A",
+          "text": "reading"
+        },
+        {
+          "key": "B",
+          "text": "making"
+        },
+        {
+          "key": "C",
+          "text": "writing"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 301
+    },
+    {
+      "id": "en-cloze-01-q09",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "We talked and talked, day after day, and we became very ____9____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "sleepy"
+        },
+        {
+          "key": "B",
+          "text": "tired"
+        },
+        {
+          "key": "C",
+          "text": "close"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 302
+    },
+    {
+      "id": "en-cloze-01-q10",
+      "type": "cloze",
+      "passageId": "en-cloze-01",
+      "subjectId": "english4",
+      "stem": "I have one regret – that I didn’t ____10____ Joyce years ago!",
+      "options": [
+        {
+          "key": "A",
+          "text": "meet"
+        },
+        {
+          "key": "B",
+          "text": "love"
+        },
+        {
+          "key": "C",
+          "text": "marry"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 303
+    },
+    {
+      "id": "en-cloze-02-q01",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "It ____1____ one night at our local nightclub.",
+      "options": [
+        {
+          "key": "A",
+          "text": "came"
+        },
+        {
+          "key": "B",
+          "text": "happened"
+        },
+        {
+          "key": "C",
+          "text": "went"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 304
+    },
+    {
+      "id": "en-rjudge-02-q01",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-02",
+      "subjectId": "english4",
+      "stem": "Fiona didn’t have a job for a while.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 305
+    },
+    {
+      "id": "en-rchoice-02-q01",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-02",
+      "subjectId": "english4",
+      "stem": "When did Nike start its business?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In the sixties."
+        },
+        {
+          "key": "B",
+          "text": "In the mid-eighties."
+        },
+        {
+          "key": "C",
+          "text": "In 1987."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 306
+    },
+    {
+      "id": "en-cloze-02-q02",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "I was dancing, and suddenly I ____2____ the feeling that someone was watching me.",
+      "options": [
+        {
+          "key": "A",
+          "text": "had"
+        },
+        {
+          "key": "B",
+          "text": "felt"
+        },
+        {
+          "key": "C",
+          "text": "sensed"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 307
+    },
+    {
+      "id": "en-rjudge-02-q02",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-02",
+      "subjectId": "english4",
+      "stem": "Andy has turned an interest into a profession.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 308
+    },
+    {
+      "id": "en-rchoice-02-q02",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-02",
+      "subjectId": "english4",
+      "stem": "When was Umbro founded?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In 1920."
+        },
+        {
+          "key": "B",
+          "text": "In 1924."
+        },
+        {
+          "key": "C",
+          "text": "In 1966."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 309
+    },
+    {
+      "id": "en-cloze-02-q03",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "I ____3____ to be brave and walked over to him.",
+      "options": [
+        {
+          "key": "A",
+          "text": "told"
+        },
+        {
+          "key": "B",
+          "text": "liked"
+        },
+        {
+          "key": "C",
+          "text": "decided"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 310
+    },
+    {
+      "id": "en-rjudge-02-q03",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-02",
+      "subjectId": "english4",
+      "stem": "Fiona has her own company.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 311
+    },
+    {
+      "id": "en-rchoice-02-q03",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-02",
+      "subjectId": "english4",
+      "stem": "Who designed the logo of Nike?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Phil Knight and Bill Bowerman."
+        },
+        {
+          "key": "B",
+          "text": "Paula Radcliffe."
+        },
+        {
+          "key": "C",
+          "text": "Caroline Davidson."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 312
+    },
+    {
+      "id": "en-cloze-02-q04",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "It was New Year’s Eve and I ___4____ some people around to my house to celebrate.",
+      "options": [
+        {
+          "key": "A",
+          "text": "invited"
+        },
+        {
+          "key": "B",
+          "text": "loved"
+        },
+        {
+          "key": "C",
+          "text": "asking"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 313
+    },
+    {
+      "id": "en-rjudge-02-q04",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-02",
+      "subjectId": "english4",
+      "stem": "Fiona feels she is doing something useful.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 314
+    },
+    {
+      "id": "en-rchoice-02-q04",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-02",
+      "subjectId": "english4",
+      "stem": "Which of the following does not wear Umbro?",
+      "options": [
+        {
+          "key": "A",
+          "text": "John Terry."
+        },
+        {
+          "key": "B",
+          "text": "Michael Owen."
+        },
+        {
+          "key": "C",
+          "text": "Tiger Woods."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 315
+    },
+    {
+      "id": "en-cloze-02-q05",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "I was ____5____ some drinks in the kitchen when I noticed this woman on her ____6____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "washing"
+        },
+        {
+          "key": "B",
+          "text": "making"
+        },
+        {
+          "key": "C",
+          "text": "playing"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 316
+    },
+    {
+      "id": "en-rjudge-02-q05",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-02",
+      "subjectId": "english4",
+      "stem": "Andy was influenced by a film that he saw.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 317
+    },
+    {
+      "id": "en-rchoice-02-q05",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-02",
+      "subjectId": "english4",
+      "stem": "Which of the statements about “Swoosh” is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is the slogan of Nike."
+        },
+        {
+          "key": "B",
+          "text": "It represents the wing of Nike."
+        },
+        {
+          "key": "C",
+          "text": "It was created in 1972."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 318
+    },
+    {
+      "id": "en-cloze-02-q06",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "I was ____5____ some drinks in the kitchen when I noticed this woman on her ____6____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "side"
+        },
+        {
+          "key": "B",
+          "text": "self"
+        },
+        {
+          "key": "C",
+          "text": "own"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 319
+    },
+    {
+      "id": "en-cloze-02-q07",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "She didn’t seem to know anybody, so I ____7____ over to her and ____8____ myself.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ran"
+        },
+        {
+          "key": "B",
+          "text": "went"
+        },
+        {
+          "key": "C",
+          "text": "leaned"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 320
+    },
+    {
+      "id": "en-cloze-02-q08",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "She didn’t seem to know anybody, so I ____7____ over to her and ____8____ myself.",
+      "options": [
+        {
+          "key": "A",
+          "text": "introduced"
+        },
+        {
+          "key": "B",
+          "text": "asked"
+        },
+        {
+          "key": "C",
+          "text": "talked"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 321
+    },
+    {
+      "id": "en-cloze-02-q09",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "She said, “So you’re not Antonio, then?!” She was at the wrong party– she had made a____9____ with the address!",
+      "options": [
+        {
+          "key": "A",
+          "text": "fuss"
+        },
+        {
+          "key": "B",
+          "text": "wrong"
+        },
+        {
+          "key": "C",
+          "text": "mistake"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 322
+    },
+    {
+      "id": "en-cloze-02-q10",
+      "type": "cloze",
+      "passageId": "en-cloze-02",
+      "subjectId": "english4",
+      "stem": "I asked her to stay and we got on really ____10____…and now we’re together.",
+      "options": [
+        {
+          "key": "A",
+          "text": "good"
+        },
+        {
+          "key": "B",
+          "text": "well"
+        },
+        {
+          "key": "C",
+          "text": "fine"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 323
+    },
+    {
+      "id": "en-cloze-03-q01",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "Teachers and students agree – a gap year is a unique experience that can ____1____ your life forever.",
+      "options": [
+        {
+          "key": "A",
+          "text": "change"
+        },
+        {
+          "key": "B",
+          "text": "live"
+        },
+        {
+          "key": "C",
+          "text": "have"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 324
+    },
+    {
+      "id": "en-rjudge-03-q01",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-03",
+      "subjectId": "english4",
+      "stem": "There is nothing organized on the Friday afternoon.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 325
+    },
+    {
+      "id": "en-rchoice-03-q01",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-03",
+      "subjectId": "english4",
+      "stem": "What did Thorpe’s father want Ian to be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A flipper."
+        },
+        {
+          "key": "B",
+          "text": "A cricketer."
+        },
+        {
+          "key": "C",
+          "text": "A swimmer."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 326
+    },
+    {
+      "id": "en-cloze-03-q02",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "Gap years usually____2____when a student leaves schools in June and last ____3____ they start higher education in October of the following year.",
+      "options": [
+        {
+          "key": "A",
+          "text": "finish"
+        },
+        {
+          "key": "B",
+          "text": "begin"
+        },
+        {
+          "key": "C",
+          "text": "continue"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 327
+    },
+    {
+      "id": "en-rjudge-03-q02",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-03",
+      "subjectId": "english4",
+      "stem": "On Saturday afternoon, you will visit an old part of the city.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 328
+    },
+    {
+      "id": "en-rchoice-03-q02",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-03",
+      "subjectId": "english4",
+      "stem": "What is Thorpe’s first nickname?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ian."
+        },
+        {
+          "key": "B",
+          "text": "Fountain for Youth."
+        },
+        {
+          "key": "C",
+          "text": "Flipper."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 329
+    },
+    {
+      "id": "en-cloze-03-q03",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "Gap years usually____2____when a student leaves schools in June and last ____3____ they start higher education in October of the following year.",
+      "options": [
+        {
+          "key": "A",
+          "text": "so that"
+        },
+        {
+          "key": "B",
+          "text": "but"
+        },
+        {
+          "key": "C",
+          "text": "until"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 330
+    },
+    {
+      "id": "en-rjudge-03-q03",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-03",
+      "subjectId": "english4",
+      "stem": "Cascais is popular with Portuguese people.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 331
+    },
+    {
+      "id": "en-rchoice-03-q03",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-03",
+      "subjectId": "english4",
+      "stem": "What did Ian win at the 2000 Sydney Olympic Games?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Three gold medals."
+        },
+        {
+          "key": "B",
+          "text": "Three silver medals."
+        },
+        {
+          "key": "C",
+          "text": "Three bronze medals."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 332
+    },
+    {
+      "id": "en-cloze-03-q04",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "Prince William’s decision to have a gap year in Patagonia was typical of ____4____ people in the UK – they take a____5____ from studying and see some of the world ____6____ going on to university or____7____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "young"
+        },
+        {
+          "key": "B",
+          "text": "old"
+        },
+        {
+          "key": "C",
+          "text": "rich"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 333
+    },
+    {
+      "id": "en-rjudge-03-q04",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-03",
+      "subjectId": "english4",
+      "stem": "You will spend Sunday evening outside Lisbon.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 334
+    },
+    {
+      "id": "en-rchoice-03-q04",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-03",
+      "subjectId": "english4",
+      "stem": "Which of the following is to celebrate Ian’s victories in the Olympic?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A fragrance called “Ian Thorpe for Men”."
+        },
+        {
+          "key": "B",
+          "text": "Special Australian stamps."
+        },
+        {
+          "key": "C",
+          "text": "A range of men’s underwear."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 335
+    },
+    {
+      "id": "en-cloze-03-q05",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "Prince William’s decision to have a gap year in Patagonia was typical of ____4____ people in the UK – they take a____5____ from studying and see some of the world ____6____ going on to university or____7____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "breath"
+        },
+        {
+          "key": "B",
+          "text": "nap"
+        },
+        {
+          "key": "C",
+          "text": "break"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 336
+    },
+    {
+      "id": "en-rjudge-03-q05",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-03",
+      "subjectId": "english4",
+      "stem": "You are going to return on Sunday night.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 337
+    },
+    {
+      "id": "en-rchoice-03-q05",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-03",
+      "subjectId": "english4",
+      "stem": "When did Thorpe withdraw from professional swimming?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In 1982."
+        },
+        {
+          "key": "B",
+          "text": "In 2000."
+        },
+        {
+          "key": "C",
+          "text": "In 2006."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 338
+    },
+    {
+      "id": "en-cloze-03-q06",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "Prince William’s decision to have a gap year in Patagonia was typical of ____4____ people in the UK – they take a____5____ from studying and see some of the world ____6____ going on to university or____7____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "when"
+        },
+        {
+          "key": "B",
+          "text": "before"
+        },
+        {
+          "key": "C",
+          "text": "after"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 339
+    },
+    {
+      "id": "en-cloze-03-q07",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "Prince William’s decision to have a gap year in Patagonia was typical of ____4____ people in the UK – they take a____5____ from studying and see some of the world ____6____ going on to university or____7____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "college"
+        },
+        {
+          "key": "B",
+          "text": "work"
+        },
+        {
+          "key": "C",
+          "text": "school"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 340
+    },
+    {
+      "id": "en-cloze-03-q08",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "It’s ____8____ opportunity to enjoy a bit of adventure, travel, maybe ____9____ some work experience or spend some time ____10____ other people.",
+      "options": [
+        {
+          "key": "A",
+          "text": "a"
+        },
+        {
+          "key": "B",
+          "text": "/"
+        },
+        {
+          "key": "C",
+          "text": "an"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 341
+    },
+    {
+      "id": "en-cloze-03-q09",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "It’s ____8____ opportunity to enjoy a bit of adventure, travel, maybe ____9____ some work experience or spend some time ____10____ other people.",
+      "options": [
+        {
+          "key": "A",
+          "text": "gain"
+        },
+        {
+          "key": "B",
+          "text": "lose"
+        },
+        {
+          "key": "C",
+          "text": "won"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 342
+    },
+    {
+      "id": "en-cloze-03-q10",
+      "type": "cloze",
+      "passageId": "en-cloze-03",
+      "subjectId": "english4",
+      "stem": "It’s ____8____ opportunity to enjoy a bit of adventure, travel, maybe ____9____ some work experience or spend some time ____10____ other people.",
+      "options": [
+        {
+          "key": "A",
+          "text": "help"
+        },
+        {
+          "key": "B",
+          "text": "helping"
+        },
+        {
+          "key": "C",
+          "text": "helped"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 343
+    },
+    {
+      "id": "en-cloze-04-q01",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "I had just woken up when I ____1____a call from Pepe at La Gaviota restaurant.",
+      "options": [
+        {
+          "key": "A",
+          "text": "accepted"
+        },
+        {
+          "key": "B",
+          "text": "dialed"
+        },
+        {
+          "key": "C",
+          "text": "got"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 344
+    },
+    {
+      "id": "en-rjudge-04-q01",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-04",
+      "subjectId": "english4",
+      "stem": "Women buy less chocolate than men.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 345
+    },
+    {
+      "id": "en-rchoice-04-q01",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-04",
+      "subjectId": "english4",
+      "stem": "McDonald’s was founded in .",
+      "options": [
+        {
+          "key": "A",
+          "text": "New York"
+        },
+        {
+          "key": "B",
+          "text": "California"
+        },
+        {
+          "key": "C",
+          "text": "Texas"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 346
+    },
+    {
+      "id": "en-cloze-04-q02",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "I arrived at 11 am and ____2____ behind the bushes with my camera.",
+      "options": [
+        {
+          "key": "A",
+          "text": "hid"
+        },
+        {
+          "key": "B",
+          "text": "hidden"
+        },
+        {
+          "key": "C",
+          "text": "hides"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 347
+    },
+    {
+      "id": "en-rjudge-04-q02",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-04",
+      "subjectId": "english4",
+      "stem": "There is evidence that chocolate is addictive.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 348
+    },
+    {
+      "id": "en-rchoice-04-q02",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-04",
+      "subjectId": "english4",
+      "stem": "The busiest McDonald’s restaurant is in .",
+      "options": [
+        {
+          "key": "A",
+          "text": "America"
+        },
+        {
+          "key": "B",
+          "text": "Britain"
+        },
+        {
+          "key": "C",
+          "text": "Moscow"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 349
+    },
+    {
+      "id": "en-cloze-04-q03",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "I had been there ____3____ about two hours before an interesting car arrived.",
+      "options": [
+        {
+          "key": "A",
+          "text": "with"
+        },
+        {
+          "key": "B",
+          "text": "for"
+        },
+        {
+          "key": "C",
+          "text": "till"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 350
+    },
+    {
+      "id": "en-rjudge-04-q03",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-04",
+      "subjectId": "english4",
+      "stem": "Chocolate contains caffeine.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 351
+    },
+    {
+      "id": "en-rchoice-04-q03",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-04",
+      "subjectId": "english4",
+      "stem": "Coca-Cola was invented by .",
+      "options": [
+        {
+          "key": "A",
+          "text": "a pharmacist"
+        },
+        {
+          "key": "B",
+          "text": "a doctor"
+        },
+        {
+          "key": "C",
+          "text": "a nutritionist"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 352
+    },
+    {
+      "id": "en-cloze-04-q04",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "I saw George Clooney and his new girlfriend get out.____4____, I couldn’t get a good photo.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Furthermore"
+        },
+        {
+          "key": "B",
+          "text": "Besides"
+        },
+        {
+          "key": "C",
+          "text": "Unfortunately"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 353
+    },
+    {
+      "id": "en-rjudge-04-q04",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-04",
+      "subjectId": "english4",
+      "stem": "You should avoid chocolate if you suffer from migraines.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 354
+    },
+    {
+      "id": "en-rchoice-04-q04",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-04",
+      "subjectId": "english4",
+      "stem": "Nokia is based in .",
+      "options": [
+        {
+          "key": "A",
+          "text": "Japan"
+        },
+        {
+          "key": "B",
+          "text": "Korea"
+        },
+        {
+          "key": "C",
+          "text": "Finland"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 355
+    },
+    {
+      "id": "en-cloze-04-q05",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "I got on my motorbike and____5____their limousine.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ran"
+        },
+        {
+          "key": "B",
+          "text": "chased"
+        },
+        {
+          "key": "C",
+          "text": "rushed"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 356
+    },
+    {
+      "id": "en-rjudge-04-q05",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-04",
+      "subjectId": "english4",
+      "stem": "The world’s greatest chocolate eaters are the British.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 357
+    },
+    {
+      "id": "en-rchoice-04-q05",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-04",
+      "subjectId": "english4",
+      "stem": "The first pair of Levi’s jeans were made in .",
+      "options": [
+        {
+          "key": "A",
+          "text": "1853"
+        },
+        {
+          "key": "B",
+          "text": "1873"
+        },
+        {
+          "key": "C",
+          "text": "1903"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 358
+    },
+    {
+      "id": "en-cloze-04-q06",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "This time, I took a ____6____ shot of Clooney; he even smiled at me!",
+      "options": [
+        {
+          "key": "A",
+          "text": "perfect"
+        },
+        {
+          "key": "B",
+          "text": "bad"
+        },
+        {
+          "key": "C",
+          "text": "ugly"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 359
+    },
+    {
+      "id": "en-cloze-04-q07",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "We fought and I just managed to ____7____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "escape"
+        },
+        {
+          "key": "B",
+          "text": "win"
+        },
+        {
+          "key": "C",
+          "text": "defeat"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 360
+    },
+    {
+      "id": "en-cloze-04-q08",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "I rushed to the office on my bike, but when I arrived andsearched____8____ the film, I realised that it had ____9____out of my pocket during the fight.",
+      "options": [
+        {
+          "key": "A",
+          "text": "on"
+        },
+        {
+          "key": "B",
+          "text": "by"
+        },
+        {
+          "key": "C",
+          "text": "for"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 361
+    },
+    {
+      "id": "en-cloze-04-q09",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "I rushed to the office on my bike, but when I arrived andsearched____8____ the film, I realised that it had ____9____out of my pocket during the fight.",
+      "options": [
+        {
+          "key": "A",
+          "text": "hopped"
+        },
+        {
+          "key": "B",
+          "text": "fallen"
+        },
+        {
+          "key": "C",
+          "text": "escaped"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 362
+    },
+    {
+      "id": "en-cloze-04-q10",
+      "type": "cloze",
+      "passageId": "en-cloze-04",
+      "subjectId": "english4",
+      "stem": "I felt really ____10____!",
+      "options": [
+        {
+          "key": "A",
+          "text": "good"
+        },
+        {
+          "key": "B",
+          "text": "relaxed"
+        },
+        {
+          "key": "C",
+          "text": "stupid"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 363
+    },
+    {
+      "id": "en-cloze-05-q01",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "Noah Rose, 29, is living in a tree house to protest about a new road ____1____ the local council is planning to build.",
+      "options": [
+        {
+          "key": "A",
+          "text": "what"
+        },
+        {
+          "key": "B",
+          "text": "who"
+        },
+        {
+          "key": "C",
+          "text": "which"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 364
+    },
+    {
+      "id": "en-rjudge-05-q01",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-05",
+      "subjectId": "english4",
+      "stem": "The monkey was found by school children.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 365
+    },
+    {
+      "id": "en-rchoice-05-q01",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-05",
+      "subjectId": "english4",
+      "stem": "Why was Ms Hicks arrested?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because she was divorced."
+        },
+        {
+          "key": "B",
+          "text": "Because she was drunk and naked."
+        },
+        {
+          "key": "C",
+          "text": "Because she walked around her neighbourhood."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 366
+    },
+    {
+      "id": "en-cloze-05-q02",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "“Sometimes you can get a bit bored of ____2____ in a tree house.",
+      "options": [
+        {
+          "key": "A",
+          "text": "living"
+        },
+        {
+          "key": "B",
+          "text": "live"
+        },
+        {
+          "key": "C",
+          "text": "to live"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 367
+    },
+    {
+      "id": "en-rjudge-05-q02",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-05",
+      "subjectId": "english4",
+      "stem": "The zoo said they were responsible for the monkey’s escape.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 368
+    },
+    {
+      "id": "en-rchoice-05-q02",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-05",
+      "subjectId": "english4",
+      "stem": "What is the relationship between Johnny Hedges and Ms Hicks?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are boyfriend and girlfriend."
+        },
+        {
+          "key": "B",
+          "text": "They are husband and wife."
+        },
+        {
+          "key": "C",
+          "text": "They are close friends."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 369
+    },
+    {
+      "id": "en-cloze-05-q03",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "I’m here because I really feel that this road should not be ____3____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "build"
+        },
+        {
+          "key": "B",
+          "text": "built"
+        },
+        {
+          "key": "C",
+          "text": "building"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 370
+    },
+    {
+      "id": "en-rjudge-05-q03",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-05",
+      "subjectId": "english4",
+      "stem": "Helen took her clothes off as a joke.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 371
+    },
+    {
+      "id": "en-rchoice-05-q03",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-05",
+      "subjectId": "english4",
+      "stem": "What happened according to Dorothy Sánchez?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She heard they were fighting."
+        },
+        {
+          "key": "B",
+          "text": "She said Ms Hicks asked her for help."
+        },
+        {
+          "key": "C",
+          "text": "She saw Ms Hicks taking off her dress."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 372
+    },
+    {
+      "id": "en-cloze-05-q04",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "It will just add to pollution and ____4____ some beautiful countryside.",
+      "options": [
+        {
+          "key": "A",
+          "text": "destroy"
+        },
+        {
+          "key": "B",
+          "text": "protect"
+        },
+        {
+          "key": "C",
+          "text": "love"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 373
+    },
+    {
+      "id": "en-rjudge-05-q04",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-05",
+      "subjectId": "english4",
+      "stem": "Sergei hadn’t had much experience with animals.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 374
+    },
+    {
+      "id": "en-rchoice-05-q04",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-05",
+      "subjectId": "english4",
+      "stem": "What did the police do to Ms Hicks?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They picked her up."
+        },
+        {
+          "key": "B",
+          "text": "They took her to the prison."
+        },
+        {
+          "key": "C",
+          "text": "They set her free immediately."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 375
+    },
+    {
+      "id": "en-cloze-05-q05",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "I know we’ll succeed ____5____ the end– I’m sure we can beat the Department of Transport.",
+      "options": [
+        {
+          "key": "A",
+          "text": "by"
+        },
+        {
+          "key": "B",
+          "text": "in"
+        },
+        {
+          "key": "C",
+          "text": "at"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 376
+    },
+    {
+      "id": "en-rjudge-05-q05",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-05",
+      "subjectId": "english4",
+      "stem": "Justin wanted to hide his sexuality.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 377
+    },
+    {
+      "id": "en-rchoice-05-q05",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-05",
+      "subjectId": "english4",
+      "stem": "What cannot we know from the article?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ms Hicks lived alone."
+        },
+        {
+          "key": "B",
+          "text": "Ms Hicks was very rich."
+        },
+        {
+          "key": "C",
+          "text": "Ms Hicks lived a happy life."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 378
+    },
+    {
+      "id": "en-cloze-05-q06",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "“We have tied ourselves ____6____ the house, so the police can’t move us out.",
+      "options": [
+        {
+          "key": "A",
+          "text": "with"
+        },
+        {
+          "key": "B",
+          "text": "on"
+        },
+        {
+          "key": "C",
+          "text": "to"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 379
+    },
+    {
+      "id": "en-cloze-05-q07",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "This house has been empty ____7____ years and nobody owns it.",
+      "options": [
+        {
+          "key": "A",
+          "text": "in"
+        },
+        {
+          "key": "B",
+          "text": "for"
+        },
+        {
+          "key": "C",
+          "text": "by"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 380
+    },
+    {
+      "id": "en-cloze-05-q08",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "We live here peacefully and don’t do any ____8____ to anyone.",
+      "options": [
+        {
+          "key": "A",
+          "text": "harm"
+        },
+        {
+          "key": "B",
+          "text": "good"
+        },
+        {
+          "key": "C",
+          "text": "use"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 381
+    },
+    {
+      "id": "en-cloze-05-q09",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "We don’t believe ____9____ capitalism or consumerism, and that’s why this protest is important.",
+      "options": [
+        {
+          "key": "A",
+          "text": "on"
+        },
+        {
+          "key": "B",
+          "text": "at"
+        },
+        {
+          "key": "C",
+          "text": "in"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 382
+    },
+    {
+      "id": "en-cloze-05-q10",
+      "type": "cloze",
+      "passageId": "en-cloze-05",
+      "subjectId": "english4",
+      "stem": "____10____happens, I know we’ll have to leave in the end.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Whatever"
+        },
+        {
+          "key": "B",
+          "text": "However"
+        },
+        {
+          "key": "C",
+          "text": "Whoever"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 383
+    },
+    {
+      "id": "en-cloze-06-q01",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "I want sunshine today so Daniel changes the lighting and air conditioning to create a ____1____day.",
+      "options": [
+        {
+          "key": "A",
+          "text": "rainy"
+        },
+        {
+          "key": "B",
+          "text": "sunny"
+        },
+        {
+          "key": "C",
+          "text": "cloudy"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 384
+    },
+    {
+      "id": "en-rjudge-06-q01",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-06",
+      "subjectId": "english4",
+      "stem": "David is a digital native.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 385
+    },
+    {
+      "id": "en-rchoice-06-q01",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-06",
+      "subjectId": "english4",
+      "stem": "How many languages will die out according to some experts?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Over 6000."
+        },
+        {
+          "key": "B",
+          "text": "Over 3000."
+        },
+        {
+          "key": "C",
+          "text": "Over 100."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 386
+    },
+    {
+      "id": "en-cloze-06-q02",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "While Daniel organizes my schedule, I talk to friends ____2____my mobile videophone.",
+      "options": [
+        {
+          "key": "A",
+          "text": "on"
+        },
+        {
+          "key": "B",
+          "text": "in"
+        },
+        {
+          "key": "C",
+          "text": "through"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 387
+    },
+    {
+      "id": "en-rjudge-06-q02",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-06",
+      "subjectId": "english4",
+      "stem": "Marc Prensky is interested in teaching with technology.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 388
+    },
+    {
+      "id": "en-rchoice-06-q02",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-06",
+      "subjectId": "english4",
+      "stem": "Which is not the reason why some languages are in danger?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Invasion."
+        },
+        {
+          "key": "B",
+          "text": "Migration."
+        },
+        {
+          "key": "C",
+          "text": "Communication."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 389
+    },
+    {
+      "id": "en-cloze-06-q03",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "My computer knows exactly ____3____I need to do.",
+      "options": [
+        {
+          "key": "A",
+          "text": "which"
+        },
+        {
+          "key": "B",
+          "text": "that"
+        },
+        {
+          "key": "C",
+          "text": "what"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 390
+    },
+    {
+      "id": "en-rjudge-06-q03",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-06",
+      "subjectId": "english4",
+      "stem": "Digital natives are comfortable using laptops and flash drives.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 391
+    },
+    {
+      "id": "en-rchoice-06-q03",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-06",
+      "subjectId": "english4",
+      "stem": "How many people speak English in the world?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Over 1,000,000,000."
+        },
+        {
+          "key": "B",
+          "text": "Over 100,000,000."
+        },
+        {
+          "key": "C",
+          "text": "Over 10,000,000."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 392
+    },
+    {
+      "id": "en-cloze-06-q04",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "I don’t like doing so ____4____exercise, but Daniel says I’ll have a heart attack at the age of 53 if I don’t.",
+      "options": [
+        {
+          "key": "A",
+          "text": "much"
+        },
+        {
+          "key": "B",
+          "text": "many"
+        },
+        {
+          "key": "C",
+          "text": "more"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 393
+    },
+    {
+      "id": "en-rjudge-06-q04",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-06",
+      "subjectId": "english4",
+      "stem": "Many teachers think computer games are only for having fun or killing time.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 394
+    },
+    {
+      "id": "en-rchoice-06-q04",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-06",
+      "subjectId": "english4",
+      "stem": "What does the underlined dominant in Paragraph 4 mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "More powerful and important than other people or things."
+        },
+        {
+          "key": "B",
+          "text": "More useful and beneficial than other people or things."
+        },
+        {
+          "key": "C",
+          "text": "More complicated than other people or things."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 395
+    },
+    {
+      "id": "en-cloze-06-q05",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "We press some ____5____on the food-ordering machine, and the pills arrive quickly through a hole in the table.",
+      "options": [
+        {
+          "key": "A",
+          "text": "cards"
+        },
+        {
+          "key": "B",
+          "text": "keys"
+        },
+        {
+          "key": "C",
+          "text": "buttons"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 396
+    },
+    {
+      "id": "en-rjudge-06-q05",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-06",
+      "subjectId": "english4",
+      "stem": "People read books and websites in the same way.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 397
+    },
+    {
+      "id": "en-rchoice-06-q05",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-06",
+      "subjectId": "english4",
+      "stem": "Why do some people believe that we should protect endangered languages?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because communication will be easier, cheaper and quicker."
+        },
+        {
+          "key": "B",
+          "text": "Because some traditions will die out with the languages."
+        },
+        {
+          "key": "C",
+          "text": "Because we can learn the history of the languages."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 398
+    },
+    {
+      "id": "en-cloze-06-q06",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "13:30 Back in the office, there’s nothing to do so I take a ____6____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "nap"
+        },
+        {
+          "key": "B",
+          "text": "walk"
+        },
+        {
+          "key": "C",
+          "text": "shower"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 399
+    },
+    {
+      "id": "en-cloze-06-q07",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "16:00 Daniel has woken me up, but there’s no work to do so I do a bit of ____7____online.",
+      "options": [
+        {
+          "key": "A",
+          "text": "chatting"
+        },
+        {
+          "key": "B",
+          "text": "shopping"
+        },
+        {
+          "key": "C",
+          "text": "looking"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 400
+    },
+    {
+      "id": "en-cloze-06-q08",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "19:00 Back at home, I watch a football match, although it’s not very exciting ____8____Daniel tells me the result before the end.",
+      "options": [
+        {
+          "key": "A",
+          "text": "so that"
+        },
+        {
+          "key": "B",
+          "text": "because"
+        },
+        {
+          "key": "C",
+          "text": "however"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 401
+    },
+    {
+      "id": "en-cloze-06-q09",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "As soon as I arrive, Daniel chooses me a partner ____9____will be compatible.",
+      "options": [
+        {
+          "key": "A",
+          "text": "which"
+        },
+        {
+          "key": "B",
+          "text": "what"
+        },
+        {
+          "key": "C",
+          "text": "who"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 402
+    },
+    {
+      "id": "en-cloze-06-q10",
+      "type": "cloze",
+      "passageId": "en-cloze-06",
+      "subjectId": "english4",
+      "stem": "23:00 Time ____10____bed.",
+      "options": [
+        {
+          "key": "A",
+          "text": "for"
+        },
+        {
+          "key": "B",
+          "text": "to"
+        },
+        {
+          "key": "C",
+          "text": "with"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 403
+    },
+    {
+      "id": "en-cloze-07-q01",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "Chinese people first came to Britain ____1____ 1885.",
+      "options": [
+        {
+          "key": "A",
+          "text": "on"
+        },
+        {
+          "key": "B",
+          "text": "at"
+        },
+        {
+          "key": "C",
+          "text": "in"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 404
+    },
+    {
+      "id": "en-rjudge-07-q01",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-07",
+      "subjectId": "english4",
+      "stem": "The Spanish-speaking population has grown very fast recently.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 405
+    },
+    {
+      "id": "en-rchoice-07-q01",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-07",
+      "subjectId": "english4",
+      "stem": "What does Johnny think of cars?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They cause pollution and accidents."
+        },
+        {
+          "key": "B",
+          "text": "They are slow and smelly."
+        },
+        {
+          "key": "C",
+          "text": "They are comfortable."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 406
+    },
+    {
+      "id": "en-cloze-07-q02",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "The first arrivals were mostly seamen ____2____ worked on steamships.",
+      "options": [
+        {
+          "key": "A",
+          "text": "whom"
+        },
+        {
+          "key": "B",
+          "text": "who"
+        },
+        {
+          "key": "C",
+          "text": "whose"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 407
+    },
+    {
+      "id": "en-rjudge-07-q02",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-07",
+      "subjectId": "english4",
+      "stem": "More people are interested in studying Spanish than before.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 408
+    },
+    {
+      "id": "en-rchoice-07-q02",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-07",
+      "subjectId": "english4",
+      "stem": "Which is not the reason why Johnny supports cars?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The public transport system in most countries is not good enough."
+        },
+        {
+          "key": "B",
+          "text": "Road building is destroying the countryside."
+        },
+        {
+          "key": "C",
+          "text": "Roads are much safer and more efficient now."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 409
+    },
+    {
+      "id": "en-cloze-07-q03",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "This area is ____3____ Chinatown.",
+      "options": [
+        {
+          "key": "A",
+          "text": "called"
+        },
+        {
+          "key": "B",
+          "text": "call"
+        },
+        {
+          "key": "C",
+          "text": "calling"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 410
+    },
+    {
+      "id": "en-rjudge-07-q03",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-07",
+      "subjectId": "english4",
+      "stem": "Spanglish is mainly used in formal contexts.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 411
+    },
+    {
+      "id": "en-rchoice-07-q03",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-07",
+      "subjectId": "english4",
+      "stem": "Did Amanda use to have a car?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, she did."
+        },
+        {
+          "key": "B",
+          "text": "No, she didn’t."
+        },
+        {
+          "key": "C",
+          "text": "It doesn’t mention."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 412
+    },
+    {
+      "id": "en-cloze-07-q04",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "Here, you can experience a taste of China by ____4____ in London’s best Chinese ____5____ and shopping for Chinese vegetables, herbal medicines and gifts.",
+      "options": [
+        {
+          "key": "A",
+          "text": "eating"
+        },
+        {
+          "key": "B",
+          "text": "eat"
+        },
+        {
+          "key": "C",
+          "text": "to eat"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 413
+    },
+    {
+      "id": "en-rjudge-07-q04",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-07",
+      "subjectId": "english4",
+      "stem": "Norma Rodríguez doesn’t notice when she is speaking Spanglish.",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 414
+    },
+    {
+      "id": "en-rchoice-07-q04",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-07",
+      "subjectId": "english4",
+      "stem": "What bothers Amanda most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The number of accidents."
+        },
+        {
+          "key": "B",
+          "text": "The destroying of the countryside."
+        },
+        {
+          "key": "C",
+          "text": "The constant traffic noise."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 415
+    },
+    {
+      "id": "en-cloze-07-q05",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "Here, you can experience a taste of China by ____4____ in London’s best Chinese ____5____ and shopping for Chinese vegetables, herbal medicines and gifts.",
+      "options": [
+        {
+          "key": "A",
+          "text": "hotels"
+        },
+        {
+          "key": "B",
+          "text": "bars"
+        },
+        {
+          "key": "C",
+          "text": "restaurants"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 416
+    },
+    {
+      "id": "en-rjudge-07-q05",
+      "type": "reading_judge",
+      "passageId": "en-rjudge-07",
+      "subjectId": "english4",
+      "stem": "Juan Cortés doesn’t speak Spanglish because he feels stupid when he tries.",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 417
+    },
+    {
+      "id": "en-rchoice-07-q05",
+      "type": "reading_choice",
+      "passageId": "en-rchoice-07",
+      "subjectId": "english4",
+      "stem": "How serious is the road accident in Britain?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Someone dies every 2 hours."
+        },
+        {
+          "key": "B",
+          "text": "Someone dies every 2.5 hours."
+        },
+        {
+          "key": "C",
+          "text": "Someone dies every 0.5 hours."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 418
+    },
+    {
+      "id": "en-cloze-07-q06",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "During the 1950s, people from the Caribbean islands ____6____ in London to start a new life.",
+      "options": [
+        {
+          "key": "A",
+          "text": "got"
+        },
+        {
+          "key": "B",
+          "text": "arrived"
+        },
+        {
+          "key": "C",
+          "text": "reached"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 419
+    },
+    {
+      "id": "en-cloze-07-q07",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "Their reggae music, steel drums and culture ____7____ all now part of the capital’s atmosphere, especially during the Notting Hill Carnival, Europe’s ____8____ and most vibrant street party.",
+      "options": [
+        {
+          "key": "A",
+          "text": "is"
+        },
+        {
+          "key": "B",
+          "text": "will be"
+        },
+        {
+          "key": "C",
+          "text": "are"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 420
+    },
+    {
+      "id": "en-cloze-07-q08",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "Their reggae music, steel drums and culture ____7____ all now part of the capital’s atmosphere, especially during the Notting Hill Carnival, Europe’s ____8____ and most vibrant street party.",
+      "options": [
+        {
+          "key": "A",
+          "text": "largest"
+        },
+        {
+          "key": "B",
+          "text": "smallest"
+        },
+        {
+          "key": "C",
+          "text": "newest"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 421
+    },
+    {
+      "id": "en-cloze-07-q09",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "When does it ____9____ place?",
+      "options": [
+        {
+          "key": "A",
+          "text": "make"
+        },
+        {
+          "key": "B",
+          "text": "take"
+        },
+        {
+          "key": "C",
+          "text": "give"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 422
+    },
+    {
+      "id": "en-cloze-07-q10",
+      "type": "cloze",
+      "passageId": "en-cloze-07",
+      "subjectId": "english4",
+      "stem": "One of the ____10____ of the Caribbean community is in Brixton, in the south of London.",
+      "options": [
+        {
+          "key": "A",
+          "text": "tents"
+        },
+        {
+          "key": "B",
+          "text": "cents"
+        },
+        {
+          "key": "C",
+          "text": "centres"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 423
+    }
+  ]
+}

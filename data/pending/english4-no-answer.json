@@ -1,0 +1,2432 @@
+{
+  "subjectId": "english4",
+  "source": "大学英语（4）期末复习指导（-4-.docx）",
+  "note": "原文件无答案，V1 不导入、不进练习、不进统计；仅在 /admin/banks 作为「待补充」清单展示",
+  "generatedAt": "2026-11-30T09:44:41.322Z",
+  "counts": {
+    "total": 140
+  },
+  "groups": [
+    {
+      "group": "找出不同类别的词语",
+      "count": 5,
+      "reason": "原文件无答案",
+      "items": [
+        {
+          "stem": "noisy dirty beautiful crowded",
+          "options": [
+            {
+              "key": "A",
+              "text": "noisy"
+            },
+            {
+              "key": "B",
+              "text": "dirty"
+            },
+            {
+              "key": "C",
+              "text": "beautiful"
+            },
+            {
+              "key": "D",
+              "text": "crowded"
+            }
+          ]
+        },
+        {
+          "stem": "Bicycle train pencil car",
+          "options": [
+            {
+              "key": "A",
+              "text": "Bicycle"
+            },
+            {
+              "key": "B",
+              "text": "train"
+            },
+            {
+              "key": "C",
+              "text": "pencil"
+            },
+            {
+              "key": "D",
+              "text": "car"
+            }
+          ]
+        },
+        {
+          "stem": "Guitar river forest mountain",
+          "options": [
+            {
+              "key": "A",
+              "text": "Guitar"
+            },
+            {
+              "key": "B",
+              "text": "river"
+            },
+            {
+              "key": "C",
+              "text": "forest"
+            },
+            {
+              "key": "D",
+              "text": "mountain"
+            }
+          ]
+        },
+        {
+          "stem": "Breakfast sofa dinner lunch",
+          "options": [
+            {
+              "key": "A",
+              "text": "Breakfast"
+            },
+            {
+              "key": "B",
+              "text": "sofa"
+            },
+            {
+              "key": "C",
+              "text": "dinner"
+            },
+            {
+              "key": "D",
+              "text": "lunch"
+            }
+          ]
+        },
+        {
+          "stem": "Piano giraffe lion elephant",
+          "options": [
+            {
+              "key": "A",
+              "text": "Piano"
+            },
+            {
+              "key": "B",
+              "text": "giraffe"
+            },
+            {
+              "key": "C",
+              "text": "lion"
+            },
+            {
+              "key": "D",
+              "text": "elephant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "语法",
+      "count": 75,
+      "reason": "原文件无答案",
+      "items": [
+        {
+          "stem": "I every week.",
+          "options": [
+            {
+              "key": "A",
+              "text": "go swimming"
+            },
+            {
+              "key": "B",
+              "text": "goes swimming"
+            },
+            {
+              "key": "C",
+              "text": "went swimming"
+            }
+          ]
+        },
+        {
+          "stem": "I work yesterday.",
+          "options": [
+            {
+              "key": "A",
+              "text": "doesn’t go to"
+            },
+            {
+              "key": "B",
+              "text": "didn’t go to"
+            },
+            {
+              "key": "C",
+              "text": "don’t go to"
+            }
+          ]
+        },
+        {
+          "stem": "my father phone me last night?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Do"
+            },
+            {
+              "key": "B",
+              "text": "Does"
+            },
+            {
+              "key": "C",
+              "text": "Did"
+            }
+          ]
+        },
+        {
+          "stem": "What in their spare time?",
+          "options": [
+            {
+              "key": "A",
+              "text": "do the students often read"
+            },
+            {
+              "key": "B",
+              "text": "the students often read"
+            },
+            {
+              "key": "C",
+              "text": "the students do often read"
+            }
+          ]
+        },
+        {
+          "stem": "I was reading the newspaper Joyce came over to chat.",
+          "options": [
+            {
+              "key": "A",
+              "text": "at then"
+            },
+            {
+              "key": "B",
+              "text": "when"
+            },
+            {
+              "key": "C",
+              "text": "where"
+            }
+          ]
+        },
+        {
+          "stem": "I sleep well when I was younger.",
+          "options": [
+            {
+              "key": "A",
+              "text": "don’t used to"
+            },
+            {
+              "key": "B",
+              "text": "didn’t used to"
+            },
+            {
+              "key": "C",
+              "text": "didn’t use to"
+            }
+          ]
+        },
+        {
+          "stem": "We everything together, but now we don’t.",
+          "options": [
+            {
+              "key": "A",
+              "text": "use to do"
+            },
+            {
+              "key": "B",
+              "text": "used to do"
+            },
+            {
+              "key": "C",
+              "text": "used do"
+            }
+          ]
+        },
+        {
+          "stem": "There have been a lot of changes 1978.",
+          "options": [
+            {
+              "key": "A",
+              "text": "since"
+            },
+            {
+              "key": "B",
+              "text": "from"
+            },
+            {
+              "key": "C",
+              "text": "for"
+            }
+          ]
+        },
+        {
+          "stem": "Her brother in the army for three years.",
+          "options": [
+            {
+              "key": "A",
+              "text": "have been"
+            },
+            {
+              "key": "B",
+              "text": "has been"
+            },
+            {
+              "key": "C",
+              "text": "was"
+            }
+          ]
+        },
+        {
+          "stem": "I haven’t paid DJ Richard .",
+          "options": [
+            {
+              "key": "A",
+              "text": "since"
+            },
+            {
+              "key": "B",
+              "text": "already"
+            },
+            {
+              "key": "C",
+              "text": "yet"
+            }
+          ]
+        },
+        {
+          "stem": "Last year I often that library.",
+          "options": [
+            {
+              "key": "A",
+              "text": "went to"
+            },
+            {
+              "key": "B",
+              "text": "go to"
+            },
+            {
+              "key": "C",
+              "text": "goes to"
+            }
+          ]
+        },
+        {
+          "stem": "anything wrong with the machine?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Are there"
+            },
+            {
+              "key": "B",
+              "text": "Is there"
+            },
+            {
+              "key": "C",
+              "text": "Do there"
+            }
+          ]
+        },
+        {
+          "stem": "Who gave you those flowers?",
+          "options": [
+            {
+              "key": "A",
+              "text": "/"
+            },
+            {
+              "key": "B",
+              "text": "do"
+            },
+            {
+              "key": "C",
+              "text": "did"
+            }
+          ]
+        },
+        {
+          "stem": "I some drinks when I noticed this woman.",
+          "options": [
+            {
+              "key": "A",
+              "text": "am making"
+            },
+            {
+              "key": "B",
+              "text": "make"
+            },
+            {
+              "key": "C",
+              "text": "was making"
+            }
+          ]
+        },
+        {
+          "stem": "Did you play basketball?",
+          "options": [
+            {
+              "key": "A",
+              "text": "use to"
+            },
+            {
+              "key": "B",
+              "text": "used to"
+            },
+            {
+              "key": "C",
+              "text": "be used to"
+            }
+          ]
+        },
+        {
+          "stem": "She has just Shanghai.",
+          "options": [
+            {
+              "key": "A",
+              "text": "went to"
+            },
+            {
+              "key": "B",
+              "text": "gone to"
+            },
+            {
+              "key": "C",
+              "text": "go to"
+            }
+          ]
+        },
+        {
+          "stem": "You borrow my bike tomorrow.",
+          "options": [
+            {
+              "key": "A",
+              "text": "must"
+            },
+            {
+              "key": "B",
+              "text": "can"
+            },
+            {
+              "key": "C",
+              "text": "should"
+            }
+          ]
+        },
+        {
+          "stem": "You go there.",
+          "options": [
+            {
+              "key": "A",
+              "text": "don’t have to"
+            },
+            {
+              "key": "B",
+              "text": "need not to"
+            },
+            {
+              "key": "C",
+              "text": "don’t need"
+            }
+          ]
+        },
+        {
+          "stem": "The nights be cold.",
+          "options": [
+            {
+              "key": "A",
+              "text": "are"
+            },
+            {
+              "key": "B",
+              "text": "should"
+            },
+            {
+              "key": "C",
+              "text": "will"
+            }
+          ]
+        },
+        {
+          "stem": "Hurry up, we’ll be late.",
+          "options": [
+            {
+              "key": "A",
+              "text": "or"
+            },
+            {
+              "key": "B",
+              "text": "and"
+            },
+            {
+              "key": "C",
+              "text": "but"
+            }
+          ]
+        },
+        {
+          "stem": "I go to the party.",
+          "options": [
+            {
+              "key": "A",
+              "text": "might not"
+            },
+            {
+              "key": "B",
+              "text": "not might"
+            },
+            {
+              "key": "C",
+              "text": "mustn’t"
+            }
+          ]
+        },
+        {
+          "stem": "He be ill. He looks so pale.",
+          "options": [
+            {
+              "key": "A",
+              "text": "can"
+            },
+            {
+              "key": "B",
+              "text": "must"
+            },
+            {
+              "key": "C",
+              "text": "mustn’t"
+            }
+          ]
+        },
+        {
+          "stem": "I can’t promise you .",
+          "options": [
+            {
+              "key": "A",
+              "text": "something"
+            },
+            {
+              "key": "B",
+              "text": "anything"
+            },
+            {
+              "key": "C",
+              "text": "nothing"
+            }
+          ]
+        },
+        {
+          "stem": "Jim is Jack.",
+          "options": [
+            {
+              "key": "A",
+              "text": "as tall than"
+            },
+            {
+              "key": "B",
+              "text": "as taller as"
+            },
+            {
+              "key": "C",
+              "text": "as tall as"
+            }
+          ]
+        },
+        {
+          "stem": "He is boy in our class.",
+          "options": [
+            {
+              "key": "A",
+              "text": "the tallest"
+            },
+            {
+              "key": "B",
+              "text": "the most tall"
+            },
+            {
+              "key": "C",
+              "text": "a tallest"
+            }
+          ]
+        },
+        {
+          "stem": "you don’t know the answer, ask me.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Since"
+            },
+            {
+              "key": "B",
+              "text": "Because"
+            },
+            {
+              "key": "C",
+              "text": "If"
+            }
+          ]
+        },
+        {
+          "stem": "You smoke here.",
+          "options": [
+            {
+              "key": "A",
+              "text": "mustn’t"
+            },
+            {
+              "key": "B",
+              "text": "needn’t"
+            },
+            {
+              "key": "C",
+              "text": "don’t"
+            }
+          ]
+        },
+        {
+          "stem": "Paris tonight. Look -- here’s the plane ticket.",
+          "options": [
+            {
+              "key": "A",
+              "text": "I’m flying to"
+            },
+            {
+              "key": "B",
+              "text": "I fly to"
+            },
+            {
+              "key": "C",
+              "text": "I can fly to"
+            }
+          ]
+        },
+        {
+          "stem": "My car consumes gas than hers.",
+          "options": [
+            {
+              "key": "A",
+              "text": "few"
+            },
+            {
+              "key": "B",
+              "text": "less"
+            },
+            {
+              "key": "C",
+              "text": "little"
+            }
+          ]
+        },
+        {
+          "stem": "Mary has more books her brother.",
+          "options": [
+            {
+              "key": "A",
+              "text": "as"
+            },
+            {
+              "key": "B",
+              "text": "like"
+            },
+            {
+              "key": "C",
+              "text": "than"
+            }
+          ]
+        },
+        {
+          "stem": "He is of the five brothers.",
+          "options": [
+            {
+              "key": "A",
+              "text": "the younger"
+            },
+            {
+              "key": "B",
+              "text": "the youngest"
+            },
+            {
+              "key": "C",
+              "text": "the most young"
+            }
+          ]
+        },
+        {
+          "stem": "If it rains, I stay at home.",
+          "options": [
+            {
+              "key": "A",
+              "text": "will"
+            },
+            {
+              "key": "B",
+              "text": "might"
+            },
+            {
+              "key": "C",
+              "text": "must"
+            }
+          ]
+        },
+        {
+          "stem": "My car outside the school yesterday.",
+          "options": [
+            {
+              "key": "A",
+              "text": "is parking"
+            },
+            {
+              "key": "B",
+              "text": "was park"
+            },
+            {
+              "key": "C",
+              "text": "was parked"
+            }
+          ]
+        },
+        {
+          "stem": "I’ve bought a new house.",
+          "options": [
+            {
+              "key": "A",
+              "text": "just"
+            },
+            {
+              "key": "B",
+              "text": "yet"
+            },
+            {
+              "key": "C",
+              "text": "really"
+            }
+          ]
+        },
+        {
+          "stem": "When we got there, the basketball match .",
+          "options": [
+            {
+              "key": "A",
+              "text": "has already started"
+            },
+            {
+              "key": "B",
+              "text": "had already started"
+            },
+            {
+              "key": "C",
+              "text": "had already starting"
+            }
+          ]
+        },
+        {
+          "stem": "They were warmly by the local people.",
+          "options": [
+            {
+              "key": "A",
+              "text": "welcomed"
+            },
+            {
+              "key": "B",
+              "text": "welcome"
+            },
+            {
+              "key": "C",
+              "text": "welcoming"
+            }
+          ]
+        },
+        {
+          "stem": "If I you, I would refuse the money.",
+          "options": [
+            {
+              "key": "A",
+              "text": "am"
+            },
+            {
+              "key": "B",
+              "text": "was"
+            },
+            {
+              "key": "C",
+              "text": "were"
+            }
+          ]
+        },
+        {
+          "stem": "If you dropped the glass, it break.",
+          "options": [
+            {
+              "key": "A",
+              "text": "will"
+            },
+            {
+              "key": "B",
+              "text": "would"
+            },
+            {
+              "key": "C",
+              "text": "can"
+            }
+          ]
+        },
+        {
+          "stem": "He told me that he me a special present.",
+          "options": [
+            {
+              "key": "A",
+              "text": "will buy"
+            },
+            {
+              "key": "B",
+              "text": "would bought"
+            },
+            {
+              "key": "C",
+              "text": "had bought"
+            }
+          ]
+        },
+        {
+          "stem": "This house last year.",
+          "options": [
+            {
+              "key": "A",
+              "text": "was built"
+            },
+            {
+              "key": "B",
+              "text": "is built"
+            },
+            {
+              "key": "C",
+              "text": "was build"
+            }
+          ]
+        },
+        {
+          "stem": "the end of that year, Henry had collected more than a thousand foreign stamps.",
+          "options": [
+            {
+              "key": "A",
+              "text": "On"
+            },
+            {
+              "key": "B",
+              "text": "At"
+            },
+            {
+              "key": "C",
+              "text": "By"
+            }
+          ]
+        },
+        {
+          "stem": "She said that she about her date.",
+          "options": [
+            {
+              "key": "A",
+              "text": "was really excited"
+            },
+            {
+              "key": "B",
+              "text": "was really exciting"
+            },
+            {
+              "key": "C",
+              "text": "is really excited"
+            }
+          ]
+        },
+        {
+          "stem": "Jenny a day’s work.",
+          "options": [
+            {
+              "key": "A",
+              "text": "already has done"
+            },
+            {
+              "key": "B",
+              "text": "has already done"
+            },
+            {
+              "key": "C",
+              "text": "has done already"
+            }
+          ]
+        },
+        {
+          "stem": "The song was composed an 8-year-old boy.",
+          "options": [
+            {
+              "key": "A",
+              "text": "with"
+            },
+            {
+              "key": "B",
+              "text": "at"
+            },
+            {
+              "key": "C",
+              "text": "by"
+            }
+          ]
+        },
+        {
+          "stem": "He said that he her the day before.",
+          "options": [
+            {
+              "key": "A",
+              "text": "saw"
+            },
+            {
+              "key": "B",
+              "text": "have seen"
+            },
+            {
+              "key": "C",
+              "text": "had seen"
+            }
+          ]
+        },
+        {
+          "stem": "I met an old friend of mine .",
+          "options": [
+            {
+              "key": "A",
+              "text": "on my way home"
+            },
+            {
+              "key": "B",
+              "text": "on way home"
+            },
+            {
+              "key": "C",
+              "text": "on my way to home"
+            }
+          ]
+        },
+        {
+          "stem": "He went ________.",
+          "options": [
+            {
+              "key": "A",
+              "text": "to upstairs"
+            },
+            {
+              "key": "B",
+              "text": "upstairs"
+            },
+            {
+              "key": "C",
+              "text": "stair up"
+            }
+          ]
+        },
+        {
+          "stem": "He has an ________ jacket.",
+          "options": [
+            {
+              "key": "A",
+              "text": "black old leather"
+            },
+            {
+              "key": "B",
+              "text": "leather old black"
+            },
+            {
+              "key": "C",
+              "text": "old black leather"
+            }
+          ]
+        },
+        {
+          "stem": "The film ________ I saw last night is about a young teacher.",
+          "options": [
+            {
+              "key": "A",
+              "text": "which"
+            },
+            {
+              "key": "B",
+              "text": "who"
+            },
+            {
+              "key": "C",
+              "text": "what"
+            }
+          ]
+        },
+        {
+          "stem": "He is sorry ________ the news.",
+          "options": [
+            {
+              "key": "A",
+              "text": "hear"
+            },
+            {
+              "key": "B",
+              "text": "to hear"
+            },
+            {
+              "key": "C",
+              "text": "that hear"
+            }
+          ]
+        },
+        {
+          "stem": "My grandpa is wearing a ________ belt.",
+          "options": [
+            {
+              "key": "A",
+              "text": "red long plastic"
+            },
+            {
+              "key": "B",
+              "text": "long plastic red"
+            },
+            {
+              "key": "C",
+              "text": "long red plastic"
+            }
+          ]
+        },
+        {
+          "stem": "We have friends all over ________ world.",
+          "options": [
+            {
+              "key": "A",
+              "text": "the"
+            },
+            {
+              "key": "B",
+              "text": "a"
+            },
+            {
+              "key": "C",
+              "text": "/"
+            }
+          ]
+        },
+        {
+          "stem": "I asked him how he liked ________ Paris.",
+          "options": [
+            {
+              "key": "A",
+              "text": "a"
+            },
+            {
+              "key": "B",
+              "text": "the"
+            },
+            {
+              "key": "C",
+              "text": "/"
+            }
+          ]
+        },
+        {
+          "stem": "There must be life out there ________.",
+          "options": [
+            {
+              "key": "A",
+              "text": "anywhere"
+            },
+            {
+              "key": "B",
+              "text": "somewhere"
+            },
+            {
+              "key": "C",
+              "text": "everywhere"
+            }
+          ]
+        },
+        {
+          "stem": "I hate ________bright colours like red and yellow.",
+          "options": [
+            {
+              "key": "A",
+              "text": "wearing"
+            },
+            {
+              "key": "B",
+              "text": "to wear"
+            },
+            {
+              "key": "C",
+              "text": "wear"
+            }
+          ]
+        },
+        {
+          "stem": "The ________have a lot of time to do their own research work.",
+          "options": [
+            {
+              "key": "A",
+              "text": "there students"
+            },
+            {
+              "key": "B",
+              "text": "students there"
+            },
+            {
+              "key": "C",
+              "text": "there are students"
+            }
+          ]
+        },
+        {
+          "stem": "I ________him singing.",
+          "options": [
+            {
+              "key": "A",
+              "text": "have never heard"
+            },
+            {
+              "key": "B",
+              "text": "never have heard"
+            },
+            {
+              "key": "C",
+              "text": "have heard never"
+            }
+          ]
+        },
+        {
+          "stem": "The old man walked home________.",
+          "options": [
+            {
+              "key": "A",
+              "text": "slow"
+            },
+            {
+              "key": "B",
+              "text": "slower"
+            },
+            {
+              "key": "C",
+              "text": "slowly"
+            }
+          ]
+        },
+        {
+          "stem": "He often comes to school ________.",
+          "options": [
+            {
+              "key": "A",
+              "text": "late"
+            },
+            {
+              "key": "B",
+              "text": "lately"
+            },
+            {
+              "key": "C",
+              "text": "in late"
+            }
+          ]
+        },
+        {
+          "stem": "The girl ________answered the phone was polite enough.",
+          "options": [
+            {
+              "key": "A",
+              "text": "which"
+            },
+            {
+              "key": "B",
+              "text": "that"
+            },
+            {
+              "key": "C",
+              "text": "what"
+            }
+          ]
+        },
+        {
+          "stem": "Your shoes need ________.",
+          "options": [
+            {
+              "key": "A",
+              "text": "polish"
+            },
+            {
+              "key": "B",
+              "text": "polished"
+            },
+            {
+              "key": "C",
+              "text": "polishing"
+            }
+          ]
+        },
+        {
+          "stem": "________ abroad can be very exciting.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Travelling"
+            },
+            {
+              "key": "B",
+              "text": "Travel"
+            },
+            {
+              "key": "C",
+              "text": "Travelled"
+            }
+          ]
+        },
+        {
+          "stem": "I enjoy ________with you.",
+          "options": [
+            {
+              "key": "A",
+              "text": "work"
+            },
+            {
+              "key": "B",
+              "text": "to work"
+            },
+            {
+              "key": "C",
+              "text": "working"
+            }
+          ]
+        },
+        {
+          "stem": "I found my ________ paintings.",
+          "options": [
+            {
+              "key": "A",
+              "text": "two first small oil"
+            },
+            {
+              "key": "B",
+              "text": "first two small oil"
+            },
+            {
+              "key": "C",
+              "text": "first small two oil"
+            }
+          ]
+        },
+        {
+          "stem": "I considered ________ better not to go.",
+          "options": [
+            {
+              "key": "A",
+              "text": "it"
+            },
+            {
+              "key": "B",
+              "text": "that"
+            },
+            {
+              "key": "C",
+              "text": "/"
+            }
+          ]
+        },
+        {
+          "stem": "I would like ________ more money on clothes.",
+          "options": [
+            {
+              "key": "A",
+              "text": "spending"
+            },
+            {
+              "key": "B",
+              "text": "to spend"
+            },
+            {
+              "key": "C",
+              "text": "spend"
+            }
+          ]
+        },
+        {
+          "stem": "She has two cats. ________big cat is white, and ________ small one is black.",
+          "options": [
+            {
+              "key": "A",
+              "text": "The, a"
+            },
+            {
+              "key": "B",
+              "text": "A, the"
+            },
+            {
+              "key": "C",
+              "text": "The, the"
+            }
+          ]
+        },
+        {
+          "stem": "________ is power.",
+          "options": [
+            {
+              "key": "A",
+              "text": "The knowledge"
+            },
+            {
+              "key": "B",
+              "text": "Knowledge"
+            },
+            {
+              "key": "C",
+              "text": "A knowledge"
+            }
+          ]
+        },
+        {
+          "stem": "We ________ visit our friends in Germany in April. They invited us last week.",
+          "options": [
+            {
+              "key": "A",
+              "text": "are going to"
+            },
+            {
+              "key": "B",
+              "text": "will"
+            },
+            {
+              "key": "C",
+              "text": "are about to"
+            }
+          ]
+        },
+        {
+          "stem": "The weather is________ than it was yesterday.",
+          "options": [
+            {
+              "key": "A",
+              "text": "more bad"
+            },
+            {
+              "key": "B",
+              "text": "more worse"
+            },
+            {
+              "key": "C",
+              "text": "worse"
+            }
+          ]
+        },
+        {
+          "stem": "It is one of the best concerts I________.",
+          "options": [
+            {
+              "key": "A",
+              "text": "went to"
+            },
+            {
+              "key": "B",
+              "text": "have ever been to"
+            },
+            {
+              "key": "C",
+              "text": "had gone to"
+            }
+          ]
+        },
+        {
+          "stem": "China is no longer what it________.",
+          "options": [
+            {
+              "key": "A",
+              "text": "used to be"
+            },
+            {
+              "key": "B",
+              "text": "was used to being"
+            },
+            {
+              "key": "C",
+              "text": "used to being"
+            }
+          ]
+        },
+        {
+          "stem": "The workers are busy________models for the exhibition.",
+          "options": [
+            {
+              "key": "A",
+              "text": "to make"
+            },
+            {
+              "key": "B",
+              "text": "with making"
+            },
+            {
+              "key": "C",
+              "text": "making"
+            }
+          ]
+        },
+        {
+          "stem": "________you change your mind, I won’t be able to help you.",
+          "options": [
+            {
+              "key": "A",
+              "text": "When"
+            },
+            {
+              "key": "B",
+              "text": "Unless"
+            },
+            {
+              "key": "C",
+              "text": "While"
+            }
+          ]
+        },
+        {
+          "stem": "I have taken many photos. I’m going to get the film________.",
+          "options": [
+            {
+              "key": "A",
+              "text": "developed"
+            },
+            {
+              "key": "B",
+              "text": "developing"
+            },
+            {
+              "key": "C",
+              "text": "to be developed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "句子翻译选择",
+      "count": 60,
+      "reason": "原文件无答案",
+      "items": [
+        {
+          "stem": "Last year I often went to the library of that university. U1",
+          "options": [
+            {
+              "key": "A",
+              "text": "去年我常去那所大学的图书馆。"
+            },
+            {
+              "key": "B",
+              "text": "去年我常去那所大学的实验室。"
+            },
+            {
+              "key": "C",
+              "text": "去年我常去那所大学的文学楼。"
+            }
+          ]
+        },
+        {
+          "stem": "What does your brother do? U1",
+          "options": [
+            {
+              "key": "A",
+              "text": "你哥哥要做什么？"
+            },
+            {
+              "key": "B",
+              "text": "你哥哥在做什么？"
+            },
+            {
+              "key": "C",
+              "text": "你哥哥是做什么的？"
+            }
+          ]
+        },
+        {
+          "stem": "He does everything on his own. U2",
+          "options": [
+            {
+              "key": "A",
+              "text": "他就做自己的每件事。"
+            },
+            {
+              "key": "B",
+              "text": "他每件事都要自己做。"
+            },
+            {
+              "key": "C",
+              "text": "他确实每件事都自己做。"
+            }
+          ]
+        },
+        {
+          "stem": "The Internet is a good place where people can chat and exchange ideas. U2",
+          "options": [
+            {
+              "key": "A",
+              "text": "网络是一个大家可以聊天交流的好地方。"
+            },
+            {
+              "key": "B",
+              "text": "网络是个好地方，人们在哪里才能聊天、交流思想呢？"
+            },
+            {
+              "key": "C",
+              "text": "除了网络这个好地方，人们在哪里才能聊天、交流思想呢？"
+            }
+          ]
+        },
+        {
+          "stem": "I hardly recognized him when I saw him. He used to be heavy-weighted. U2",
+          "options": [
+            {
+              "key": "A",
+              "text": "看见他时，我努力了也没认出来。他以前很胖。"
+            },
+            {
+              "key": "B",
+              "text": "看见他时，我差点没认出来。他以前很胖。"
+            },
+            {
+              "key": "C",
+              "text": "看见他时，我几乎没认出来。他一直很胖。"
+            }
+          ]
+        },
+        {
+          "stem": "My mother often took me to visit my grandpa when he was alive. U3",
+          "options": [
+            {
+              "key": "A",
+              "text": "我爷爷还健康时，我妈妈常带我去看他。"
+            },
+            {
+              "key": "B",
+              "text": "我爷爷还活着时，我妈妈常带我去参观他。"
+            },
+            {
+              "key": "C",
+              "text": "我爷爷还在世时，我妈妈常带我去看他。"
+            }
+          ]
+        },
+        {
+          "stem": "He specializes in chemistry. U3",
+          "options": [
+            {
+              "key": "A",
+              "text": "他专攻化学。"
+            },
+            {
+              "key": "B",
+              "text": "他尤其喜欢化学。"
+            },
+            {
+              "key": "C",
+              "text": "他酷爱化学。"
+            }
+          ]
+        },
+        {
+          "stem": "I haven’t heard from him since 2000. U3",
+          "options": [
+            {
+              "key": "A",
+              "text": "2000年后我就没有听说过他了。"
+            },
+            {
+              "key": "B",
+              "text": "2000年后我就没有见到过他了。"
+            },
+            {
+              "key": "C",
+              "text": "2000年后我就没有收到过他的来信了。"
+            }
+          ]
+        },
+        {
+          "stem": "He hasn’t finished reading the book yet. U3",
+          "options": [
+            {
+              "key": "A",
+              "text": "他还没有完成就看书了。"
+            },
+            {
+              "key": "B",
+              "text": "他还没有看完这本书。"
+            },
+            {
+              "key": "C",
+              "text": "他仍然在看这本书。"
+            }
+          ]
+        },
+        {
+          "stem": "I set up my own business after graduation. U3",
+          "options": [
+            {
+              "key": "A",
+              "text": "毕业后我就开办了自己的公司。"
+            },
+            {
+              "key": "B",
+              "text": "我渐渐地建立起自己的公司。"
+            },
+            {
+              "key": "C",
+              "text": "我逐渐有了自己的生意。"
+            }
+          ]
+        },
+        {
+          "stem": "My doctor advised me to give up smoking. U3",
+          "options": [
+            {
+              "key": "A",
+              "text": "我的医生建议我抽点烟。"
+            },
+            {
+              "key": "B",
+              "text": "我的医生劝我戒烟。"
+            },
+            {
+              "key": "C",
+              "text": "我的医生问我要不要放弃抽烟。"
+            }
+          ]
+        },
+        {
+          "stem": "Almost one out of six of the students took part in the party yesterday. U4",
+          "options": [
+            {
+              "key": "A",
+              "text": "昨天，六个学生中有一个参加了聚会。"
+            },
+            {
+              "key": "B",
+              "text": "昨天，六个学生全部参加了聚会。"
+            },
+            {
+              "key": "C",
+              "text": "昨天，几乎有六分之一的学生参加了聚会。"
+            }
+          ]
+        },
+        {
+          "stem": "In 1970, China successfully launched a man-made satellite. U4",
+          "options": [
+            {
+              "key": "A",
+              "text": "1970年，中国成功地发射了一颗人造卫星。"
+            },
+            {
+              "key": "B",
+              "text": "1970年，中国成功地开发了一颗人造卫星。"
+            },
+            {
+              "key": "C",
+              "text": "1970年，中国成功地上市了一颗人造卫星。"
+            }
+          ]
+        },
+        {
+          "stem": "She doesn’t have to take a shower every morning. U4",
+          "options": [
+            {
+              "key": "A",
+              "text": "她没必要每天早上都做秀。"
+            },
+            {
+              "key": "B",
+              "text": "她没必要每天早上都洗淋浴。"
+            },
+            {
+              "key": "C",
+              "text": "她没必要每天早上都吃药。"
+            }
+          ]
+        },
+        {
+          "stem": "I can lift this stone. U4",
+          "options": [
+            {
+              "key": "A",
+              "text": "我能举起这块石头。"
+            },
+            {
+              "key": "B",
+              "text": "我能移开这块泥土。"
+            },
+            {
+              "key": "C",
+              "text": "我能挪动这个炉子。"
+            }
+          ]
+        },
+        {
+          "stem": "I’ll have a white coffee and toast. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "我要一杯白色的咖啡和吐司。"
+            },
+            {
+              "key": "B",
+              "text": "我要一杯清咖啡和吐司。"
+            },
+            {
+              "key": "C",
+              "text": "我要一杯加奶咖啡和吐司。"
+            }
+          ]
+        },
+        {
+          "stem": "You won’t find a ticket for the match. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "你不会找到比赛用的球拍的。"
+            },
+            {
+              "key": "B",
+              "text": "你不会搞到看比赛的票的。"
+            },
+            {
+              "key": "C",
+              "text": "你不会弄到相应的票的。"
+            }
+          ]
+        },
+        {
+          "stem": "On our way back, we met Mr. Smith. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "在对面的路上，我们遇到了史密斯先生。"
+            },
+            {
+              "key": "B",
+              "text": "在后面的路上，我们遇到了史密斯先生。"
+            },
+            {
+              "key": "C",
+              "text": "在回来的路上，我们遇到了史密斯先生。"
+            }
+          ]
+        },
+        {
+          "stem": "You can go into this building and explore it by yourself. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "你可以自己去这栋楼把它炸了。"
+            },
+            {
+              "key": "B",
+              "text": "你可以亲自进到这栋楼里探个究竟。"
+            },
+            {
+              "key": "C",
+              "text": "你可以自己进到这栋楼里寻宝。"
+            }
+          ]
+        },
+        {
+          "stem": "Have you ever seen the beautiful views of the West Lake? U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "你见过西湖的美景吗？"
+            },
+            {
+              "key": "B",
+              "text": "你见过对西湖美景的评论吗？"
+            },
+            {
+              "key": "C",
+              "text": "你见过对西湖的美好评论吗？"
+            }
+          ]
+        },
+        {
+          "stem": "It began to rain last night and lasted until this afternoon. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "昨晚开始下雨，最后，今天下午停了。"
+            },
+            {
+              "key": "B",
+              "text": "大雨昨晚开始下，一直持续到今天下午。"
+            },
+            {
+              "key": "C",
+              "text": "前天晚上开始下雨，今天下午才停。"
+            }
+          ]
+        },
+        {
+          "stem": "They are all typical of Hollywood movies. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "它们是好莱坞电影的典型代表。"
+            },
+            {
+              "key": "B",
+              "text": "他们是好莱坞电影的典型演员。"
+            },
+            {
+              "key": "C",
+              "text": "它们就是好莱坞电影。"
+            }
+          ]
+        },
+        {
+          "stem": "Parents agree that computer games only do harm to children. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "家长们都同意，电脑游戏对孩子只有一点帮助。"
+            },
+            {
+              "key": "B",
+              "text": "家长们一致认为，电脑游戏只会引导孩子做错事。"
+            },
+            {
+              "key": "C",
+              "text": "家长们都认为，电脑游戏对孩子有害无益。"
+            }
+          ]
+        },
+        {
+          "stem": "I’m taking the bus to school right now. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "我正在坐汽车回学校。"
+            },
+            {
+              "key": "B",
+              "text": "我马上就坐汽车回学校。"
+            },
+            {
+              "key": "C",
+              "text": "我现在就带着汽车回学校。"
+            }
+          ]
+        },
+        {
+          "stem": "My parents will be lonely without me. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "我不在，我父母会孤独的。"
+            },
+            {
+              "key": "B",
+              "text": "没有我，我父母就独立了。"
+            },
+            {
+              "key": "C",
+              "text": "没有我，我父母就轻松了。"
+            }
+          ]
+        },
+        {
+          "stem": "Peter might be playing basketball. U5",
+          "options": [
+            {
+              "key": "A",
+              "text": "彼得可能会打篮球。"
+            },
+            {
+              "key": "B",
+              "text": "彼得可能在打篮球。"
+            },
+            {
+              "key": "C",
+              "text": "彼得可能擅长篮球。"
+            }
+          ]
+        },
+        {
+          "stem": "Patients are advised to cut down on their consumption of alcohol. U6",
+          "options": [
+            {
+              "key": "A",
+              "text": "要耐心地降低酒的消耗。"
+            },
+            {
+              "key": "B",
+              "text": "建议降低酒的消费。"
+            },
+            {
+              "key": "C",
+              "text": "建议病人减少饮酒量。"
+            }
+          ]
+        },
+        {
+          "stem": "Do you have any proof that this man stole your bag? U6",
+          "options": [
+            {
+              "key": "A",
+              "text": "你有证据证明这个人偷了你的包吗？"
+            },
+            {
+              "key": "B",
+              "text": "你是否确信这个人偷了你的包？"
+            },
+            {
+              "key": "C",
+              "text": "你有证人证明这个人偷了你的包吗？"
+            }
+          ]
+        },
+        {
+          "stem": "Tom is not as handsome as Jack. U6",
+          "options": [
+            {
+              "key": "A",
+              "text": "汤姆跟杰克一样英俊。"
+            },
+            {
+              "key": "B",
+              "text": "汤姆不如杰克英俊。"
+            },
+            {
+              "key": "C",
+              "text": "杰克不如汤姆英俊。"
+            }
+          ]
+        },
+        {
+          "stem": "Jane is the best singer in her class. U6",
+          "options": [
+            {
+              "key": "A",
+              "text": "简在她的班里歌唱得最好。"
+            },
+            {
+              "key": "B",
+              "text": "简在她的班里是个最优秀的单身女。"
+            },
+            {
+              "key": "C",
+              "text": "简在她的班里身材最高挑。"
+            }
+          ]
+        },
+        {
+          "stem": "If you cook the supper, I’ll wash the dishes. U6",
+          "options": [
+            {
+              "key": "A",
+              "text": "是否你做晚饭我洗碗？"
+            },
+            {
+              "key": "B",
+              "text": "要是你煮汤，我就洗碗。"
+            },
+            {
+              "key": "C",
+              "text": "如果你做晚饭，我就洗碗。"
+            }
+          ]
+        },
+        {
+          "stem": "I guess she will get used to the life in America. U7",
+          "options": [
+            {
+              "key": "A",
+              "text": "我想她会习惯在美国的生活。"
+            },
+            {
+              "key": "B",
+              "text": "我猜测她曾经在美国的生活。"
+            },
+            {
+              "key": "C",
+              "text": "我想她曾经在美国过得很好。"
+            }
+          ]
+        },
+        {
+          "stem": "I suppose he will lend you some money. U7",
+          "options": [
+            {
+              "key": "A",
+              "text": "我估计他会跟你借钱的。"
+            },
+            {
+              "key": "B",
+              "text": "我建议他借钱给你。"
+            },
+            {
+              "key": "C",
+              "text": "我想他会借钱给你的。"
+            }
+          ]
+        },
+        {
+          "stem": "Our school was founded in 1957. U7",
+          "options": [
+            {
+              "key": "A",
+              "text": "我们学校成立于1957年。"
+            },
+            {
+              "key": "B",
+              "text": "我们学校被发现于1957年。"
+            },
+            {
+              "key": "C",
+              "text": "我们学校于1957年被外界所知。"
+            }
+          ]
+        },
+        {
+          "stem": "Please remember to close the windows before you leave. U7",
+          "options": [
+            {
+              "key": "A",
+              "text": "请记住你离开前关好了门窗。"
+            },
+            {
+              "key": "B",
+              "text": "请记住离开前关好门窗。"
+            },
+            {
+              "key": "C",
+              "text": "记得你关好了门窗。"
+            }
+          ]
+        },
+        {
+          "stem": "We hadn’t even arrived at the airport when the plane took off. U8",
+          "options": [
+            {
+              "key": "A",
+              "text": "飞机降落时我们甚至还没赶到机场。"
+            },
+            {
+              "key": "B",
+              "text": "飞机起飞时我们甚至还没赶到机场。"
+            },
+            {
+              "key": "C",
+              "text": "飞机被拖走时我们甚至还没赶到机场。"
+            }
+          ]
+        },
+        {
+          "stem": "I learnt yesterday that his mother had gone abroad. U8",
+          "options": [
+            {
+              "key": "A",
+              "text": "我昨天得知他妈妈已经出国了。"
+            },
+            {
+              "key": "B",
+              "text": "我得知他妈妈已经在昨天出国了。"
+            },
+            {
+              "key": "C",
+              "text": "昨天我得知他妈妈上船了。"
+            }
+          ]
+        },
+        {
+          "stem": "He didn’t go to bed until he had finished his work. U8",
+          "options": [
+            {
+              "key": "A",
+              "text": "他把工作做完后才去睡觉。"
+            },
+            {
+              "key": "B",
+              "text": "他要完成工作才去睡觉。"
+            },
+            {
+              "key": "C",
+              "text": "他完成了工作，所以就去睡觉了。"
+            }
+          ]
+        },
+        {
+          "stem": "The old lady was looking at him from head to foot. U8",
+          "options": [
+            {
+              "key": "A",
+              "text": "那位老太太从头到脚都很好看。"
+            },
+            {
+              "key": "B",
+              "text": "那位老太太从头到脚都是他的样子。"
+            },
+            {
+              "key": "C",
+              "text": "那位老太太从头到脚地看着他。"
+            }
+          ]
+        },
+        {
+          "stem": "I suddenly saw a spider on the ceiling. U8",
+          "options": [
+            {
+              "key": "A",
+              "text": "我突然看到天花板上有个蜘蛛。"
+            },
+            {
+              "key": "B",
+              "text": "我突然看到房顶上有个辣椒。"
+            },
+            {
+              "key": "C",
+              "text": "我突然看到扶手上有个钩子。"
+            }
+          ]
+        },
+        {
+          "stem": "What can you see if you shut your eyes? U8",
+          "options": [
+            {
+              "key": "A",
+              "text": "如果蒙上眼睛，你还能看到什么？"
+            },
+            {
+              "key": "B",
+              "text": "如果闭上眼睛，你还能看到什么？"
+            },
+            {
+              "key": "C",
+              "text": "如果眨巴一下眼睛，你还能看到什么？"
+            }
+          ]
+        },
+        {
+          "stem": "I had to admit that I know little about economics. U8",
+          "options": [
+            {
+              "key": "A",
+              "text": "我得承认，我对经济学所知甚少。"
+            },
+            {
+              "key": "B",
+              "text": "我必须承认，我了解一点点经济学知识。"
+            },
+            {
+              "key": "C",
+              "text": "我要承认，我对经济有点了解。"
+            }
+          ]
+        },
+        {
+          "stem": "His writing has improved greatly this semester. U8",
+          "options": [
+            {
+              "key": "A",
+              "text": "这个学期，他的书法有了很大进步。"
+            },
+            {
+              "key": "B",
+              "text": "这个夏天，他的写作有了很大进步。"
+            },
+            {
+              "key": "C",
+              "text": "这个学期，他的写作有了很大进步。"
+            }
+          ]
+        },
+        {
+          "stem": "The new road meets the villagers’ long-felt need.",
+          "options": [
+            {
+              "key": "A",
+              "text": "这条新路解决了村民们长久以来的需求。"
+            },
+            {
+              "key": "B",
+              "text": "这条新路遭遇了村民们的长久抵抗。"
+            },
+            {
+              "key": "C",
+              "text": "这条新路满足了村民们的需求，他们表示真心地感谢。"
+            }
+          ]
+        },
+        {
+          "stem": "If I left my mobile phone at home, I would go back for it. U9",
+          "options": [
+            {
+              "key": "A",
+              "text": "如果我真的把手机落在家里了，我就回去取了。"
+            },
+            {
+              "key": "B",
+              "text": "我把手机落在家里了，我回去取。"
+            },
+            {
+              "key": "C",
+              "text": "我把手机落在家里了，我会回去取的。"
+            }
+          ]
+        },
+        {
+          "stem": "He said he had learnt about three thousand English words by the end of middle school. U9",
+          "options": [
+            {
+              "key": "A",
+              "text": "他说到学期中时，他大约学了3000个英语单词。"
+            },
+            {
+              "key": "B",
+              "text": "他说到期末时，他大约学了3000个英语单词。"
+            },
+            {
+              "key": "C",
+              "text": "他说到中学毕业时，他大约学了3000个英语单词。"
+            }
+          ]
+        },
+        {
+          "stem": "He said he had won the first place in the English speech contest. U9",
+          "options": [
+            {
+              "key": "A",
+              "text": "他说在英语演讲竞赛中，他获得了第一名。"
+            },
+            {
+              "key": "B",
+              "text": "他说在英语话语比赛中，他赢得了一等奖。"
+            },
+            {
+              "key": "C",
+              "text": "他说在英语语言比赛中，他获得了第一名。"
+            }
+          ]
+        },
+        {
+          "stem": "He is deeply moved. U10",
+          "options": [
+            {
+              "key": "A",
+              "text": "他被狠狠地移了位。"
+            },
+            {
+              "key": "B",
+              "text": "他被深深地感动了。"
+            },
+            {
+              "key": "C",
+              "text": "他被彻底地征服了。"
+            }
+          ]
+        },
+        {
+          "stem": "You speak English very well. U10",
+          "options": [
+            {
+              "key": "A",
+              "text": "你讲英语，很好。"
+            },
+            {
+              "key": "B",
+              "text": "你说，英语很好。"
+            },
+            {
+              "key": "C",
+              "text": "你英语讲得很好。"
+            }
+          ]
+        },
+        {
+          "stem": "Some people are fighting against this new style. U10",
+          "options": [
+            {
+              "key": "A",
+              "text": "有些人正在抵制这种新风尚。"
+            },
+            {
+              "key": "B",
+              "text": "有些人正和这种新风尚作对。"
+            },
+            {
+              "key": "C",
+              "text": "有些人正和这种新风尚打架。"
+            }
+          ]
+        },
+        {
+          "stem": "It is a dialogue between two languages and cultures. U10",
+          "options": [
+            {
+              "key": "A",
+              "text": "这是两种语言和文化之间的较量。"
+            },
+            {
+              "key": "B",
+              "text": "这是两种语言和文化之间的对话。"
+            },
+            {
+              "key": "C",
+              "text": "这是两种语言和文化之间的谈判。"
+            }
+          ]
+        },
+        {
+          "stem": "In New York City, one in five people speaks Spanish at home. U10",
+          "options": [
+            {
+              "key": "A",
+              "text": "在纽约市，五分之一的人们在国内说西班牙语。"
+            },
+            {
+              "key": "B",
+              "text": "在纽约市，五分之一的西班牙人在家里说西班牙语。"
+            },
+            {
+              "key": "C",
+              "text": "在纽约市，每五个人里就有一个人在家里说西班牙语。"
+            }
+          ]
+        },
+        {
+          "stem": "I read something in the newspaper that you may be interested in. U10",
+          "options": [
+            {
+              "key": "A",
+              "text": "我在报纸上看到了你也许会感兴趣的事情。"
+            },
+            {
+              "key": "B",
+              "text": "我在你也许会感兴趣的报纸上看到了一些消息。"
+            },
+            {
+              "key": "C",
+              "text": "我在报纸上看到了一些消息，你一定会感兴趣。"
+            }
+          ]
+        },
+        {
+          "stem": "You are not who I thought you were. U10",
+          "options": [
+            {
+              "key": "A",
+              "text": "你不是我想的那个人。"
+            },
+            {
+              "key": "B",
+              "text": "你不是我原先所想的那种人。"
+            },
+            {
+              "key": "C",
+              "text": "你不是那谁，我以为。"
+            }
+          ]
+        },
+        {
+          "stem": "I do not know the man who wrote the article. U10",
+          "options": [
+            {
+              "key": "A",
+              "text": "我不知道是谁写的这篇文章。"
+            },
+            {
+              "key": "B",
+              "text": "我不认识那个人。谁写的文章？"
+            },
+            {
+              "key": "C",
+              "text": "我不认识写这篇文章的那个人。"
+            }
+          ]
+        },
+        {
+          "stem": "I like a jacket and tie on top instead of a T-shirt. U11",
+          "options": [
+            {
+              "key": "A",
+              "text": "我喜欢夹克衫，上面打领带，不喜欢T恤衫。"
+            },
+            {
+              "key": "B",
+              "text": "我喜欢上面穿夹克打领带，不喜欢穿T恤。"
+            },
+            {
+              "key": "C",
+              "text": "我喜欢夹克衫和领带，不喜欢T恤。"
+            }
+          ]
+        },
+        {
+          "stem": "You look very smart in your new suit. U11",
+          "options": [
+            {
+              "key": "A",
+              "text": "你穿上新衣服显得很帅。"
+            },
+            {
+              "key": "B",
+              "text": "你穿上新衣服显得很聪明。"
+            },
+            {
+              "key": "C",
+              "text": "你穿上新衣服显得很挺。"
+            }
+          ]
+        },
+        {
+          "stem": "You can learn how to type there. U11",
+          "options": [
+            {
+              "key": "A",
+              "text": "你可以学习如何在那里打字。"
+            },
+            {
+              "key": "B",
+              "text": "在那里你可以学习打字。"
+            },
+            {
+              "key": "C",
+              "text": "你会了解怎么打字的。"
+            }
+          ]
+        },
+        {
+          "stem": "The Japanese I know works very hard. U12",
+          "options": [
+            {
+              "key": "A",
+              "text": "我知道日本人工作很努力。"
+            },
+            {
+              "key": "B",
+              "text": "我知道日本人的工作很难做。"
+            },
+            {
+              "key": "C",
+              "text": "我认识的那个日本人工作很勤奋。"
+            }
+          ]
+        },
+        {
+          "stem": "Sarah was annoyed because Peter was telling the lies again. U12",
+          "options": [
+            {
+              "key": "A",
+              "text": "萨拉很烦恼，因为彼得又在说谎了。"
+            },
+            {
+              "key": "B",
+              "text": "萨拉很生气，因为彼得又告诉她要走。"
+            },
+            {
+              "key": "C",
+              "text": "萨拉很震怒，因为彼得又要她躺下。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

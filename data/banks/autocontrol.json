@@ -1,0 +1,6695 @@
+{
+  "subjectId": "autocontrol",
+  "subjectName": "自动控制原理",
+  "source": "autocontrol.docx",
+  "generatedAt": "2026-11-30T09:44:40.658Z",
+  "counts": {
+    "judge": 139,
+    "single": 100,
+    "multiple": 44,
+    "total": 283
+  },
+  "answerDistribution": {
+    "judge": {
+      "F": 75,
+      "T": 64
+    },
+    "single": {
+      "A": 25,
+      "D": 25,
+      "B": 25,
+      "C": 25
+    },
+    "multiple": {}
+  },
+  "warnings": [],
+  "passages": [],
+  "questions": [
+    {
+      "id": "ac-judge-001",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "反馈通常是指对系统稳定性、快速性和准确性提出的综合要求。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 1
+    },
+    {
+      "id": "ac-judge-002",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "反馈通常是指把系统输出或输出的函数送回输入端并参与控制的过程。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 2
+    },
+    {
+      "id": "ac-judge-003",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“复合控制”主要指在无人直接参与或少人参与条件下使被控对象按预定规律运行的技术。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 3
+    },
+    {
+      "id": "ac-judge-004",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“复合控制”主要指把前馈控制和反馈控制结合以改善系统性能的控制方式。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 4
+    },
+    {
+      "id": "ac-judge-005",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，开环控制可理解为用方框和信号线表示系统组成及信号关系的图形模型。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 5
+    },
+    {
+      "id": "ac-judge-006",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，开环控制可理解为系统输出接近期望值的程度。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 6
+    },
+    {
+      "id": "ac-judge-007",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "性能要求的基本含义是对系统稳定性、快速性和准确性提出的综合要求。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 7
+    },
+    {
+      "id": "ac-judge-008",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "扰动量通常是指影响被控量但通常不希望出现的外部或内部作用。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 8
+    },
+    {
+      "id": "ac-judge-009",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "控制精度的基本含义是系统输出接近期望值的程度。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 9
+    },
+    {
+      "id": "ac-judge-010",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "控制系统通常是指控制系统中需要实现规定运动状态或工艺参数的设备或过程。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 10
+    },
+    {
+      "id": "ac-judge-011",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "控制系统通常是指由被控对象、控制器、执行机构和测量环节等组成的整体。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 11
+    },
+    {
+      "id": "ac-judge-012",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“给定量”主要指代表期望输出或目标值的输入信号。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 12
+    },
+    {
+      "id": "ac-judge-013",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“给定量”主要指用方框和信号线表示系统组成及信号关系的图形模型。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 13
+    },
+    {
+      "id": "ac-judge-014",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“自动控制”主要指在无人直接参与或少人参与条件下使被控对象按预定规律运行的技术。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 14
+    },
+    {
+      "id": "ac-judge-015",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“自动控制”主要指影响被控量但通常不希望出现的外部或内部作用。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 15
+    },
+    {
+      "id": "ac-judge-016",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，被控对象可理解为控制系统中需要实现规定运动状态或工艺参数的设备或过程。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 16
+    },
+    {
+      "id": "ac-judge-017",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，被控对象可理解为用方框和信号线表示系统组成及信号关系的图形模型。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 17
+    },
+    {
+      "id": "ac-judge-018",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "被控量的基本含义是需要保持、跟踪或调节的系统输出量。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 18
+    },
+    {
+      "id": "ac-judge-019",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，负反馈可理解为代表期望输出或目标值的输入信号。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 19
+    },
+    {
+      "id": "ac-judge-020",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，负反馈可理解为反馈信号与给定信号比较后形成减小偏差的作用。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 20
+    },
+    {
+      "id": "ac-judge-021",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "闭环控制的基本含义是对系统稳定性、快速性和准确性提出的综合要求。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 21
+    },
+    {
+      "id": "ac-judge-022",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "闭环控制的基本含义是输出量不参与反馈且控制作用不根据输出偏差修正的方式。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 22
+    },
+    {
+      "id": "ac-judge-023",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "传递函数的基本含义是在不改变输入输出关系前提下对方框图进行化简的过程。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 23
+    },
+    {
+      "id": "ac-judge-024",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "传递函数的基本含义是零初始条件下输出拉氏变换与输入拉氏变换之比。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 24
+    },
+    {
+      "id": "ac-judge-025",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，信号流向可理解为把时间函数变换为复变量函数以便分析线性系统的方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 25
+    },
+    {
+      "id": "ac-judge-026",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“开环传递函数”主要指利用软件函数进行传递函数建模、响应分析和稳定性分析的方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 26
+    },
+    {
+      "id": "ac-judge-027",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“开环传递函数”主要指反馈回路断开后前向通道与反馈通道传递函数的乘积或等效表达。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 27
+    },
+    {
+      "id": "ac-judge-028",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，拉氏变换可理解为由二阶微分方程描述并可能出现振荡响应的环节。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 28
+    },
+    {
+      "id": "ac-judge-029",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，拉氏变换可理解为系统误差信号与输入或扰动之间的传递函数。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 29
+    },
+    {
+      "id": "ac-judge-030",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "数学模型通常是指在不改变输入输出关系前提下对方框图进行化简的过程。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 30
+    },
+    {
+      "id": "ac-judge-031",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "数学模型通常是指系统初始储能和初始输出均为零的分析条件。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 31
+    },
+    {
+      "id": "ac-judge-032",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“方框图”主要指用方框和信号线表示系统组成及信号关系的图形模型。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 32
+    },
+    {
+      "id": "ac-judge-033",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "终值定理通常是指采样系统在稳态时离散误差信号的极限值。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 33
+    },
+    {
+      "id": "ac-judge-034",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "结构图等效变换的基本含义是利用软件函数进行传递函数建模、响应分析和稳定性分析的方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 34
+    },
+    {
+      "id": "ac-judge-035",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "结构图等效变换的基本含义是在不改变输入输出关系前提下对方框图进行化简的过程。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 35
+    },
+    {
+      "id": "ac-judge-036",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，误差传递函数可理解为描述系统输入、输出及内部变量关系的数学表达。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 36
+    },
+    {
+      "id": "ac-judge-037",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，误差传递函数可理解为输出相对于输入延迟一定时间但波形不变的环节。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 37
+    },
+    {
+      "id": "ac-judge-038",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "闭环传递函数通常是指在不改变输入输出关系前提下对方框图进行化简的过程。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 38
+    },
+    {
+      "id": "ac-judge-039",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "闭环传递函数通常是指闭环系统输出量与输入量之间的传递函数。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 39
+    },
+    {
+      "id": "ac-judge-040",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，零初始条件可理解为把时间函数变换为复变量函数以便分析线性系统的方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 40
+    },
+    {
+      "id": "ac-judge-041",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，零初始条件可理解为系统初始储能和初始输出均为零的分析条件。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 41
+    },
+    {
+      "id": "ac-judge-042",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“典型环节动态特性实验”主要指只测量采样系统量化误差，不观察时间响应特征。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 42
+    },
+    {
+      "id": "ac-judge-043",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "微分环节的基本含义是输出与输入变化率成比例并反映变化趋势的环节。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 43
+    },
+    {
+      "id": "ac-judge-044",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "惯性环节通常是指具有一阶动态滞后特性的典型环节。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 44
+    },
+    {
+      "id": "ac-judge-045",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“振荡环节”主要指由二阶微分方程描述并可能出现振荡响应的环节。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 45
+    },
+    {
+      "id": "ac-judge-046",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“振荡环节”主要指系统初始储能和初始输出均为零的分析条件。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 46
+    },
+    {
+      "id": "ac-judge-047",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“比例环节”主要指输出与输入成比例关系且无动态滞后的典型环节。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 47
+    },
+    {
+      "id": "ac-judge-048",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，积分环节可理解为具有一阶动态滞后特性的典型环节。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 48
+    },
+    {
+      "id": "ac-judge-049",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，积分环节可理解为输出等于输入对时间积分并使相位滞后的环节。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 49
+    },
+    {
+      "id": "ac-judge-050",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "纯滞后环节通常是指输出相对于输入延迟一定时间但波形不变的环节。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 50
+    },
+    {
+      "id": "ac-judge-051",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“一阶系统”主要指由一阶微分方程描述且通常只有一个惯性储能环节的系统。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 51
+    },
+    {
+      "id": "ac-judge-052",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“一阶系统”主要指通过特征方程系数构造判据表判断线性系统稳定性的方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 52
+    },
+    {
+      "id": "ac-judge-053",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "上升时间通常是指反映二阶系统阻尼程度并影响超调和振荡的参数。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 53
+    },
+    {
+      "id": "ac-judge-054",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "上升时间通常是指由二阶微分方程描述并具有两个独立储能因素的系统。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 54
+    },
+    {
+      "id": "ac-judge-055",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，二阶系统可理解为响应最大值超过稳态值的相对程度。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 55
+    },
+    {
+      "id": "ac-judge-056",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，二阶系统可理解为通过特征方程系数构造判据表判断线性系统稳定性的方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 56
+    },
+    {
+      "id": "ac-judge-057",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "二阶系统特性实验通常是指观察阻尼比和自然频率对二阶系统响应影响的实验。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 57
+    },
+    {
+      "id": "ac-judge-058",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，单位斜坡输入可理解为阶次高于二阶并可通过主导极点近似分析的系统。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 58
+    },
+    {
+      "id": "ac-judge-059",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，单位斜坡输入可理解为随时间线性增加且常用于考察速度跟踪性能的输入。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 59
+    },
+    {
+      "id": "ac-judge-060",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "单位脉冲输入的基本含义是作用时间极短但面积为一的理想输入。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 60
+    },
+    {
+      "id": "ac-judge-061",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "单位阶跃输入通常是指幅值由零突然变化到一并保持不变的典型输入。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 61
+    },
+    {
+      "id": "ac-judge-062",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "单位阶跃输入通常是指通过特征方程系数构造判据表判断线性系统稳定性的方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 62
+    },
+    {
+      "id": "ac-judge-063",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，峰值时间可理解为响应达到第一个峰值所经历的时间。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 63
+    },
+    {
+      "id": "ac-judge-064",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“时域分析法”主要指作用时间极短但面积为一的理想输入。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 64
+    },
+    {
+      "id": "ac-judge-065",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“时域分析法”主要指阶次高于二阶并可通过主导极点近似分析的系统。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 65
+    },
+    {
+      "id": "ac-judge-066",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "时间常数通常是指作用时间极短但面积为一的理想输入。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 66
+    },
+    {
+      "id": "ac-judge-067",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "时间常数通常是指表征一阶系统响应快慢的重要参数。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 67
+    },
+    {
+      "id": "ac-judge-068",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "稳态误差通常是指响应最大值超过稳态值的相对程度。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 68
+    },
+    {
+      "id": "ac-judge-069",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "稳态误差通常是指系统受扰后能否恢复到原平衡状态或趋于有限输出的性质。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 69
+    },
+    {
+      "id": "ac-judge-070",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，系统型别可理解为开环传递函数中积分环节的个数。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 70
+    },
+    {
+      "id": "ac-judge-071",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“自然频率”主要指由二阶微分方程描述并具有两个独立储能因素的系统。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 71
+    },
+    {
+      "id": "ac-judge-072",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“自然频率”主要指表征二阶系统固有振荡快慢的参数。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 72
+    },
+    {
+      "id": "ac-judge-073",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“调节时间”主要指响应进入并保持在允许误差带内所需的时间。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 73
+    },
+    {
+      "id": "ac-judge-074",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "超调量的基本含义是响应最大值超过稳态值的相对程度。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 74
+    },
+    {
+      "id": "ac-judge-075",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "超调量的基本含义是随时间线性增加且常用于考察速度跟踪性能的输入。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 75
+    },
+    {
+      "id": "ac-judge-076",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "阻尼比的基本含义是反映二阶系统阻尼程度并影响超调和振荡的参数。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 76
+    },
+    {
+      "id": "ac-judge-077",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "阻尼比的基本含义是由一阶微分方程描述且通常只有一个惯性储能环节的系统。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 77
+    },
+    {
+      "id": "ac-judge-078",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "静态误差系数的基本含义是通过特征方程系数构造判据表判断线性系统稳定性的方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 78
+    },
+    {
+      "id": "ac-judge-079",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "高阶系统的基本含义是系统达到稳态后期望输出与实际输出之间的偏差。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 79
+    },
+    {
+      "id": "ac-judge-080",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“劳斯判据”主要指响应首次从低幅值上升到规定幅值所需的时间。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 80
+    },
+    {
+      "id": "ac-judge-081",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "稳定性通常是指系统受扰后能否恢复到原平衡状态或趋于有限输出的性质。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 81
+    },
+    {
+      "id": "ac-judge-082",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，主导极点可理解为对系统动态响应起主要影响作用的闭环极点。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 82
+    },
+    {
+      "id": "ac-judge-083",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分离点的基本含义是多条根轨迹在实轴上分开或汇合的位置。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 83
+    },
+    {
+      "id": "ac-judge-084",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "实轴根轨迹通常是指使开环传递函数分子为零的复平面点。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 84
+    },
+    {
+      "id": "ac-judge-085",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“广义根轨迹”主要指除开环增益外其他参数变化时形成的根轨迹。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 85
+    },
+    {
+      "id": "ac-judge-086",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "开环极点通常是指使开环传递函数分母为零的复平面点。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 86
+    },
+    {
+      "id": "ac-judge-087",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“开环零点”主要指使开环传递函数分子为零的复平面点。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 87
+    },
+    {
+      "id": "ac-judge-088",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "根轨迹的基本含义是开环增益变化时闭环特征根在复平面上的轨迹。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 88
+    },
+    {
+      "id": "ac-judge-089",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“根轨迹分支”主要指闭环特征方程的根并决定系统动态特性。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 89
+    },
+    {
+      "id": "ac-judge-090",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "根轨迹方程的基本含义是闭环特征方程整理后用于确定根轨迹的条件表达。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 90
+    },
+    {
+      "id": "ac-judge-091",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，渐近线可理解为当闭环极点趋向无穷远时根轨迹接近的直线。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 91
+    },
+    {
+      "id": "ac-judge-092",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，闭环极点可理解为闭环特征方程的根并决定系统动态特性。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 92
+    },
+    {
+      "id": "ac-judge-093",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，三频段可理解为按低频、中频和高频划分开环对数幅频特性的分析方法。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 93
+    },
+    {
+      "id": "ac-judge-094",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，伯德图只包含对数幅频特性，不包含相频特性。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 94
+    },
+    {
+      "id": "ac-judge-095",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "奈奎斯特判据的基本含义是系统输出相位相对于输入相位随频率变化的关系。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 95
+    },
+    {
+      "id": "ac-judge-096",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“对数幅频特性”主要指用分贝表示幅值并以对数频率为横坐标的频率特性。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 96
+    },
+    {
+      "id": "ac-judge-097",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“峰值频率”主要指用分贝表示幅值并以对数频率为横坐标的频率特性。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 97
+    },
+    {
+      "id": "ac-judge-098",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“幅值裕量”主要指系统在相位交叉频率处距离临界稳定的幅值储备。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 98
+    },
+    {
+      "id": "ac-judge-099",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "幅相特性曲线的基本含义是在复平面上表示频率特性随频率变化轨迹的曲线。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 99
+    },
+    {
+      "id": "ac-judge-100",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "截止频率的基本含义是通过施加正弦信号测取系统频率特性的实验方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 100
+    },
+    {
+      "id": "ac-judge-101",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "最小相位系统通常是指闭环幅频特性达到峰值时对应的频率。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 101
+    },
+    {
+      "id": "ac-judge-102",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "相位裕量通常是指系统在相位交叉频率处距离临界稳定的幅值储备。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 102
+    },
+    {
+      "id": "ac-judge-103",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "相频特性通常是指通过施加正弦信号测取系统频率特性的实验方法。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 103
+    },
+    {
+      "id": "ac-judge-104",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，穿越频率可理解为闭环幅频特性的最大值并反映振荡倾向。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 104
+    },
+    {
+      "id": "ac-judge-105",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "谐振峰值通常是指闭环幅频特性的最大值并反映振荡倾向。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 105
+    },
+    {
+      "id": "ac-judge-106",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "谐波输入实验的基本含义是由对数幅频特性和相频特性组成的频域图形。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 106
+    },
+    {
+      "id": "ac-judge-107",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "频域分析法通常是指闭环幅频特性下降到规定幅值时对应的频率。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 107
+    },
+    {
+      "id": "ac-judge-108",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“频宽”主要指闭环系统能较好复现输入信号的频率范围。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 108
+    },
+    {
+      "id": "ac-judge-109",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，频率特性可理解为系统正弦稳态输出与输入的幅值比和相位差随频率变化的关系。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 109
+    },
+    {
+      "id": "ac-judge-110",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "PID控制通常是指比例、积分和微分三种作用组合形成的控制规律。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 110
+    },
+    {
+      "id": "ac-judge-111",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“PI控制”主要指按二阶系统期望动态指标选择校正参数的工程设计模型。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 111
+    },
+    {
+      "id": "ac-judge-112",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，串联校正可理解为按二阶系统期望动态指标选择校正参数的工程设计模型。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 112
+    },
+    {
+      "id": "ac-judge-113",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，串联校正实验可理解为比较校正前后系统动态性能和稳态性能变化的实验。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 113
+    },
+    {
+      "id": "ac-judge-114",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“二阶最佳模型”主要指按二阶系统期望动态指标选择校正参数的工程设计模型。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 114
+    },
+    {
+      "id": "ac-judge-115",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，反馈校正可理解为根据指标建立模型、分析性能、选择校正并验证结果的过程。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 115
+    },
+    {
+      "id": "ac-judge-116",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "复合校正的基本含义是结合反馈与前馈或多种校正方式的综合校正方法。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 116
+    },
+    {
+      "id": "ac-judge-117",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "工程设计步骤通常是指比例控制和积分控制组合形成的基本控制规律。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 117
+    },
+    {
+      "id": "ac-judge-118",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "微分控制的基本含义是根据指标建立模型、分析性能、选择校正并验证结果的过程。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 118
+    },
+    {
+      "id": "ac-judge-119",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "比例控制通常是指利用相位超前作用改善系统快速性和稳定裕度的校正方式。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 119
+    },
+    {
+      "id": "ac-judge-120",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“滞后校正”主要指比例、积分和微分三种作用组合形成的控制规律。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 120
+    },
+    {
+      "id": "ac-judge-121",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "滞后超前校正通常是指同时利用滞后和超前作用兼顾稳态精度与动态性能的校正。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 121
+    },
+    {
+      "id": "ac-judge-122",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，积分控制可理解为控制作用与偏差积分相关并可减小或消除稳态误差的规律。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 122
+    },
+    {
+      "id": "ac-judge-123",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“系统校正”主要指通过附加环节或调整参数改善控制系统性能的设计方法。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 123
+    },
+    {
+      "id": "ac-judge-124",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "超前校正的基本含义是只用于提高低频增益，不能改善相位裕量和快速性。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 124
+    },
+    {
+      "id": "ac-judge-125",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“Z反变换”主要指由Z域函数求取离散时间序列的过程。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 125
+    },
+    {
+      "id": "ac-judge-126",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "Z变换的基本含义是把连续幅值信号近似表示为有限幅值等级的过程。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 126
+    },
+    {
+      "id": "ac-judge-127",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "保持器通常是指把连续系统或信号转化为离散形式进行分析的过程。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 127
+    },
+    {
+      "id": "ac-judge-128",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "离散化的基本含义是把连续系统或信号转化为离散形式进行分析的过程。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 128
+    },
+    {
+      "id": "ac-judge-129",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "脉冲传递函数通常是指由Z域函数求取离散时间序列的过程。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 129
+    },
+    {
+      "id": "ac-judge-130",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "采样周期的基本含义是描述采样系统离散输入输出关系的传递函数。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 130
+    },
+    {
+      "id": "ac-judge-131",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，采样控制系统可理解为在一个采样周期内保持采样值不变的保持器。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 131
+    },
+    {
+      "id": "ac-judge-132",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“采样稳态误差”主要指描述采样闭环系统输出序列与输入序列关系的函数。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 132
+    },
+    {
+      "id": "ac-judge-133",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "采样系统稳定条件的基本含义是闭环特征根应位于Z平面单位圆内。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 133
+    },
+    {
+      "id": "ac-judge-134",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“采样频率”主要指单位时间内采样的次数。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 134
+    },
+    {
+      "id": "ac-judge-135",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，量化可理解为闭环特征根应位于Z平面单位圆内。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 135
+    },
+    {
+      "id": "ac-judge-136",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，闭环脉冲传递函数可理解为由变换域函数求取时间响应稳态值的定理。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 136
+    },
+    {
+      "id": "ac-judge-137",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在相关分析中，零阶保持器可理解为在两次采样之间维持或重构信号的装置。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 137
+    },
+    {
+      "id": "ac-judge-138",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "MATLAB控制分析的基本含义是利用软件函数进行传递函数建模、响应分析和稳定性分析的方法。",
+      "options": [],
+      "answer": [
+        "T"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 138
+    },
+    {
+      "id": "ac-judge-139",
+      "type": "judge",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "MATLAB控制分析的基本含义是输出与输入成比例关系且无动态滞后的典型环节。",
+      "options": [],
+      "answer": [
+        "F"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 139
+    },
+    {
+      "id": "ac-single-001",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“反馈”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "把系统输出或输出的函数送回输入端并参与控制的过程"
+        },
+        {
+          "key": "B",
+          "text": "响应进入并保持在允许误差带内所需的时间"
+        },
+        {
+          "key": "C",
+          "text": "闭环特征根应位于Z平面单位圆内"
+        },
+        {
+          "key": "D",
+          "text": "对系统动态响应起主要影响作用的闭环极点"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 140
+    },
+    {
+      "id": "ac-single-002",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“控制系统”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环系统输出量与输入量之间的传递函数"
+        },
+        {
+          "key": "B",
+          "text": "通过施加正弦信号测取系统频率特性的实验方法"
+        },
+        {
+          "key": "C",
+          "text": "闭环特征根应位于Z平面单位圆内"
+        },
+        {
+          "key": "D",
+          "text": "由被控对象、控制器、执行机构和测量环节等组成的整体"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 141
+    },
+    {
+      "id": "ac-single-003",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“复合控制”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "响应达到第一个峰值所经历的时间"
+        },
+        {
+          "key": "B",
+          "text": "把前馈控制和反馈控制结合以改善系统性能的控制方式"
+        },
+        {
+          "key": "C",
+          "text": "输出相对于输入延迟一定时间但波形不变的环节"
+        },
+        {
+          "key": "D",
+          "text": "由一阶微分方程描述且通常只有一个惯性储能环节的系统"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 142
+    },
+    {
+      "id": "ac-single-004",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“开环控制”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "响应进入并保持在允许误差带内所需的时间"
+        },
+        {
+          "key": "B",
+          "text": "开环增益变化时闭环特征根在复平面上的轨迹"
+        },
+        {
+          "key": "C",
+          "text": "输出量不参与反馈且控制作用不根据输出偏差修正的方式"
+        },
+        {
+          "key": "D",
+          "text": "闭环系统能较好复现输入信号的频率范围"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 143
+    },
+    {
+      "id": "ac-single-005",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“性能要求”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对系统稳定性、快速性和准确性提出的综合要求"
+        },
+        {
+          "key": "B",
+          "text": "通过附加环节或调整参数改善控制系统性能的设计方法"
+        },
+        {
+          "key": "C",
+          "text": "由Z域函数求取离散时间序列的过程"
+        },
+        {
+          "key": "D",
+          "text": "闭环系统输出量与输入量之间的传递函数"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 144
+    },
+    {
+      "id": "ac-single-006",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“扰动量”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "响应进入并保持在允许误差带内所需的时间"
+        },
+        {
+          "key": "B",
+          "text": "在系统前向通道中串入校正装置以改善性能的方法"
+        },
+        {
+          "key": "C",
+          "text": "影响被控量但通常不希望出现的外部或内部作用"
+        },
+        {
+          "key": "D",
+          "text": "观察比例、惯性、积分等典型环节时间响应特征的实验"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 145
+    },
+    {
+      "id": "ac-single-007",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“给定量”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "利用软件函数进行传递函数建模、响应分析和稳定性分析的方法"
+        },
+        {
+          "key": "B",
+          "text": "代表期望输出或目标值的输入信号"
+        },
+        {
+          "key": "C",
+          "text": "输出与输入成比例关系且无动态滞后的典型环节"
+        },
+        {
+          "key": "D",
+          "text": "描述系统输入、输出及内部变量关系的数学表达"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 146
+    },
+    {
+      "id": "ac-single-008",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“自动控制”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "响应首次从低幅值上升到规定幅值所需的时间"
+        },
+        {
+          "key": "B",
+          "text": "在无人直接参与或少人参与条件下使被控对象按预定规律运行的技术"
+        },
+        {
+          "key": "C",
+          "text": "在右半平面没有零点和极点的稳定因果系统"
+        },
+        {
+          "key": "D",
+          "text": "输出等于输入对时间积分并使相位滞后的环节"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 147
+    },
+    {
+      "id": "ac-single-009",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在被控对象的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "控制系统中需要实现规定运动状态或工艺参数的设备或过程"
+        },
+        {
+          "key": "B",
+          "text": "利用相位超前作用改善系统快速性和稳定裕度的校正方式"
+        },
+        {
+          "key": "C",
+          "text": "描述系统输入、输出及内部变量关系的数学表达"
+        },
+        {
+          "key": "D",
+          "text": "把时间函数变换为复变量函数以便分析线性系统的方法"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 148
+    },
+    {
+      "id": "ac-single-010",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“被控量”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "需要保持、跟踪或调节的系统输出量"
+        },
+        {
+          "key": "B",
+          "text": "开环传递函数中积分环节的个数"
+        },
+        {
+          "key": "C",
+          "text": "具有一阶动态滞后特性的典型环节"
+        },
+        {
+          "key": "D",
+          "text": "由二阶微分方程描述并可能出现振荡响应的环节"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 149
+    },
+    {
+      "id": "ac-single-011",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在负反馈的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "同时利用滞后和超前作用兼顾稳态精度与动态性能的校正"
+        },
+        {
+          "key": "B",
+          "text": "多条根轨迹在实轴上分开或汇合的位置"
+        },
+        {
+          "key": "C",
+          "text": "反馈信号与给定信号比较后形成减小偏差的作用"
+        },
+        {
+          "key": "D",
+          "text": "比较校正前后系统动态性能和稳态性能变化的实验"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 150
+    },
+    {
+      "id": "ac-single-012",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“闭环控制”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "响应进入并保持在允许误差带内所需的时间"
+        },
+        {
+          "key": "B",
+          "text": "用分贝表示幅值并以对数频率为横坐标的频率特性"
+        },
+        {
+          "key": "C",
+          "text": "闭环特征方程整理后用于确定根轨迹的条件表达"
+        },
+        {
+          "key": "D",
+          "text": "利用反馈信息按偏差调节控制作用的控制方式"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 151
+    },
+    {
+      "id": "ac-single-013",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“终值定理”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "表征一阶系统响应快慢的重要参数"
+        },
+        {
+          "key": "B",
+          "text": "由二阶微分方程描述并具有两个独立储能因素的系统"
+        },
+        {
+          "key": "C",
+          "text": "由变换域函数求取时间响应稳态值的定理"
+        },
+        {
+          "key": "D",
+          "text": "随时间线性增加且常用于考察速度跟踪性能的输入"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 152
+    },
+    {
+      "id": "ac-single-014",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“闭环传递函数”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环系统输出量与输入量之间的传递函数"
+        },
+        {
+          "key": "B",
+          "text": "响应首次从低幅值上升到规定幅值所需的时间"
+        },
+        {
+          "key": "C",
+          "text": "采样系统在稳态时离散误差信号的极限值"
+        },
+        {
+          "key": "D",
+          "text": "观察阻尼比和自然频率对二阶系统响应影响的实验"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 153
+    },
+    {
+      "id": "ac-single-015",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“传递函数”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "零初始条件下输出拉氏变换与输入拉氏变换之比"
+        },
+        {
+          "key": "B",
+          "text": "用方框和信号线表示系统组成及信号关系的图形模型"
+        },
+        {
+          "key": "C",
+          "text": "需要保持、跟踪或调节的系统输出量"
+        },
+        {
+          "key": "D",
+          "text": "利用相位超前作用改善系统快速性和稳定裕度的校正方式"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 154
+    },
+    {
+      "id": "ac-single-016",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“开环传递函数”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "反馈回路断开后前向通道与反馈通道传递函数的乘积或等效表达"
+        },
+        {
+          "key": "B",
+          "text": "利用反馈信息按偏差调节控制作用的控制方式"
+        },
+        {
+          "key": "C",
+          "text": "根据指标建立模型、分析性能、选择校正并验证结果的过程"
+        },
+        {
+          "key": "D",
+          "text": "采样系统在稳态时离散误差信号的极限值"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 155
+    },
+    {
+      "id": "ac-single-017",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“拉氏变换”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统输出接近期望值的程度"
+        },
+        {
+          "key": "B",
+          "text": "把时间函数变换为复变量函数以便分析线性系统的方法"
+        },
+        {
+          "key": "C",
+          "text": "开环增益变化时闭环特征根在复平面上的轨迹"
+        },
+        {
+          "key": "D",
+          "text": "响应进入并保持在允许误差带内所需的时间"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 156
+    },
+    {
+      "id": "ac-single-018",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“数学模型”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "描述系统输入、输出及内部变量关系的数学表达"
+        },
+        {
+          "key": "B",
+          "text": "比例控制和积分控制组合形成的基本控制规律"
+        },
+        {
+          "key": "C",
+          "text": "单位时间内采样的次数"
+        },
+        {
+          "key": "D",
+          "text": "在两次采样之间维持或重构信号的装置"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 157
+    },
+    {
+      "id": "ac-single-019",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“方框图”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "从系统内部变量引出反馈以改善局部或整体性能的方法"
+        },
+        {
+          "key": "B",
+          "text": "比例、积分和微分三种作用组合形成的控制规律"
+        },
+        {
+          "key": "C",
+          "text": "用方框和信号线表示系统组成及信号关系的图形模型"
+        },
+        {
+          "key": "D",
+          "text": "描述系统对典型输入稳态跟踪能力的系数"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 158
+    },
+    {
+      "id": "ac-single-020",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“结构图等效变换”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由被控对象、控制器、执行机构和测量环节等组成的整体"
+        },
+        {
+          "key": "B",
+          "text": "除开环增益外其他参数变化时形成的根轨迹"
+        },
+        {
+          "key": "C",
+          "text": "在不改变输入输出关系前提下对方框图进行化简的过程"
+        },
+        {
+          "key": "D",
+          "text": "用分贝表示幅值并以对数频率为横坐标的频率特性"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 159
+    },
+    {
+      "id": "ac-single-021",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在误差传递函数的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "单位时间内采样的次数"
+        },
+        {
+          "key": "B",
+          "text": "输出量不参与反馈且控制作用不根据输出偏差修正的方式"
+        },
+        {
+          "key": "C",
+          "text": "按二阶系统期望动态指标选择校正参数的工程设计模型"
+        },
+        {
+          "key": "D",
+          "text": "系统误差信号与输入或扰动之间的传递函数"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 160
+    },
+    {
+      "id": "ac-single-022",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在零初始条件的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "利用低频增益改善稳态精度且尽量少影响中频特性的校正方式"
+        },
+        {
+          "key": "B",
+          "text": "通过特征方程系数构造判据表判断线性系统稳定性的方法"
+        },
+        {
+          "key": "C",
+          "text": "系统初始储能和初始输出均为零的分析条件"
+        },
+        {
+          "key": "D",
+          "text": "闭环特征根应位于Z平面单位圆内"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 161
+    },
+    {
+      "id": "ac-single-023",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“纯滞后环节”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "观察阻尼比和自然频率对二阶系统响应影响的实验"
+        },
+        {
+          "key": "B",
+          "text": "输出相对于输入延迟一定时间但波形不变的环节"
+        },
+        {
+          "key": "C",
+          "text": "控制作用与偏差积分相关并可减小或消除稳态误差的规律"
+        },
+        {
+          "key": "D",
+          "text": "利用低频增益改善稳态精度且尽量少影响中频特性的校正方式"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 162
+    },
+    {
+      "id": "ac-single-024",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“微分环节”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "把连续幅值信号近似表示为有限幅值等级的过程"
+        },
+        {
+          "key": "B",
+          "text": "响应最大值超过稳态值的相对程度"
+        },
+        {
+          "key": "C",
+          "text": "系统达到稳态后期望输出与实际输出之间的偏差"
+        },
+        {
+          "key": "D",
+          "text": "输出与输入变化率成比例并反映变化趋势的环节"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 163
+    },
+    {
+      "id": "ac-single-025",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“惯性环节”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "表征二阶系统固有振荡快慢的参数"
+        },
+        {
+          "key": "B",
+          "text": "具有一阶动态滞后特性的典型环节"
+        },
+        {
+          "key": "C",
+          "text": "通过特征方程系数构造判据表判断线性系统稳定性的方法"
+        },
+        {
+          "key": "D",
+          "text": "开环增益变化时闭环特征根在复平面上的轨迹"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 164
+    },
+    {
+      "id": "ac-single-026",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“振荡环节”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "通过施加正弦信号测取系统频率特性的实验方法"
+        },
+        {
+          "key": "B",
+          "text": "由二阶微分方程描述并可能出现振荡响应的环节"
+        },
+        {
+          "key": "C",
+          "text": "结合反馈与前馈或多种校正方式的综合校正方法"
+        },
+        {
+          "key": "D",
+          "text": "对系统动态响应起主要影响作用的闭环极点"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 165
+    },
+    {
+      "id": "ac-single-027",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“比例环节”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统正弦稳态输出与输入的幅值比和相位差随频率变化的关系"
+        },
+        {
+          "key": "B",
+          "text": "除开环增益外其他参数变化时形成的根轨迹"
+        },
+        {
+          "key": "C",
+          "text": "输出与输入成比例关系且无动态滞后的典型环节"
+        },
+        {
+          "key": "D",
+          "text": "在复平面上表示频率特性随频率变化轨迹的曲线"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 166
+    },
+    {
+      "id": "ac-single-028",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“积分环节”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统在相位交叉频率处距离临界稳定的幅值储备"
+        },
+        {
+          "key": "B",
+          "text": "输出等于输入对时间积分并使相位滞后的环节"
+        },
+        {
+          "key": "C",
+          "text": "根据系统时间响应研究动态性能和稳态性能的方法"
+        },
+        {
+          "key": "D",
+          "text": "按低频、中频和高频划分开环对数幅频特性的分析方法"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 167
+    },
+    {
+      "id": "ac-single-029",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“时间常数”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "采样系统在稳态时离散误差信号的极限值"
+        },
+        {
+          "key": "B",
+          "text": "表征一阶系统响应快慢的重要参数"
+        },
+        {
+          "key": "C",
+          "text": "对系统稳定性、快速性和准确性提出的综合要求"
+        },
+        {
+          "key": "D",
+          "text": "使开环传递函数分子为零的复平面点"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 168
+    },
+    {
+      "id": "ac-single-030",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“稳态误差”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "输出等于输入对时间积分并使相位滞后的环节"
+        },
+        {
+          "key": "B",
+          "text": "闭环幅频特性的最大值并反映振荡倾向"
+        },
+        {
+          "key": "C",
+          "text": "系统达到稳态后期望输出与实际输出之间的偏差"
+        },
+        {
+          "key": "D",
+          "text": "闭环幅频特性下降到规定幅值时对应的频率"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 169
+    },
+    {
+      "id": "ac-single-031",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“一阶系统”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统误差信号与输入或扰动之间的传递函数"
+        },
+        {
+          "key": "B",
+          "text": "用分贝表示幅值并以对数频率为横坐标的频率特性"
+        },
+        {
+          "key": "C",
+          "text": "比例、积分和微分三种作用组合形成的控制规律"
+        },
+        {
+          "key": "D",
+          "text": "由一阶微分方程描述且通常只有一个惯性储能环节的系统"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 170
+    },
+    {
+      "id": "ac-single-032",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“上升时间”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "采样系统在稳态时离散误差信号的极限值"
+        },
+        {
+          "key": "B",
+          "text": "闭环系统能较好复现输入信号的频率范围"
+        },
+        {
+          "key": "C",
+          "text": "在无人直接参与或少人参与条件下使被控对象按预定规律运行的技术"
+        },
+        {
+          "key": "D",
+          "text": "响应首次从低幅值上升到规定幅值所需的时间"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 171
+    },
+    {
+      "id": "ac-single-033",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在二阶系统的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由二阶微分方程描述并具有两个独立储能因素的系统"
+        },
+        {
+          "key": "B",
+          "text": "控制作用与偏差信号成比例的基本控制规律"
+        },
+        {
+          "key": "C",
+          "text": "通过附加环节或调整参数改善控制系统性能的设计方法"
+        },
+        {
+          "key": "D",
+          "text": "把离散时间序列变换为复变量函数的数学工具"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 172
+    },
+    {
+      "id": "ac-single-034",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“单位斜坡输入”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在一个采样周期内保持采样值不变的保持器"
+        },
+        {
+          "key": "B",
+          "text": "在两次采样之间维持或重构信号的装置"
+        },
+        {
+          "key": "C",
+          "text": "随时间线性增加且常用于考察速度跟踪性能的输入"
+        },
+        {
+          "key": "D",
+          "text": "闭环特征根应位于Z平面单位圆内"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 173
+    },
+    {
+      "id": "ac-single-035",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“单位脉冲输入”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "作用时间极短但面积为一的理想输入"
+        },
+        {
+          "key": "B",
+          "text": "由二阶微分方程描述并可能出现振荡响应的环节"
+        },
+        {
+          "key": "C",
+          "text": "把时间函数变换为复变量函数以便分析线性系统的方法"
+        },
+        {
+          "key": "D",
+          "text": "单位时间内采样的次数"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 174
+    },
+    {
+      "id": "ac-single-036",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“单位阶跃输入”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "幅值由零突然变化到一并保持不变的典型输入"
+        },
+        {
+          "key": "B",
+          "text": "在系统前向通道中串入校正装置以改善性能的方法"
+        },
+        {
+          "key": "C",
+          "text": "描述采样系统离散输入输出关系的传递函数"
+        },
+        {
+          "key": "D",
+          "text": "在一个采样周期内保持采样值不变的保持器"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 175
+    },
+    {
+      "id": "ac-single-037",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“峰值时间”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统初始储能和初始输出均为零的分析条件"
+        },
+        {
+          "key": "B",
+          "text": "响应达到第一个峰值所经历的时间"
+        },
+        {
+          "key": "C",
+          "text": "闭环特征方程整理后用于确定根轨迹的条件表达"
+        },
+        {
+          "key": "D",
+          "text": "结构图中表示变量作用方向的连接关系"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 176
+    },
+    {
+      "id": "ac-single-038",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“时域分析法”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "描述采样闭环系统输出序列与输入序列关系的函数"
+        },
+        {
+          "key": "B",
+          "text": "单位时间内采样的次数"
+        },
+        {
+          "key": "C",
+          "text": "根据系统时间响应研究动态性能和稳态性能的方法"
+        },
+        {
+          "key": "D",
+          "text": "具有一阶动态滞后特性的典型环节"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 177
+    },
+    {
+      "id": "ac-single-039",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在系统型别的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "开环传递函数中积分环节的个数"
+        },
+        {
+          "key": "B",
+          "text": "在系统前向通道中串入校正装置以改善性能的方法"
+        },
+        {
+          "key": "C",
+          "text": "在两次采样之间维持或重构信号的装置"
+        },
+        {
+          "key": "D",
+          "text": "在复平面上表示频率特性随频率变化轨迹的曲线"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 178
+    },
+    {
+      "id": "ac-single-040",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“自然频率”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "结构图中表示变量作用方向的连接关系"
+        },
+        {
+          "key": "B",
+          "text": "闭环极点随参数变化形成的每一条轨迹"
+        },
+        {
+          "key": "C",
+          "text": "表征二阶系统固有振荡快慢的参数"
+        },
+        {
+          "key": "D",
+          "text": "反馈信号与给定信号比较后形成减小偏差的作用"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 179
+    },
+    {
+      "id": "ac-single-041",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“调节时间”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "控制作用与偏差变化率相关并能改善动态预见性的规律"
+        },
+        {
+          "key": "B",
+          "text": "系统在幅值交叉频率处距离临界稳定的相位储备"
+        },
+        {
+          "key": "C",
+          "text": "从系统内部变量引出反馈以改善局部或整体性能的方法"
+        },
+        {
+          "key": "D",
+          "text": "响应进入并保持在允许误差带内所需的时间"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 180
+    },
+    {
+      "id": "ac-single-042",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“超调量”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统输出接近期望值的程度"
+        },
+        {
+          "key": "B",
+          "text": "根据指标建立模型、分析性能、选择校正并验证结果的过程"
+        },
+        {
+          "key": "C",
+          "text": "在系统前向通道中串入校正装置以改善性能的方法"
+        },
+        {
+          "key": "D",
+          "text": "响应最大值超过稳态值的相对程度"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 181
+    },
+    {
+      "id": "ac-single-043",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“阻尼比”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "反映二阶系统阻尼程度并影响超调和振荡的参数"
+        },
+        {
+          "key": "B",
+          "text": "把连续系统或信号转化为离散形式进行分析的过程"
+        },
+        {
+          "key": "C",
+          "text": "在系统前向通道中串入校正装置以改善性能的方法"
+        },
+        {
+          "key": "D",
+          "text": "把连续幅值信号近似表示为有限幅值等级的过程"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 182
+    },
+    {
+      "id": "ac-single-044",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“静态误差系数”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "输出相对于输入延迟一定时间但波形不变的环节"
+        },
+        {
+          "key": "B",
+          "text": "多条根轨迹在实轴上分开或汇合的位置"
+        },
+        {
+          "key": "C",
+          "text": "单位时间内采样的次数"
+        },
+        {
+          "key": "D",
+          "text": "描述系统对典型输入稳态跟踪能力的系数"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 183
+    },
+    {
+      "id": "ac-single-045",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“劳斯判据”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由对数幅频特性和相频特性组成的频域图形"
+        },
+        {
+          "key": "B",
+          "text": "观察阻尼比和自然频率对二阶系统响应影响的实验"
+        },
+        {
+          "key": "C",
+          "text": "系统输出接近期望值的程度"
+        },
+        {
+          "key": "D",
+          "text": "通过特征方程系数构造判据表判断线性系统稳定性的方法"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 184
+    },
+    {
+      "id": "ac-single-046",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“稳定性”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "控制作用与偏差信号成比例的基本控制规律"
+        },
+        {
+          "key": "B",
+          "text": "从系统内部变量引出反馈以改善局部或整体性能的方法"
+        },
+        {
+          "key": "C",
+          "text": "由Z域函数求取离散时间序列的过程"
+        },
+        {
+          "key": "D",
+          "text": "系统受扰后能否恢复到原平衡状态或趋于有限输出的性质"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 185
+    },
+    {
+      "id": "ac-single-047",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“开环极点”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统中含有采样器且信号在某些环节以离散形式传递的控制系统"
+        },
+        {
+          "key": "B",
+          "text": "由Z域函数求取离散时间序列的过程"
+        },
+        {
+          "key": "C",
+          "text": "使开环传递函数分母为零的复平面点"
+        },
+        {
+          "key": "D",
+          "text": "系统输出相位相对于输入相位随频率变化的关系"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 186
+    },
+    {
+      "id": "ac-single-048",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“主导极点”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对系统动态响应起主要影响作用的闭环极点"
+        },
+        {
+          "key": "B",
+          "text": "利用反馈信息按偏差调节控制作用的控制方式"
+        },
+        {
+          "key": "C",
+          "text": "闭环极点随参数变化形成的每一条轨迹"
+        },
+        {
+          "key": "D",
+          "text": "复平面实轴上满足相角条件的根轨迹部分"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 187
+    },
+    {
+      "id": "ac-single-049",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“分离点”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "通过附加环节或调整参数改善控制系统性能的设计方法"
+        },
+        {
+          "key": "B",
+          "text": "开环传递函数中积分环节的个数"
+        },
+        {
+          "key": "C",
+          "text": "通过施加正弦信号测取系统频率特性的实验方法"
+        },
+        {
+          "key": "D",
+          "text": "多条根轨迹在实轴上分开或汇合的位置"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 188
+    },
+    {
+      "id": "ac-single-050",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“实轴根轨迹”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在系统前向通道中串入校正装置以改善性能的方法"
+        },
+        {
+          "key": "B",
+          "text": "复平面实轴上满足相角条件的根轨迹部分"
+        },
+        {
+          "key": "C",
+          "text": "输出等于输入对时间积分并使相位滞后的环节"
+        },
+        {
+          "key": "D",
+          "text": "影响被控量但通常不希望出现的外部或内部作用"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 189
+    },
+    {
+      "id": "ac-single-051",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“广义根轨迹”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由一阶微分方程描述且通常只有一个惯性储能环节的系统"
+        },
+        {
+          "key": "B",
+          "text": "除开环增益外其他参数变化时形成的根轨迹"
+        },
+        {
+          "key": "C",
+          "text": "控制作用与偏差信号成比例的基本控制规律"
+        },
+        {
+          "key": "D",
+          "text": "由变换域函数求取时间响应稳态值的定理"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 190
+    },
+    {
+      "id": "ac-single-052",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“开环零点”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "利用相位超前作用改善系统快速性和稳定裕度的校正方式"
+        },
+        {
+          "key": "B",
+          "text": "控制作用与偏差变化率相关并能改善动态预见性的规律"
+        },
+        {
+          "key": "C",
+          "text": "利用低频增益改善稳态精度且尽量少影响中频特性的校正方式"
+        },
+        {
+          "key": "D",
+          "text": "使开环传递函数分子为零的复平面点"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 191
+    },
+    {
+      "id": "ac-single-053",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“根轨迹”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "开环增益变化时闭环特征根在复平面上的轨迹"
+        },
+        {
+          "key": "B",
+          "text": "利用软件函数进行传递函数建模、响应分析和稳定性分析的方法"
+        },
+        {
+          "key": "C",
+          "text": "输出与输入变化率成比例并反映变化趋势的环节"
+        },
+        {
+          "key": "D",
+          "text": "影响被控量但通常不希望出现的外部或内部作用"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 192
+    },
+    {
+      "id": "ac-single-054",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“根轨迹分支”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "输出相对于输入延迟一定时间但波形不变的环节"
+        },
+        {
+          "key": "B",
+          "text": "在不改变输入输出关系前提下对方框图进行化简的过程"
+        },
+        {
+          "key": "C",
+          "text": "闭环极点随参数变化形成的每一条轨迹"
+        },
+        {
+          "key": "D",
+          "text": "用分贝表示幅值并以对数频率为横坐标的频率特性"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 193
+    },
+    {
+      "id": "ac-single-055",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“根轨迹方程”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环幅频特性下降到规定幅值时对应的频率"
+        },
+        {
+          "key": "B",
+          "text": "闭环特征方程整理后用于确定根轨迹的条件表达"
+        },
+        {
+          "key": "C",
+          "text": "幅值由零突然变化到一并保持不变的典型输入"
+        },
+        {
+          "key": "D",
+          "text": "利用低频增益改善稳态精度且尽量少影响中频特性的校正方式"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 194
+    },
+    {
+      "id": "ac-single-056",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“渐近线”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "响应进入并保持在允许误差带内所需的时间"
+        },
+        {
+          "key": "B",
+          "text": "在两次采样之间维持或重构信号的装置"
+        },
+        {
+          "key": "C",
+          "text": "当闭环极点趋向无穷远时根轨迹接近的直线"
+        },
+        {
+          "key": "D",
+          "text": "作用时间极短但面积为一的理想输入"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 195
+    },
+    {
+      "id": "ac-single-057",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在闭环极点的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环特征方程的根并决定系统动态特性"
+        },
+        {
+          "key": "B",
+          "text": "描述系统对典型输入稳态跟踪能力的系数"
+        },
+        {
+          "key": "C",
+          "text": "用分贝表示幅值并以对数频率为横坐标的频率特性"
+        },
+        {
+          "key": "D",
+          "text": "系统初始储能和初始输出均为零的分析条件"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 196
+    },
+    {
+      "id": "ac-single-058",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“相位裕量”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环特征方程整理后用于确定根轨迹的条件表达"
+        },
+        {
+          "key": "B",
+          "text": "系统在幅值交叉频率处距离临界稳定的相位储备"
+        },
+        {
+          "key": "C",
+          "text": "描述系统输入、输出及内部变量关系的数学表达"
+        },
+        {
+          "key": "D",
+          "text": "表征一阶系统响应快慢的重要参数"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 197
+    },
+    {
+      "id": "ac-single-059",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“频域分析法”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "根据系统对正弦输入的稳态响应分析系统性能的方法"
+        },
+        {
+          "key": "B",
+          "text": "通过特征方程系数构造判据表判断线性系统稳定性的方法"
+        },
+        {
+          "key": "C",
+          "text": "系统受扰后能否恢复到原平衡状态或趋于有限输出的性质"
+        },
+        {
+          "key": "D",
+          "text": "按二阶系统期望动态指标选择校正参数的工程设计模型"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 198
+    },
+    {
+      "id": "ac-single-060",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“三频段”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "按低频、中频和高频划分开环对数幅频特性的分析方法"
+        },
+        {
+          "key": "B",
+          "text": "系统达到稳态后期望输出与实际输出之间的偏差"
+        },
+        {
+          "key": "C",
+          "text": "响应首次从低幅值上升到规定幅值所需的时间"
+        },
+        {
+          "key": "D",
+          "text": "把连续幅值信号近似表示为有限幅值等级的过程"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 199
+    },
+    {
+      "id": "ac-single-061",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“伯德图”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "用方框和信号线表示系统组成及信号关系的图形模型"
+        },
+        {
+          "key": "B",
+          "text": "描述系统对典型输入稳态跟踪能力的系数"
+        },
+        {
+          "key": "C",
+          "text": "控制作用与偏差信号成比例的基本控制规律"
+        },
+        {
+          "key": "D",
+          "text": "由对数幅频特性和相频特性组成的频域图形"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 200
+    },
+    {
+      "id": "ac-single-062",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“奈奎斯特判据”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "根据系统时间响应研究动态性能和稳态性能的方法"
+        },
+        {
+          "key": "B",
+          "text": "利用软件函数进行传递函数建模、响应分析和稳定性分析的方法"
+        },
+        {
+          "key": "C",
+          "text": "根据开环频率特性曲线判断闭环系统稳定性的方法"
+        },
+        {
+          "key": "D",
+          "text": "描述采样闭环系统输出序列与输入序列关系的函数"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 201
+    },
+    {
+      "id": "ac-single-063",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“对数幅频特性”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "用分贝表示幅值并以对数频率为横坐标的频率特性"
+        },
+        {
+          "key": "B",
+          "text": "描述系统输入、输出及内部变量关系的数学表达"
+        },
+        {
+          "key": "C",
+          "text": "系统中含有采样器且信号在某些环节以离散形式传递的控制系统"
+        },
+        {
+          "key": "D",
+          "text": "输出与输入变化率成比例并反映变化趋势的环节"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 202
+    },
+    {
+      "id": "ac-single-064",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“幅值裕量”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "用方框和信号线表示系统组成及信号关系的图形模型"
+        },
+        {
+          "key": "B",
+          "text": "系统在相位交叉频率处距离临界稳定的幅值储备"
+        },
+        {
+          "key": "C",
+          "text": "对系统稳定性、快速性和准确性提出的综合要求"
+        },
+        {
+          "key": "D",
+          "text": "闭环极点随参数变化形成的每一条轨迹"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 203
+    },
+    {
+      "id": "ac-single-065",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“幅相特性曲线”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "同时利用滞后和超前作用兼顾稳态精度与动态性能的校正"
+        },
+        {
+          "key": "B",
+          "text": "零初始条件下输出拉氏变换与输入拉氏变换之比"
+        },
+        {
+          "key": "C",
+          "text": "输出等于输入对时间积分并使相位滞后的环节"
+        },
+        {
+          "key": "D",
+          "text": "在复平面上表示频率特性随频率变化轨迹的曲线"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 204
+    },
+    {
+      "id": "ac-single-066",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“截止频率”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "描述采样系统离散输入输出关系的传递函数"
+        },
+        {
+          "key": "B",
+          "text": "闭环幅频特性下降到规定幅值时对应的频率"
+        },
+        {
+          "key": "C",
+          "text": "系统达到稳态后期望输出与实际输出之间的偏差"
+        },
+        {
+          "key": "D",
+          "text": "响应首次从低幅值上升到规定幅值所需的时间"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 205
+    },
+    {
+      "id": "ac-single-067",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“最小相位系统”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "零初始条件下输出拉氏变换与输入拉氏变换之比"
+        },
+        {
+          "key": "B",
+          "text": "在右半平面没有零点和极点的稳定因果系统"
+        },
+        {
+          "key": "C",
+          "text": "具有一阶动态滞后特性的典型环节"
+        },
+        {
+          "key": "D",
+          "text": "闭环系统输出量与输入量之间的传递函数"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 206
+    },
+    {
+      "id": "ac-single-068",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“相频特性”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统受扰后能否恢复到原平衡状态或趋于有限输出的性质"
+        },
+        {
+          "key": "B",
+          "text": "根据指标建立模型、分析性能、选择校正并验证结果的过程"
+        },
+        {
+          "key": "C",
+          "text": "控制作用与偏差信号成比例的基本控制规律"
+        },
+        {
+          "key": "D",
+          "text": "系统输出相位相对于输入相位随频率变化的关系"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 207
+    },
+    {
+      "id": "ac-single-069",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在穿越频率的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "描述采样系统离散输入输出关系的传递函数"
+        },
+        {
+          "key": "B",
+          "text": "把前馈控制和反馈控制结合以改善系统性能的控制方式"
+        },
+        {
+          "key": "C",
+          "text": "输出量不参与反馈且控制作用不根据输出偏差修正的方式"
+        },
+        {
+          "key": "D",
+          "text": "开环幅值等于一或零分贝时对应的频率"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 208
+    },
+    {
+      "id": "ac-single-070",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“谐波输入实验”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由Z域函数求取离散时间序列的过程"
+        },
+        {
+          "key": "B",
+          "text": "作用时间极短但面积为一的理想输入"
+        },
+        {
+          "key": "C",
+          "text": "通过施加正弦信号测取系统频率特性的实验方法"
+        },
+        {
+          "key": "D",
+          "text": "单位时间内采样的次数"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 209
+    },
+    {
+      "id": "ac-single-071",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“频宽”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环特征根应位于Z平面单位圆内"
+        },
+        {
+          "key": "B",
+          "text": "闭环系统能较好复现输入信号的频率范围"
+        },
+        {
+          "key": "C",
+          "text": "控制作用与偏差积分相关并可减小或消除稳态误差的规律"
+        },
+        {
+          "key": "D",
+          "text": "把离散时间序列变换为复变量函数的数学工具"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 210
+    },
+    {
+      "id": "ac-single-072",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在频率特性的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "输出量不参与反馈且控制作用不根据输出偏差修正的方式"
+        },
+        {
+          "key": "B",
+          "text": "闭环特征方程的根并决定系统动态特性"
+        },
+        {
+          "key": "C",
+          "text": "系统正弦稳态输出与输入的幅值比和相位差随频率变化的关系"
+        },
+        {
+          "key": "D",
+          "text": "闭环系统输出量与输入量之间的传递函数"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 211
+    },
+    {
+      "id": "ac-single-073",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“PID控制”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "除开环增益外其他参数变化时形成的根轨迹"
+        },
+        {
+          "key": "B",
+          "text": "比例、积分和微分三种作用组合形成的控制规律"
+        },
+        {
+          "key": "C",
+          "text": "当闭环极点趋向无穷远时根轨迹接近的直线"
+        },
+        {
+          "key": "D",
+          "text": "系统正弦稳态输出与输入的幅值比和相位差随频率变化的关系"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 212
+    },
+    {
+      "id": "ac-single-074",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“PI控制”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "比例控制和积分控制组合形成的基本控制规律"
+        },
+        {
+          "key": "B",
+          "text": "利用软件函数进行传递函数建模、响应分析和稳定性分析的方法"
+        },
+        {
+          "key": "C",
+          "text": "对系统动态响应起主要影响作用的闭环极点"
+        },
+        {
+          "key": "D",
+          "text": "把离散时间序列变换为复变量函数的数学工具"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 213
+    },
+    {
+      "id": "ac-single-075",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“比例控制”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "控制作用与偏差信号成比例的基本控制规律"
+        },
+        {
+          "key": "B",
+          "text": "在两次采样之间维持或重构信号的装置"
+        },
+        {
+          "key": "C",
+          "text": "系统在幅值交叉频率处距离临界稳定的相位储备"
+        },
+        {
+          "key": "D",
+          "text": "闭环极点随参数变化形成的每一条轨迹"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 214
+    },
+    {
+      "id": "ac-single-076",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“滞后超前校正”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "作用时间极短但面积为一的理想输入"
+        },
+        {
+          "key": "B",
+          "text": "由二阶微分方程描述并具有两个独立储能因素的系统"
+        },
+        {
+          "key": "C",
+          "text": "同时利用滞后和超前作用兼顾稳态精度与动态性能的校正"
+        },
+        {
+          "key": "D",
+          "text": "具有一阶动态滞后特性的典型环节"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 215
+    },
+    {
+      "id": "ac-single-077",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“串联校正”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "把离散时间序列变换为复变量函数的数学工具"
+        },
+        {
+          "key": "B",
+          "text": "控制系统中需要实现规定运动状态或工艺参数的设备或过程"
+        },
+        {
+          "key": "C",
+          "text": "在系统前向通道中串入校正装置以改善性能的方法"
+        },
+        {
+          "key": "D",
+          "text": "闭环特征根应位于Z平面单位圆内"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 216
+    },
+    {
+      "id": "ac-single-078",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“二阶最佳模型”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "根据系统时间响应研究动态性能和稳态性能的方法"
+        },
+        {
+          "key": "B",
+          "text": "影响被控量但通常不希望出现的外部或内部作用"
+        },
+        {
+          "key": "C",
+          "text": "按二阶系统期望动态指标选择校正参数的工程设计模型"
+        },
+        {
+          "key": "D",
+          "text": "闭环幅频特性达到峰值时对应的频率"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 217
+    },
+    {
+      "id": "ac-single-079",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在反馈校正的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "除开环增益外其他参数变化时形成的根轨迹"
+        },
+        {
+          "key": "B",
+          "text": "从系统内部变量引出反馈以改善局部或整体性能的方法"
+        },
+        {
+          "key": "C",
+          "text": "根据系统对正弦输入的稳态响应分析系统性能的方法"
+        },
+        {
+          "key": "D",
+          "text": "作用时间极短但面积为一的理想输入"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 218
+    },
+    {
+      "id": "ac-single-080",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“复合校正”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "输出相对于输入延迟一定时间但波形不变的环节"
+        },
+        {
+          "key": "B",
+          "text": "通过施加正弦信号测取系统频率特性的实验方法"
+        },
+        {
+          "key": "C",
+          "text": "结合反馈与前馈或多种校正方式的综合校正方法"
+        },
+        {
+          "key": "D",
+          "text": "结构图中表示变量作用方向的连接关系"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 219
+    },
+    {
+      "id": "ac-single-081",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“工程设计步骤”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "比较校正前后系统动态性能和稳态性能变化的实验"
+        },
+        {
+          "key": "B",
+          "text": "根据指标建立模型、分析性能、选择校正并验证结果的过程"
+        },
+        {
+          "key": "C",
+          "text": "系统在幅值交叉频率处距离临界稳定的相位储备"
+        },
+        {
+          "key": "D",
+          "text": "单位时间内采样的次数"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 220
+    },
+    {
+      "id": "ac-single-082",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“微分控制”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "描述系统对典型输入稳态跟踪能力的系数"
+        },
+        {
+          "key": "B",
+          "text": "响应最大值超过稳态值的相对程度"
+        },
+        {
+          "key": "C",
+          "text": "代表期望输出或目标值的输入信号"
+        },
+        {
+          "key": "D",
+          "text": "控制作用与偏差变化率相关并能改善动态预见性的规律"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 221
+    },
+    {
+      "id": "ac-single-083",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“滞后校正”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环极点随参数变化形成的每一条轨迹"
+        },
+        {
+          "key": "B",
+          "text": "利用低频增益改善稳态精度且尽量少影响中频特性的校正方式"
+        },
+        {
+          "key": "C",
+          "text": "对系统动态响应起主要影响作用的闭环极点"
+        },
+        {
+          "key": "D",
+          "text": "描述采样闭环系统输出序列与输入序列关系的函数"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 222
+    },
+    {
+      "id": "ac-single-084",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在积分控制的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对系统动态响应起主要影响作用的闭环极点"
+        },
+        {
+          "key": "B",
+          "text": "控制作用与偏差积分相关并可减小或消除稳态误差的规律"
+        },
+        {
+          "key": "C",
+          "text": "单位时间内采样的次数"
+        },
+        {
+          "key": "D",
+          "text": "闭环幅频特性下降到规定幅值时对应的频率"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 223
+    },
+    {
+      "id": "ac-single-085",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“系统校正”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在复平面上表示频率特性随频率变化轨迹的曲线"
+        },
+        {
+          "key": "B",
+          "text": "通过附加环节或调整参数改善控制系统性能的设计方法"
+        },
+        {
+          "key": "C",
+          "text": "使开环传递函数分子为零的复平面点"
+        },
+        {
+          "key": "D",
+          "text": "把前馈控制和反馈控制结合以改善系统性能的控制方式"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 224
+    },
+    {
+      "id": "ac-single-086",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“超前校正”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "利用相位超前作用改善系统快速性和稳定裕度的校正方式"
+        },
+        {
+          "key": "B",
+          "text": "把连续系统或信号转化为离散形式进行分析的过程"
+        },
+        {
+          "key": "C",
+          "text": "输出与输入变化率成比例并反映变化趋势的环节"
+        },
+        {
+          "key": "D",
+          "text": "由对数幅频特性和相频特性组成的频域图形"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 225
+    },
+    {
+      "id": "ac-single-087",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "分析“Z反变换”时，应采用的基本认识是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由Z域函数求取离散时间序列的过程"
+        },
+        {
+          "key": "B",
+          "text": "利用低频增益改善稳态精度且尽量少影响中频特性的校正方式"
+        },
+        {
+          "key": "C",
+          "text": "在复平面上表示频率特性随频率变化轨迹的曲线"
+        },
+        {
+          "key": "D",
+          "text": "由一阶微分方程描述且通常只有一个惯性储能环节的系统"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 226
+    },
+    {
+      "id": "ac-single-088",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“Z变换”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "把前馈控制和反馈控制结合以改善系统性能的控制方式"
+        },
+        {
+          "key": "B",
+          "text": "反映二阶系统阻尼程度并影响超调和振荡的参数"
+        },
+        {
+          "key": "C",
+          "text": "把离散时间序列变换为复变量函数的数学工具"
+        },
+        {
+          "key": "D",
+          "text": "利用低频增益改善稳态精度且尽量少影响中频特性的校正方式"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 227
+    },
+    {
+      "id": "ac-single-089",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "“保持器”通常表示什么含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "表征一阶系统响应快慢的重要参数"
+        },
+        {
+          "key": "B",
+          "text": "控制作用与偏差积分相关并可减小或消除稳态误差的规律"
+        },
+        {
+          "key": "C",
+          "text": "控制作用与偏差信号成比例的基本控制规律"
+        },
+        {
+          "key": "D",
+          "text": "在两次采样之间维持或重构信号的装置"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 228
+    },
+    {
+      "id": "ac-single-090",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“离散化”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "由被控对象、控制器、执行机构和测量环节等组成的整体"
+        },
+        {
+          "key": "B",
+          "text": "根据系统对正弦输入的稳态响应分析系统性能的方法"
+        },
+        {
+          "key": "C",
+          "text": "把连续系统或信号转化为离散形式进行分析的过程"
+        },
+        {
+          "key": "D",
+          "text": "观察比例、惯性、积分等典型环节时间响应特征的实验"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 229
+    },
+    {
+      "id": "ac-single-091",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "对“脉冲传递函数”的表述，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "表征二阶系统固有振荡快慢的参数"
+        },
+        {
+          "key": "B",
+          "text": "幅值由零突然变化到一并保持不变的典型输入"
+        },
+        {
+          "key": "C",
+          "text": "系统输出相位相对于输入相位随频率变化的关系"
+        },
+        {
+          "key": "D",
+          "text": "描述采样系统离散输入输出关系的传递函数"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 230
+    },
+    {
+      "id": "ac-single-092",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“采样周期”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "输出量不参与反馈且控制作用不根据输出偏差修正的方式"
+        },
+        {
+          "key": "B",
+          "text": "开环增益变化时闭环特征根在复平面上的轨迹"
+        },
+        {
+          "key": "C",
+          "text": "在复平面上表示频率特性随频率变化轨迹的曲线"
+        },
+        {
+          "key": "D",
+          "text": "相邻两次采样之间的时间间隔"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 231
+    },
+    {
+      "id": "ac-single-093",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“采样控制系统”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对系统动态响应起主要影响作用的闭环极点"
+        },
+        {
+          "key": "B",
+          "text": "系统中含有采样器且信号在某些环节以离散形式传递的控制系统"
+        },
+        {
+          "key": "C",
+          "text": "根据系统对正弦输入的稳态响应分析系统性能的方法"
+        },
+        {
+          "key": "D",
+          "text": "阶次高于二阶并可通过主导极点近似分析的系统"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 232
+    },
+    {
+      "id": "ac-single-094",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“采样稳态误差”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "采样系统在稳态时离散误差信号的极限值"
+        },
+        {
+          "key": "B",
+          "text": "由二阶微分方程描述并具有两个独立储能因素的系统"
+        },
+        {
+          "key": "C",
+          "text": "输出与输入变化率成比例并反映变化趋势的环节"
+        },
+        {
+          "key": "D",
+          "text": "描述系统对典型输入稳态跟踪能力的系数"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 233
+    },
+    {
+      "id": "ac-single-095",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列关于“采样系统稳定条件”的判断，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "用方框和信号线表示系统组成及信号关系的图形模型"
+        },
+        {
+          "key": "B",
+          "text": "表征二阶系统固有振荡快慢的参数"
+        },
+        {
+          "key": "C",
+          "text": "系统初始储能和初始输出均为零的分析条件"
+        },
+        {
+          "key": "D",
+          "text": "闭环特征根应位于Z平面单位圆内"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 234
+    },
+    {
+      "id": "ac-single-096",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于“采样频率”，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环特征方程的根并决定系统动态特性"
+        },
+        {
+          "key": "B",
+          "text": "根据系统时间响应研究动态性能和稳态性能的方法"
+        },
+        {
+          "key": "C",
+          "text": "单位时间内采样的次数"
+        },
+        {
+          "key": "D",
+          "text": "开环传递函数中积分环节的个数"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 235
+    },
+    {
+      "id": "ac-single-097",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在量化的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "把连续幅值信号近似表示为有限幅值等级的过程"
+        },
+        {
+          "key": "B",
+          "text": "输出等于输入对时间积分并使相位滞后的环节"
+        },
+        {
+          "key": "C",
+          "text": "反馈回路断开后前向通道与反馈通道传递函数的乘积或等效表达"
+        },
+        {
+          "key": "D",
+          "text": "多条根轨迹在实轴上分开或汇合的位置"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 236
+    },
+    {
+      "id": "ac-single-098",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "涉及“闭环脉冲传递函数”时，下列理解正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "比较校正前后系统动态性能和稳态性能变化的实验"
+        },
+        {
+          "key": "B",
+          "text": "根据指标建立模型、分析性能、选择校正并验证结果的过程"
+        },
+        {
+          "key": "C",
+          "text": "影响被控量但通常不希望出现的外部或内部作用"
+        },
+        {
+          "key": "D",
+          "text": "描述采样闭环系统输出序列与输入序列关系的函数"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 237
+    },
+    {
+      "id": "ac-single-099",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "在零阶保持器的理解中，正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "阶次高于二阶并可通过主导极点近似分析的系统"
+        },
+        {
+          "key": "B",
+          "text": "对系统动态响应起主要影响作用的闭环极点"
+        },
+        {
+          "key": "C",
+          "text": "由一阶微分方程描述且通常只有一个惯性储能环节的系统"
+        },
+        {
+          "key": "D",
+          "text": "在一个采样周期内保持采样值不变的保持器"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 238
+    },
+    {
+      "id": "ac-single-100",
+      "type": "single",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "下列哪一项最能说明“MATLAB控制分析”的作用或含义？",
+      "options": [
+        {
+          "key": "A",
+          "text": "反映二阶系统阻尼程度并影响超调和振荡的参数"
+        },
+        {
+          "key": "B",
+          "text": "观察阻尼比和自然频率对二阶系统响应影响的实验"
+        },
+        {
+          "key": "C",
+          "text": "比较校正前后系统动态性能和稳态性能变化的实验"
+        },
+        {
+          "key": "D",
+          "text": "利用软件函数进行传递函数建模、响应分析和稳定性分析的方法"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 239
+    },
+    {
+      "id": "ac-multiple-001",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于前馈、反馈与复合控制，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "复合控制只包含反馈控制，不允许引入前馈控制"
+        },
+        {
+          "key": "B",
+          "text": "采用复合控制后，系统无需再进行稳定性分析"
+        },
+        {
+          "key": "C",
+          "text": "复合控制可把前馈控制和反馈控制结合起来改善系统性能"
+        },
+        {
+          "key": "D",
+          "text": "合理的复合控制有助于提高跟踪性能和扰动补偿能力"
+        },
+        {
+          "key": "E",
+          "text": "复合控制只适用于非线性系统，不适用于线性控制系统"
+        }
+      ],
+      "answer": [
+        "C",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 240
+    },
+    {
+      "id": "ac-multiple-002",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于反馈控制，下列判断正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "负反馈把输出量或其函数反馈到输入端并与给定量进行比较"
+        },
+        {
+          "key": "B",
+          "text": "负反馈在任何参数条件下都只会改善性能，绝不会引起振荡"
+        },
+        {
+          "key": "C",
+          "text": "负反馈通常通过偏差信号调节控制作用"
+        },
+        {
+          "key": "D",
+          "text": "合理负反馈有助于提高抗扰能力和减小参数变化影响"
+        },
+        {
+          "key": "E",
+          "text": "反馈回路设计不当或增益过大时，系统稳定性可能变差"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 241
+    },
+    {
+      "id": "ac-multiple-003",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于开环控制，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "开环控制的输出量不参与反馈"
+        },
+        {
+          "key": "B",
+          "text": "开环控制的控制作用通常不根据输出偏差进行修正"
+        },
+        {
+          "key": "C",
+          "text": "开环控制结构相对简单，但抗扰动能力通常弱于合理闭环控制"
+        },
+        {
+          "key": "D",
+          "text": "开环控制在任何条件下都比闭环控制精度更高"
+        },
+        {
+          "key": "E",
+          "text": "定时控制、程序控制等可作为开环控制的典型形式"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 242
+    },
+    {
+      "id": "ac-multiple-004",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于控制系统被控对象和被控量，下列理解正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "被控对象是控制系统中需要被控制的设备、装置或过程"
+        },
+        {
+          "key": "B",
+          "text": "给定量就是被控对象本身，两者概念完全相同"
+        },
+        {
+          "key": "C",
+          "text": "被控对象是反馈信号，不包含实际物理设备或工艺过程"
+        },
+        {
+          "key": "D",
+          "text": "温度、速度、位置等实际过程都可作为具体被控对象的输出量"
+        },
+        {
+          "key": "E",
+          "text": "建立被控对象模型是开展控制系统分析和设计的重要基础"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 243
+    },
+    {
+      "id": "ac-multiple-005",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于给定量、反馈量与偏差信号，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "给定量是影响被控量但不希望出现的外部扰动"
+        },
+        {
+          "key": "B",
+          "text": "给定量代表系统期望输出或目标值"
+        },
+        {
+          "key": "C",
+          "text": "给定量与被控量在任何时刻都必然完全相等"
+        },
+        {
+          "key": "D",
+          "text": "闭环系统常将给定量与反馈量比较形成偏差信号"
+        },
+        {
+          "key": "E",
+          "text": "给定量一旦确定，就不能随控制任务变化而改变"
+        }
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 244
+    },
+    {
+      "id": "ac-multiple-006",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于自动控制相关内容，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自动控制是在无人直接参与或少人参与条件下，使被控对象按预定规律运行的技术"
+        },
+        {
+          "key": "B",
+          "text": "控制系统通常由被控对象、控制器、执行机构、测量反馈环节等组成"
+        },
+        {
+          "key": "C",
+          "text": "被控对象是控制系统中需要实现规定运动状态或工艺参数的设备或过程"
+        },
+        {
+          "key": "D",
+          "text": "被控量是系统中需要保持、跟踪或调节的输出量"
+        },
+        {
+          "key": "E",
+          "text": "给定量是代表期望输出或目标值的输入信号"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 245
+    },
+    {
+      "id": "ac-multiple-007",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于拉氏变换，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "拉氏变换是把离散时间序列变换为Z域函数的方法"
+        },
+        {
+          "key": "B",
+          "text": "拉氏变换可用于连续线性系统的复域分析"
+        },
+        {
+          "key": "C",
+          "text": "传递函数是在任意初始条件下输出与输入的拉氏变换之比"
+        },
+        {
+          "key": "D",
+          "text": "拉氏变换只适用于随机信号，不能用于确定性信号"
+        },
+        {
+          "key": "E",
+          "text": "利用拉氏变换可把微分运算转化为复域中的代数运算"
+        }
+      ],
+      "answer": [
+        "B",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 246
+    },
+    {
+      "id": "ac-multiple-008",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于拉氏变换、复域分析和传递函数，下列判断正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "拉氏变换是连续控制系统经典分析的重要数学工具"
+        },
+        {
+          "key": "B",
+          "text": "拉氏变换可帮助求解线性系统的时间响应"
+        },
+        {
+          "key": "C",
+          "text": "拉氏变换中的复变量通常记为z"
+        },
+        {
+          "key": "D",
+          "text": "在满足条件时，初值定理和终值定理可用于分析系统初值和稳态值"
+        },
+        {
+          "key": "E",
+          "text": "传递函数、频率特性等内容都与拉氏变换和复域分析密切相关"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 247
+    },
+    {
+      "id": "ac-multiple-009",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于拉氏变换与传递函数，下列理解正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "拉氏变换可将时间函数转换为复变量函数，便于分析线性连续系统"
+        },
+        {
+          "key": "B",
+          "text": "传递函数是在零初始条件下，系统输出拉氏变换与输入拉氏变换之比"
+        },
+        {
+          "key": "C",
+          "text": "拉氏变换不能用于把线性微分方程转化为代数方程"
+        },
+        {
+          "key": "D",
+          "text": "传递函数由输入信号的具体幅值唯一决定，与系统结构和参数无关"
+        },
+        {
+          "key": "E",
+          "text": "拉氏变换主要用于描述离散序列，通常不用于连续时间系统分析"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 248
+    },
+    {
+      "id": "ac-multiple-010",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于拉氏变换与传递函数，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "拉氏反变换是由Z域函数求取离散时间序列的过程"
+        },
+        {
+          "key": "B",
+          "text": "拉氏变换可把线性常系数微分方程转化为复域代数方程"
+        },
+        {
+          "key": "C",
+          "text": "零初始条件下可用传递函数描述线性系统输入输出关系"
+        },
+        {
+          "key": "D",
+          "text": "拉氏变换方法便于求取连续系统的暂态响应和稳态响应"
+        },
+        {
+          "key": "E",
+          "text": "拉氏变换只能用于非线性系统，不能用于线性系统分析"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 249
+    },
+    {
+      "id": "ac-multiple-011",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于控制系统方框图，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "方框图用方框和信号线表示系统组成及信号传递关系"
+        },
+        {
+          "key": "B",
+          "text": "方框图是设备外观结构图，不能表示信号关系"
+        },
+        {
+          "key": "C",
+          "text": "方框图中的箭头通常表示信号传递方向"
+        },
+        {
+          "key": "D",
+          "text": "在满足等效关系时，方框图可通过串联、并联、反馈等规则化简"
+        },
+        {
+          "key": "E",
+          "text": "方框图只能描述闭环系统，不能描述开环系统"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 250
+    },
+    {
+      "id": "ac-multiple-012",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于典型环节中的积分环节，下列判断正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "积分环节的输出与输入信号的变化率成正比"
+        },
+        {
+          "key": "B",
+          "text": "积分环节在正弦稳态下通常产生90°相位超前"
+        },
+        {
+          "key": "C",
+          "text": "积分环节的输出等于输入信号对时间的积分"
+        },
+        {
+          "key": "D",
+          "text": "积分环节对阶跃输入的输出仍为幅值不变的阶跃信号"
+        },
+        {
+          "key": "E",
+          "text": "理想积分环节的传递函数常写作1/s或K/s"
+        }
+      ],
+      "answer": [
+        "C",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 251
+    },
+    {
+      "id": "ac-multiple-013",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于二阶系统，下列理解正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "二阶系统可由二阶微分方程或二阶传递函数描述"
+        },
+        {
+          "key": "B",
+          "text": "自然频率反映二阶系统固有振荡快慢"
+        },
+        {
+          "key": "C",
+          "text": "阻尼比反映系统阻尼程度，并影响超调和振荡衰减"
+        },
+        {
+          "key": "D",
+          "text": "欠阻尼二阶系统在阶跃输入下可能出现超调"
+        },
+        {
+          "key": "E",
+          "text": "上升时间、峰值时间、超调量和调节时间是常用动态指标"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 252
+    },
+    {
+      "id": "ac-multiple-014",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于二阶系统时间响应指标，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "峰值时间是系统达到稳态误差所经历的时间"
+        },
+        {
+          "key": "B",
+          "text": "峰值时间越大，通常说明系统响应越快"
+        },
+        {
+          "key": "C",
+          "text": "所有无超调的系统都一定存在明确的第一个峰值时间"
+        },
+        {
+          "key": "D",
+          "text": "峰值时间是响应达到第一个峰值所经历的时间"
+        },
+        {
+          "key": "E",
+          "text": "标准欠阻尼二阶系统的峰值时间与阻尼比和自然频率有关"
+        }
+      ],
+      "answer": [
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 253
+    },
+    {
+      "id": "ac-multiple-015",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于单位斜坡输入，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "单位斜坡输入通常表示为随时间线性增加的输入信号"
+        },
+        {
+          "key": "B",
+          "text": "单位斜坡输入是幅值由0突然变为1并保持不变的输入信号"
+        },
+        {
+          "key": "C",
+          "text": "单位斜坡输入常用于考察系统的速度跟踪能力和稳态跟踪误差"
+        },
+        {
+          "key": "D",
+          "text": "单位斜坡输入对时间求导后得到单位脉冲输入"
+        },
+        {
+          "key": "E",
+          "text": "稳定线性系统在单位斜坡输入作用下的稳态误差必定为零"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 254
+    },
+    {
+      "id": "ac-multiple-016",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于单位斜坡输入及其复域表示，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "单位斜坡输入可表示为r(t)=t，t≥0"
+        },
+        {
+          "key": "B",
+          "text": "单位斜坡输入是幅值由0突变为1并保持不变的阶跃输入"
+        },
+        {
+          "key": "C",
+          "text": "单位斜坡输入的斜率为零"
+        },
+        {
+          "key": "D",
+          "text": "单位斜坡输入的拉氏变换为1/s²"
+        },
+        {
+          "key": "E",
+          "text": "单位斜坡输入常用于分析系统对速度型输入的跟踪误差"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 255
+    },
+    {
+      "id": "ac-multiple-017",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于积分环节的时间响应与稳态性能作用，下列理解正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "积分环节具有对输入信号进行时间累积的作用"
+        },
+        {
+          "key": "B",
+          "text": "理想积分环节在频域中表现为90°相位超前"
+        },
+        {
+          "key": "C",
+          "text": "单位阶跃输入作用于理想积分环节时，输出随时间线性增加"
+        },
+        {
+          "key": "D",
+          "text": "纯积分环节对有界阶跃输入的输出最终必然收敛到常数"
+        },
+        {
+          "key": "E",
+          "text": "积分环节具有较大的低频增益，对稳态误差改善有重要作用"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 256
+    },
+    {
+      "id": "ac-multiple-018",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于系统型别及稳态误差分析，下列判断正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统型别由闭环传递函数零点个数决定"
+        },
+        {
+          "key": "B",
+          "text": "系统型别就是系统微分方程的最高阶次"
+        },
+        {
+          "key": "C",
+          "text": "系统型别通常指开环传递函数中积分环节的个数"
+        },
+        {
+          "key": "D",
+          "text": "系统型别会影响系统对阶跃、斜坡等典型输入的稳态误差"
+        },
+        {
+          "key": "E",
+          "text": "系统型别越高，系统动态稳定性一定越好且无任何代价"
+        }
+      ],
+      "answer": [
+        "C",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 257
+    },
+    {
+      "id": "ac-multiple-019",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于主导极点，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "主导极点是开环传递函数分子为零的点"
+        },
+        {
+          "key": "B",
+          "text": "主导极点是对系统动态响应起主要影响作用的闭环极点"
+        },
+        {
+          "key": "C",
+          "text": "距离虚轴较近且衰减较慢的闭环极点更可能成为主导极点"
+        },
+        {
+          "key": "D",
+          "text": "主导极点必须位于复平面最左侧，且衰减最快"
+        },
+        {
+          "key": "E",
+          "text": "高阶系统在一定条件下可用主导极点近似分析动态性能"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 258
+    },
+    {
+      "id": "ac-multiple-020",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于开环零极点，下列理解正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "开环零点是使开环传递函数分子为零的复平面点"
+        },
+        {
+          "key": "B",
+          "text": "开环极点是使开环传递函数分母为零的复平面点"
+        },
+        {
+          "key": "C",
+          "text": "开环零点会影响根轨迹形状及闭环极点的运动趋势"
+        },
+        {
+          "key": "D",
+          "text": "开环零点是闭环传递函数分母为零的复平面点"
+        },
+        {
+          "key": "E",
+          "text": "存在开环零点意味着系统输出对任何输入都恒为零"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 259
+    },
+    {
+      "id": "ac-multiple-021",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于根轨迹分支及常规根轨迹规则，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "根轨迹分支是伯德图中的对数幅频曲线"
+        },
+        {
+          "key": "B",
+          "text": "根轨迹分支的条数与开环极点个数无关"
+        },
+        {
+          "key": "C",
+          "text": "根轨迹分支是闭环极点随参数变化形成的每一条轨迹"
+        },
+        {
+          "key": "D",
+          "text": "根轨迹分支一定从开环零点出发并终止于开环极点"
+        },
+        {
+          "key": "E",
+          "text": "常规根轨迹的分支数通常等于开环极点数"
+        }
+      ],
+      "answer": [
+        "C",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 260
+    },
+    {
+      "id": "ac-multiple-022",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于根轨迹分析，下列判断正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "广义根轨迹只研究开环增益变化，不能研究其他参数变化"
+        },
+        {
+          "key": "B",
+          "text": "广义根轨迹可描述除开环增益外其他系统参数变化时闭环特征根的轨迹"
+        },
+        {
+          "key": "C",
+          "text": "广义根轨迹不需要利用闭环特征方程"
+        },
+        {
+          "key": "D",
+          "text": "改变时间常数、零极点位置等参数时，也可形成相应的广义根轨迹"
+        },
+        {
+          "key": "E",
+          "text": "根轨迹本质上反映闭环特征根在复平面上的变化规律"
+        }
+      ],
+      "answer": [
+        "B",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 261
+    },
+    {
+      "id": "ac-multiple-023",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于根轨迹渐近线及其物理含义，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当根轨迹分支趋向无穷远时，其方向可用渐近线描述"
+        },
+        {
+          "key": "B",
+          "text": "渐近线的条数、倾角和交点与开环极点、零点数量及位置有关"
+        },
+        {
+          "key": "C",
+          "text": "只有开环极点数与开环零点数相等时，根轨迹才存在渐近线"
+        },
+        {
+          "key": "D",
+          "text": "渐近线就是Z平面的单位圆"
+        },
+        {
+          "key": "E",
+          "text": "渐近线与闭环极点趋向无穷远时的运动趋势无关"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 262
+    },
+    {
+      "id": "ac-multiple-024",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于闭环极点，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环极点是使闭环传递函数分子为零的点"
+        },
+        {
+          "key": "B",
+          "text": "闭环极点是闭环特征方程的根"
+        },
+        {
+          "key": "C",
+          "text": "闭环极点位置决定系统稳定性和响应模态"
+        },
+        {
+          "key": "D",
+          "text": "劳斯判据、根轨迹等方法可用于分析闭环极点或其稳定性"
+        },
+        {
+          "key": "E",
+          "text": "闭环极点只由输入信号类型决定，与系统参数无关"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 263
+    },
+    {
+      "id": "ac-multiple-025",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于闭环特征方程及闭环极点，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环极点是闭环特征方程的根，直接影响系统的动态响应"
+        },
+        {
+          "key": "B",
+          "text": "闭环极点是使开环传递函数分子为零的复平面点"
+        },
+        {
+          "key": "C",
+          "text": "闭环极点只决定稳态误差，对系统稳定性没有影响"
+        },
+        {
+          "key": "D",
+          "text": "对单位负反馈系统，闭环极点可由特征方程1+G(s)H(s)=0确定"
+        },
+        {
+          "key": "E",
+          "text": "闭环极点只要全部位于右半平面，系统就一定稳定"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 264
+    },
+    {
+      "id": "ac-multiple-026",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于对数幅频特性，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对数幅频特性以时间为横坐标，以系统输出为纵坐标"
+        },
+        {
+          "key": "B",
+          "text": "对数幅频特性只表示相位变化，不表示幅值变化"
+        },
+        {
+          "key": "C",
+          "text": "对数幅频特性通常用分贝表示幅值，并以对数频率为横坐标"
+        },
+        {
+          "key": "D",
+          "text": "伯德图由对数幅频特性和相频特性共同组成"
+        },
+        {
+          "key": "E",
+          "text": "对数幅频特性的斜率变化与系统零点、极点有关"
+        }
+      ],
+      "answer": [
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 265
+    },
+    {
+      "id": "ac-multiple-027",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于幅相特性曲线，下列理解正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "幅相特性曲线是系统阶跃响应随时间变化的曲线"
+        },
+        {
+          "key": "B",
+          "text": "幅相特性曲线的坐标轴通常是时间和输出量"
+        },
+        {
+          "key": "C",
+          "text": "幅相特性曲线不包含相位信息"
+        },
+        {
+          "key": "D",
+          "text": "幅相特性曲线是在复平面上表示频率特性随频率变化的轨迹"
+        },
+        {
+          "key": "E",
+          "text": "奈奎斯特稳定判据可利用开环幅相特性曲线判断闭环稳定性"
+        }
+      ],
+      "answer": [
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 266
+    },
+    {
+      "id": "ac-multiple-028",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于截止频率，下列判断正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "截止频率是系统达到稳态值所需的时间"
+        },
+        {
+          "key": "B",
+          "text": "闭环截止频率通常指幅频特性下降到规定幅值时对应的频率"
+        },
+        {
+          "key": "C",
+          "text": "截止频率与系统频宽密切相关"
+        },
+        {
+          "key": "D",
+          "text": "截止频率越高，系统性能一定越好且不受噪声影响"
+        },
+        {
+          "key": "E",
+          "text": "截止频率可反映系统通过或跟踪一定频率信号的能力"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 267
+    },
+    {
+      "id": "ac-multiple-029",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于最小相位系统，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "稳定因果系统若无右半平面零点，通常可称为最小相位系统"
+        },
+        {
+          "key": "B",
+          "text": "在相同幅频特性条件下，最小相位系统具有相对较小的相位滞后"
+        },
+        {
+          "key": "C",
+          "text": "具有右半平面零点的稳定系统仍一定属于最小相位系统"
+        },
+        {
+          "key": "D",
+          "text": "右半平面零点会造成非最小相位特性，并影响系统响应"
+        },
+        {
+          "key": "E",
+          "text": "最小相位特性只由闭环极点决定，与零点位置无关"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 268
+    },
+    {
+      "id": "ac-multiple-030",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于滞后超前校正及频域设计要求，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "滞后超前校正综合利用滞后校正和超前校正的作用"
+        },
+        {
+          "key": "B",
+          "text": "滞后超前校正可兼顾稳态精度改善和动态性能改善"
+        },
+        {
+          "key": "C",
+          "text": "设计时通常需要同时考虑低频增益、穿越频率和相位裕量等因素"
+        },
+        {
+          "key": "D",
+          "text": "滞后超前校正只改变测量仪表外形，不改变系统频域特性"
+        },
+        {
+          "key": "E",
+          "text": "采用滞后超前校正后不需要再校验闭环稳定性"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 269
+    },
+    {
+      "id": "ac-multiple-031",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于相频特性，下列判断正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "相频特性描述系统输出相位相对于输入相位随频率变化的关系"
+        },
+        {
+          "key": "B",
+          "text": "相频特性主要描述输出幅值与输入幅值之比随频率变化的关系"
+        },
+        {
+          "key": "C",
+          "text": "相频特性与相位裕量分析无关"
+        },
+        {
+          "key": "D",
+          "text": "相频特性只适用于时域分析，不用于频域稳定性分析"
+        },
+        {
+          "key": "E",
+          "text": "相频特性是伯德图组成之一"
+        }
+      ],
+      "answer": [
+        "A",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 270
+    },
+    {
+      "id": "ac-multiple-032",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于闭环频率特性、频宽及其工程含义，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "频宽可理解为闭环系统能较好复现输入信号的频率范围"
+        },
+        {
+          "key": "B",
+          "text": "频宽越大，系统对高频噪声的敏感性必然越低"
+        },
+        {
+          "key": "C",
+          "text": "频宽与系统响应速度和跟踪高频输入的能力有关"
+        },
+        {
+          "key": "D",
+          "text": "频宽与相位裕量是完全相同的概念"
+        },
+        {
+          "key": "E",
+          "text": "频宽只由传递函数分子阶次决定，与系统参数无关"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 271
+    },
+    {
+      "id": "ac-multiple-033",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于PID控制，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "PID控制是只包含积分作用、不包含比例和微分作用的控制规律"
+        },
+        {
+          "key": "B",
+          "text": "PID控制由比例、积分和微分三种控制作用组合形成"
+        },
+        {
+          "key": "C",
+          "text": "比例作用使控制量与偏差信号成比例变化"
+        },
+        {
+          "key": "D",
+          "text": "微分作用可单独消除系统在阶跃输入下的稳态误差"
+        },
+        {
+          "key": "E",
+          "text": "PID控制只能用于开环控制系统，不能用于闭环反馈控制系统"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 272
+    },
+    {
+      "id": "ac-multiple-034",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于串联超前校正，下列理解正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "超前校正利用相位超前作用改善系统动态性能"
+        },
+        {
+          "key": "B",
+          "text": "合理的超前校正常用于提高相位裕量和改善快速性"
+        },
+        {
+          "key": "C",
+          "text": "超前校正常会使系统截止频率或穿越频率适当提高"
+        },
+        {
+          "key": "D",
+          "text": "常用超前校正网络中零点通常比极点更靠近虚轴"
+        },
+        {
+          "key": "E",
+          "text": "超前校正的主要目的只是大幅提高低频增益以消除稳态误差"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 273
+    },
+    {
+      "id": "ac-multiple-035",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于微分控制及其动态作用，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "微分控制的控制作用与偏差信号的积分成正比"
+        },
+        {
+          "key": "B",
+          "text": "微分控制的控制作用与偏差信号变化率有关"
+        },
+        {
+          "key": "C",
+          "text": "单独微分控制一定能够消除系统稳态误差"
+        },
+        {
+          "key": "D",
+          "text": "微分作用具有一定预见性，有助于改善动态过程但可能放大高频噪声"
+        },
+        {
+          "key": "E",
+          "text": "微分作用常与比例、积分作用组合形成PD或PID控制"
+        }
+      ],
+      "answer": [
+        "B",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 274
+    },
+    {
+      "id": "ac-multiple-036",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于控制系统校正与工程设计流程，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "控制系统工程设计通常需要先明确性能指标并建立合理模型"
+        },
+        {
+          "key": "B",
+          "text": "工程设计包括分析原系统性能、选择校正方案并确定参数"
+        },
+        {
+          "key": "C",
+          "text": "工程设计应先固定校正装置，再根据装置反推性能指标"
+        },
+        {
+          "key": "D",
+          "text": "完成校正参数计算后，不需要再验证系统稳定性和动态性能"
+        },
+        {
+          "key": "E",
+          "text": "仿真、实验或工程校核是控制系统设计验证的重要环节"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 275
+    },
+    {
+      "id": "ac-multiple-037",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于比例控制，下列判断正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "比例控制使控制作用与偏差信号成比例变化"
+        },
+        {
+          "key": "B",
+          "text": "单纯比例控制一定能完全消除阶跃输入下的稳态误差"
+        },
+        {
+          "key": "C",
+          "text": "比例控制只包含微分作用，不包含比例放大作用"
+        },
+        {
+          "key": "D",
+          "text": "增大比例增益通常可提高响应速度和控制精度，但可能降低稳定裕量"
+        },
+        {
+          "key": "E",
+          "text": "比例控制器必然引入-90°相位滞后"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 276
+    },
+    {
+      "id": "ac-multiple-038",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于积分环节与积分控制作用，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "积分环节的输出与输入信号的导数成正比"
+        },
+        {
+          "key": "B",
+          "text": "积分环节可对输入信号进行累积作用"
+        },
+        {
+          "key": "C",
+          "text": "理想积分环节在频域中具有约-90°相位滞后"
+        },
+        {
+          "key": "D",
+          "text": "单位阶跃输入作用于理想积分环节时，输出为斜坡信号"
+        },
+        {
+          "key": "E",
+          "text": "在反馈控制中，积分作用有助于减小或消除某些稳态误差"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 277
+    },
+    {
+      "id": "ac-multiple-039",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于Z反变换，下列理解正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Z反变换是把离散时间序列变换为Z域函数的过程"
+        },
+        {
+          "key": "B",
+          "text": "Z反变换可由Z域函数求取对应的离散时间序列"
+        },
+        {
+          "key": "C",
+          "text": "Z反变换只适用于连续时间函数，不适用于离散系统"
+        },
+        {
+          "key": "D",
+          "text": "部分分式展开法、长除法等可用于求解常见Z反变换"
+        },
+        {
+          "key": "E",
+          "text": "Z反变换得到的结果一定是连续时间函数"
+        }
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 278
+    },
+    {
+      "id": "ac-multiple-040",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于采样控制系统，下列判断正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "采样控制系统中通常含有采样器，部分信号以离散形式传递"
+        },
+        {
+          "key": "B",
+          "text": "采样控制系统中的所有信号都必须保持连续时间形式"
+        },
+        {
+          "key": "C",
+          "text": "采样周期和采样频率是描述采样过程的重要参数"
+        },
+        {
+          "key": "D",
+          "text": "零阶保持器可在相邻采样时刻之间保持采样值不变"
+        },
+        {
+          "key": "E",
+          "text": "采样系统稳定性通常要求闭环特征根位于S平面右半平面"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 279
+    },
+    {
+      "id": "ac-multiple-041",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于采样系统稳态误差及Z变换终值定理，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "采样稳态误差是采样系统稳定后离散误差信号的极限值"
+        },
+        {
+          "key": "B",
+          "text": "计算采样稳态误差时通常需要关注闭环稳定性和输入类型"
+        },
+        {
+          "key": "C",
+          "text": "采样稳态误差与系统型别、输入信号形式完全无关"
+        },
+        {
+          "key": "D",
+          "text": "在满足适用条件时，可借助Z变换终值定理求取稳态误差"
+        },
+        {
+          "key": "E",
+          "text": "只要系统含有采样器，其稳态误差就一定为零"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 280
+    },
+    {
+      "id": "ac-multiple-042",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于采样闭环系统及闭环脉冲传递函数，下列表述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "闭环脉冲传递函数描述采样闭环系统输出序列与输入序列的关系"
+        },
+        {
+          "key": "B",
+          "text": "闭环脉冲传递函数通常在Z域中表示离散系统的输入输出关系"
+        },
+        {
+          "key": "C",
+          "text": "采样闭环系统稳定时，其闭环特征根通常应位于Z平面单位圆内"
+        },
+        {
+          "key": "D",
+          "text": "闭环脉冲传递函数只使用连续系统的S变量，不能反映采样过程"
+        },
+        {
+          "key": "E",
+          "text": "采样周期和保持器形式会影响采样闭环系统的离散模型"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 281
+    },
+    {
+      "id": "ac-multiple-043",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于采样频率，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "采样频率是单位时间内进行采样的次数"
+        },
+        {
+          "key": "B",
+          "text": "采样频率与采样周期是同一个物理量，数值完全相等"
+        },
+        {
+          "key": "C",
+          "text": "采样频率越低，采样控制系统的动态性能一定越好"
+        },
+        {
+          "key": "D",
+          "text": "采样频率的选择与信号带宽和奈奎斯特采样思想无关"
+        },
+        {
+          "key": "E",
+          "text": "采样频率应结合被控对象动态特性、信号频率范围和实现条件合理选择"
+        }
+      ],
+      "answer": [
+        "A",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 282
+    },
+    {
+      "id": "ac-multiple-044",
+      "type": "multiple",
+      "passageId": null,
+      "subjectId": "autocontrol",
+      "stem": "关于零阶保持器，下列理解正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "零阶保持器的功能是把Z域函数直接反变换为离散序列"
+        },
+        {
+          "key": "B",
+          "text": "零阶保持器在两个采样时刻之间对信号进行线性插值"
+        },
+        {
+          "key": "C",
+          "text": "零阶保持器在一个采样周期内保持采样值不变"
+        },
+        {
+          "key": "D",
+          "text": "零阶保持器常与采样器配合用于数字控制系统"
+        },
+        {
+          "key": "E",
+          "text": "零阶保持器会引入保持效应，对系统频域特性产生影响"
+        }
+      ],
+      "answer": [
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": null,
+      "source": "autocontrol.docx",
+      "sortOrder": 283
+    }
+  ]
+}
