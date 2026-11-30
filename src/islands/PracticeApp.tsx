@@ -6,11 +6,23 @@
  *  2) 判分后锁定本题（不可改答案、不可重复提交）
  *  3) 跳过（未作答直接下一题）不写 attempts，「下一题」始终可用
  *  4) 本地暂存未提交进度（lt:progress:<groupId>），服务端 answeredQuestionIds 优先
+ *
+ * 布局：
+ *  <1100（lg 以下）单栏：篇章折叠 + 答题卡抽屉
+ *  ≥1100 无篇章：左题型栏 200 / 题目 ≤720 / 右答题卡 220
+ *  ≥1100 有篇章：左题型栏 200 / 篇章 42% / 题目 flex-1（答题卡走抽屉，避免挤扁题目区）
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { AttemptResult, PracticeGroupDetail, QuestionDTO } from '../shared/types.ts';
+import type {
+  AttemptResult,
+  PracticeGroupDetail,
+  QuestionDTO,
+  QuestionType,
+  SubjectWithCounts,
+} from '../shared/types.ts';
 import { TYPE_META } from '../shared/constants.ts';
 import { apiDelete, apiGet, apiPost, errorMessage } from '../lib/api.ts';
+import { useAsync } from '../lib/useAsync.ts';
 import { clearProgress, readProgress, saveProgress } from '../lib/storage.ts';
 import { ActionBar, BarButton } from './ui/ActionBar.tsx';
 import { BottomSheet } from './ui/BottomSheet.tsx';
@@ -32,6 +44,9 @@ export interface PracticeAppProps {
 }
 
 type Status = 'loading' | 'ready' | 'empty' | 'error';
+
+/** 答题页容器宽度（左 200 + 中 720 + 右 220 + 间距，居中） */
+const CONTAINER = 'max-w-[1240px]';
 
 interface ResumeResponse {
   group: { id: string } | null;
@@ -304,10 +319,13 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
   }, [current, favoriteBusy, favorites]);
 
   // ---------- 派生：分组 / 答题卡 ----------
+  // 关键：同一篇章的连续题合成一组；连续散题合成一组（否则每个题号都会独占一个 grid → 退化成单列）
   const sections = useMemo<AnswerSheetSection[]>(() => {
     const out: AnswerSheetSection[] = [];
+    let loose: AnswerSheetSection | null = null;
     questions.forEach((question, itemIndex) => {
       if (question.passageId) {
+        loose = null;
         const last = out[out.length - 1];
         if (last && last.key === question.passageId) {
           last.indexes.push(itemIndex);
@@ -321,7 +339,11 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
         });
         return;
       }
-      out.push({ key: `single-${itemIndex}`, title: '', indexes: [itemIndex] });
+      if (!loose) {
+        loose = { key: 'loose', title: '本组题目', indexes: [] };
+        out.push(loose);
+      }
+      loose.indexes.push(itemIndex);
     });
     return out;
   }, [questions, detail]);
@@ -337,6 +359,14 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
     return detail.passages.find((passage) => passage.id === current.passageId) ?? null;
   }, [current, detail]);
 
+  /** 篇章题型只显示「第 X / N 篇」，避免与「第 k / 10 空」重复计数 */
+  const topLabel = useMemo(() => {
+    if (!current?.passageId) return `第 ${Math.min(index + 1, total)} / ${total} 题`;
+    const passageSections = sections.filter((section) => section.key !== 'loose');
+    const position = passageSections.findIndex((section) => section.key === current.passageId);
+    return `第 ${Math.max(1, position + 1)} / ${passageSections.length} 篇`;
+  }, [current, sections, index, total]);
+
   const sectionLabel = useMemo(() => {
     if (!current?.passageId) return null;
     const section = sections.find((item) => item.key === current.passageId);
@@ -346,13 +376,22 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
     return `${section.title} · 第 ${position} / ${section.indexes.length} ${unit}`;
   }, [current, sections, index]);
 
+  const questionIds = useMemo(() => questions.map((item) => item.id), [questions]);
+  const hasPassage = currentPassage !== null;
+
   // ---------- 渲染 ----------
   if (status === 'loading') {
     // PRD 5.3 加载态：进度条与操作条立即可见，只有题干区是骨架（不整页白屏）
     return (
       <>
-        <div className="flex w-full flex-col md:py-4">
-          <ProgressHeader index={0} total={0} sectionLabel={null} onOpenSheet={() => undefined} />
+        <div className={`mx-auto w-full ${CONTAINER} py-4`}>
+          <ProgressHeader
+            index={0}
+            total={0}
+            topLabel="第 — / — 题"
+            sectionLabel={null}
+            onOpenSheet={() => undefined}
+          />
           <div className="flex flex-col gap-2 pt-4">
             <Skeleton height="24px" width="92%" />
             <Skeleton height="24px" width="72%" />
@@ -365,6 +404,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
           </div>
         </div>
         <ActionBar
+          containerClassName={CONTAINER}
           variant="practice"
           left={<BarButton label="上一题" onClick={() => undefined} disabled />}
           center={<BarButton label="收藏" onClick={() => undefined} disabled />}
@@ -403,79 +443,119 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
 
   return (
     <>
-      <div className="flex w-full flex-col md:flex-row md:gap-6 md:py-4">
-        {currentPassage ? (
-          <aside className="md:sticky md:top-[calc(52px+var(--safe-t))] md:w-[44%] md:shrink-0 md:self-start">
-            <PassagePanel
-              passage={currentPassage}
-              mobileOpen={passageOpen}
-              onToggle={() => setPassageOpen((value) => !value)}
+      <div className={`mx-auto w-full ${CONTAINER}`}>
+        <div className="flex flex-col gap-4 lg:flex-row lg:gap-6 lg:py-4">
+          {/* 左：题型切换（≥1100 常驻，解决「换题型必须回首页」） */}
+          <aside className="hidden lg:block lg:w-[200px] lg:shrink-0">
+            <PracticeSidebar
+              subjectId={detail.group.subjectId}
+              currentType={detail.group.type}
+              onSwitch={(subjectId, type) => {
+                if (!window.confirm(`切换到「${TYPE_META[type].label}」会放弃当前这一组的进度，确定？`)) {
+                  return;
+                }
+                void apiPost<{ group: { id: string } }>('/api/practice/groups', {
+                  subjectId,
+                  type,
+                  mode: 'special',
+                  limit: 20,
+                })
+                  .then((payload) => window.location.assign(`/practice?group=${payload.group.id}`))
+                  .catch((caught: unknown) => window.alert(errorMessage(caught)));
+              }}
             />
           </aside>
-        ) : null}
 
-        <div className="min-w-0 flex-1">
-          <ProgressHeader
-            index={index}
-            total={total}
-            sectionLabel={sectionLabel}
-            onOpenSheet={() => setSheetOpen(true)}
-          />
+          {/* 篇章：≥1100 常驻；<1100 折叠在题目区上方 */}
+          {currentPassage ? (
+            <aside className="hidden shrink-0 self-start lg:sticky lg:top-[calc(52px+var(--safe-t))] lg:block lg:w-[42%]">
+              <PassagePanel passage={currentPassage} mobileOpen onToggle={() => undefined} />
+            </aside>
+          ) : null}
 
-          <div className="pt-4">
-            <QuestionCard
-              question={current}
-              selected={selected}
-              result={currentResult}
-              onSelect={onSelect}
+          {/* 中：题目 */}
+          <div className="min-w-0 flex-1 lg:max-w-[720px]">
+            <ProgressHeader
+              index={index}
+              total={total}
+              topLabel={topLabel}
+              sectionLabel={sectionLabel}
+              onOpenSheet={() => setSheetOpen(true)}
             />
 
-            {currentResult ? (
-              <>
-                <FeedbackPanel
-                  correct={currentResult.correct}
-                  rightAnswer={currentResult.answer}
-                  userAnswer={selected}
+            {currentPassage ? (
+              <div className="lg:hidden">
+                <PassagePanel
+                  passage={currentPassage}
+                  mobileOpen={passageOpen}
+                  onToggle={() => setPassageOpen((value) => !value)}
                 />
-                <ExplanationPanel
-                  explanation={currentResult.explanation}
-                  source={currentResult.source}
-                />
-              </>
+              </div>
             ) : null}
 
-            {submitError ? (
-              <ErrorLine
-                message={submitError}
-                onRetry={needsSubmit ? () => void submit(selected) : undefined}
+            <div className="flex min-h-[46dvh] flex-col justify-center pt-4 lg:min-h-0 lg:justify-start">
+              <QuestionCard
+                question={current}
+                selected={selected}
+                result={currentResult}
+                onSelect={onSelect}
               />
-            ) : null}
 
-            <p className="mt-4 text-tiny text-ink-2">
-              {TYPE_META[current.type].label}
-              {currentPassage ? ' · 篇章题' : ''} · 未作答可直接点「下一题」跳过
-            </p>
-          </div>
-        </div>
+              {currentResult ? (
+                <>
+                  <FeedbackPanel
+                    correct={currentResult.correct}
+                    rightAnswer={currentResult.answer}
+                    userAnswer={selected}
+                  />
+                  <ExplanationPanel
+                    explanation={currentResult.explanation}
+                    source={currentResult.source}
+                  />
+                </>
+              ) : null}
 
-        {/* 桌面端：答题卡常驻右栏 */}
-        <aside className="hidden md:block md:w-[200px] md:shrink-0 md:sticky md:top-[calc(52px+var(--safe-t))]">
-          <div className="rounded-card border border-line bg-white p-4">
-            <p className="mb-2 text-tiny text-ink-2">答题卡</p>
-            <div className="max-h-[60dvh] overflow-y-auto">
-              <AnswerSheet
-                sections={sections}
-                index={index}
-                answeredIds={answeredIds}
-                questionIds={questions.map((item) => item.id)}
-                onPick={goTo}
-              />
+              {submitError ? (
+                <ErrorLine
+                  message={submitError}
+                  onRetry={needsSubmit ? () => void submit(selected) : undefined}
+                />
+              ) : null}
+
+              {/* 判分后「可跳过」这条提示语义已失效，隐藏 */}
+              {currentResult === null ? (
+                <p className="mt-4 text-tiny text-ink-2">
+                  {TYPE_META[current.type].label}
+                  {currentPassage ? ' · 篇章题' : ''} · 未作答可直接点「下一题」跳过
+                </p>
+              ) : null}
             </div>
           </div>
-        </aside>
+
+          {/* 右：答题卡（仅无篇章时常驻，有篇章走抽屉，避免挤扁题目区） */}
+          {!hasPassage ? (
+            <aside className="hidden lg:block lg:w-[220px] lg:shrink-0">
+              <div className="sticky top-[calc(52px+var(--safe-t))] rounded-card border border-line bg-white p-4">
+                <p className="mb-2 text-tiny text-ink-2">
+                  答题卡 {answeredIds.size}/{total}
+                </p>
+                <div className="max-h-[calc(100dvh-260px)] overflow-y-auto">
+                  <AnswerSheet
+                    sections={sections}
+                    index={index}
+                    answeredIds={answeredIds}
+                    questionIds={questionIds}
+                    onPick={goTo}
+                  />
+                </div>
+              </div>
+            </aside>
+          ) : null}
+        </div>
       </div>
 
       <PracticeBar
+        containerClassName={CONTAINER}
         isFirst={index === 0}
         isLast={index + 1 >= total}
         favorited={favorites.has(current.id)}
@@ -500,7 +580,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
           sections={sections}
           index={index}
           answeredIds={answeredIds}
-          questionIds={questions.map((item) => item.id)}
+          questionIds={questionIds}
           onPick={(nextIndex) => {
             goTo(nextIndex);
             setSheetOpen(false);
@@ -508,6 +588,68 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
         />
       </BottomSheet>
     </>
+  );
+}
+
+/** 左侧题型切换（桌面 ≥1100）：切换 = 丢弃当前组新建一组，需二次确认 */
+function PracticeSidebar({
+  subjectId,
+  currentType,
+  onSwitch,
+}: {
+  subjectId: string;
+  currentType: string | null;
+  onSwitch: (subjectId: 'autocontrol' | 'english4', type: QuestionType) => void;
+}): JSX.Element {
+  const { data, loading } = useAsync<{ items: SubjectWithCounts[] }>(
+    (signal) => apiGet('/api/subjects', signal),
+    [],
+  );
+
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-2 rounded-card border border-line bg-white p-4">
+        <Skeleton height="16px" width="60%" />
+        <Skeleton height="36px" />
+        <Skeleton height="36px" />
+      </div>
+    );
+  }
+
+  const subjects = data?.items ?? [];
+  return (
+    <div className="sticky top-[calc(52px+var(--safe-t))] flex flex-col gap-2">
+      <p className="px-1 text-tiny text-ink-2">切换专项</p>
+      {subjects.map((subject) => (
+        <section
+          key={subject.id}
+          className="rounded-card border border-line bg-white p-2"
+          aria-label={subject.name}
+        >
+          <p className="px-2 py-1 text-tiny text-ink-2">{subject.name}</p>
+          <ul className="flex flex-col">
+            {subject.byType.map((row) => {
+              const active = subject.id === subjectId && row.type === currentType;
+              return (
+                <li key={row.type}>
+                  <button
+                    type="button"
+                    onClick={() => onSwitch(subject.id as 'autocontrol' | 'english4', row.type)}
+                    aria-current={active ? 'true' : undefined}
+                    className={`flex min-h-[44px] w-full items-center justify-between rounded-control px-2 text-aux transition-colors duration-tap ${
+                      active ? 'bg-brand-soft font-medium text-brand' : 'text-ink active:bg-surface-2'
+                    }`}
+                  >
+                    <span>{row.label}</span>
+                    <span className="text-tiny tabular-nums text-ink-2">{row.total}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }
 

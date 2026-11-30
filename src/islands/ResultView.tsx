@@ -64,7 +64,8 @@ function WrongList({
   groupId: string | null;
 }): JSX.Element {
   if (items.length === 0) {
-    return <p className="py-4 text-center text-aux text-ink-2">本组没有错题</p>;
+    // 空状态左对齐（不悬在页面中间）；调用方负责同时隐藏「点错题重看」提示
+    return <p className="py-3 text-left text-aux text-ink-2">本组没有错题</p>;
   }
   return (
     <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
@@ -192,19 +193,24 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
           </p>
           <p className="text-aux text-ink-2">
             {isExam
-              ? `正确率 ${percent(accuracy)} · 用时 ${humanDuration((data as ExamResult).usedSec)}`
-              : `正确率 ${percent(accuracy)} · 用时 ${humanDuration((data as GroupResult).usedSec)}`}
+              ? `正确率 ${percent(accuracy)} · 用时 ${humanDuration((data as ExamResult).usedSec)} · 未答 ${(data as ExamResult).unanswered} 题`
+              : `正确率 ${percent(accuracy)} · 用时 ${humanDuration((data as GroupResult).usedSec)} · ${
+                  (data as GroupResult).skippedCount > 0
+                    ? `跳过 ${(data as GroupResult).skippedCount} 题`
+                    : '全部作答'
+                }`}
           </p>
           {isExam ? (
             <p className={`text-aux font-medium ${(data as ExamResult).passed ? 'text-correct' : 'text-wrong'}`}>
-              {(data as ExamResult).passed ? '及格' : '未及格'} · 未答题 {(data as ExamResult).unanswered} 题
+              {(data as ExamResult).passed ? '及格' : '未及格'}
               {(data as ExamResult).autoSubmitted ? ' · 已按超时时刻自动交卷' : ''}
             </p>
-          ) : (data as GroupResult).skippedCount > 0 ? (
-            <p className="text-aux text-ink-2">跳过 {(data as GroupResult).skippedCount} 题</p>
           ) : null}
           {praise ? <p className="text-aux text-brand">{praise}</p> : null}
-          {!isExam && (data as GroupResult).hint ? (
+          {/* 「还有 N 题没做」与 meta 里的「跳过 N 题」重复，不再重复渲染 */}
+          {!isExam &&
+          (data as GroupResult).hint &&
+          !(data as GroupResult).hint?.startsWith('还有') ? (
             <p className="text-aux text-ink-2">{(data as GroupResult).hint}</p>
           ) : null}
         </header>
@@ -222,7 +228,9 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
             错题（{data.wrongItems.length}）
           </h2>
           <WrongList items={data.wrongItems} groupId={groupId} />
-          {wrongHint(groupId)}
+          {groupId && data.wrongItems.length > 0 ? (
+            <p className="text-tiny text-ink-2">点任意错题可回答题页重看（可再答一次）</p>
+          ) : null}
         </section>
 
         {retryError ? <ErrorLine message={retryError} onRetry={() => void retryWrong()} /> : null}
@@ -240,7 +248,7 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
             type="button"
             onClick={() => void retryWrong()}
             disabled={retrying || data.wrongItems.length === 0}
-            className="flex h-[44px] flex-[2] items-center justify-center rounded-control bg-brand text-body font-medium text-white transition-colors duration-press active:bg-brand-press disabled:bg-line disabled:text-ink-2"
+            className="flex h-[44px] flex-[2] items-center justify-center rounded-control border border-transparent bg-brand text-body font-medium text-white transition-colors duration-press active:bg-brand-press disabled:border-line disabled:bg-white disabled:text-ink-2"
           >
             {retrying ? '正在组题…' : '重练错题'}
           </button>
@@ -248,12 +256,6 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
       </div>
     </>
   );
-}
-
-/** 结果页错题行的补充说明（练习组才可点进重看） */
-function wrongHint(groupId: string | null): JSX.Element | null {
-  if (!groupId) return null;
-  return <p className="text-tiny text-ink-2">点任意错题可回答题页重看（可再答一次）</p>;
 }
 
 export default ResultView;

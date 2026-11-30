@@ -39,7 +39,7 @@ export default {
         sheet: 'cubic-bezier(0.32,0.72,0,1)',
       },
       boxShadow: { soft: '0 1px 2px rgba(10,10,12,0.04)' },
-      screens: { md: '769px' },
+      screens: { md: '769px', lg: '1100px' },
     },
   },
   plugins: [],

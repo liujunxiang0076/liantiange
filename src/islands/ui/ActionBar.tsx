@@ -18,6 +18,8 @@ export interface ActionBarProps {
   /** 通栏主按钮（单主操作页面用） */
   primary?: ActionBarButton;
   variant?: 'practice' | 'exam' | 'single';
+  /** 操作条内部容器宽度（与页面内容容器对齐，默认 max-w-page） */
+  containerClassName?: string;
 }
 
 export function ActionBar({
@@ -26,12 +28,15 @@ export function ActionBar({
   right,
   primary,
   variant = 'single',
+  containerClassName = 'max-w-page',
 }: ActionBarProps): JSX.Element {
   const isSingle = variant === 'single' || Boolean(primary);
 
   return (
     <div className="fixed-bar z-30">
-      <div className="mx-auto flex h-[56px] w-full max-w-page items-center gap-2 px-4">
+      <div
+        className={`mx-auto flex h-[56px] w-full items-center gap-2 px-4 ${containerClassName}`}
+      >
         {isSingle && primary ? (
           <button
             type="button"

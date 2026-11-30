@@ -1,6 +1,6 @@
 /**
  * 篇章区（PRD 5.3 篇章题专属 / Q7）：
- *   移动端（≤768）：折叠为「查看原文」按钮，点开为 70dvh 可滚面板，题目区仍可操作
+ *   窄屏（<1100）：折叠为「查看原文」按钮，点开为 70dvh 可滚面板，题目区仍可操作
  *   桌面（>768）：左栏常驻、独立滚动、始终可见
  */
 import type { PassageDTO } from '../../shared/types.ts';
@@ -14,8 +14,8 @@ export interface PassagePanelProps {
 export function PassagePanel({ passage, mobileOpen, onToggle }: PassagePanelProps): JSX.Element {
   return (
     <>
-      {/* 移动端：折叠 + 展开 */}
-      <div className="md:hidden">
+      {/* 窄屏：折叠 + 展开 */}
+      <div className="lg:hidden">
         <button
           type="button"
           onClick={onToggle}
@@ -37,8 +37,8 @@ export function PassagePanel({ passage, mobileOpen, onToggle }: PassagePanelProp
         ) : null}
       </div>
 
-      {/* 桌面端：常驻左栏 */}
-      <div className="hidden md:flex md:max-h-[calc(100dvh-140px)] md:flex-col md:overflow-hidden md:rounded-card md:border md:border-line md:bg-white">
+      {/* 宽屏：常驻左栏 */}
+      <div className="hidden lg:flex lg:max-h-[calc(100dvh-140px)] lg:flex-col lg:overflow-hidden lg:rounded-card lg:border lg:border-line lg:bg-white">
         <h2 className="shrink-0 border-b border-line px-4 py-2 text-aux font-medium text-ink-2">
           {passage.title}
         </h2>

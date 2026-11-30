@@ -149,27 +149,44 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
           ]}
         />
 
-        <div className="flex flex-col gap-2">
-          <ChipRow
-            ariaLabel="按科目筛选"
-            options={SUBJECT_OPTIONS}
-            value={subject}
-            onChange={setSubject}
-          />
-          <ChipRow ariaLabel="按题型筛选" options={TYPE_OPTIONS} value={type} onChange={setType} />
-          {tab === 'wrong' ? (
+        {/* 两行筛选：科目 + 状态一行（各占一半），题型一行横滚（PRD M9 只允许筛选横滚） */}
+        <div className="flex gap-2">
+          <div className="min-w-0 flex-1">
             <ChipRow
-              ariaLabel="按状态筛选"
-              options={STATUS_OPTIONS}
-              value={status}
-              onChange={(value) => setStatus(value === 'mastered' ? 'mastered' : 'pending')}
+              ariaLabel="按科目筛选"
+              options={SUBJECT_OPTIONS}
+              value={subject}
+              onChange={setSubject}
             />
+          </div>
+          {tab === 'wrong' ? (
+            <div className="min-w-0 flex-1">
+              <ChipRow
+                ariaLabel="按状态筛选"
+                options={STATUS_OPTIONS}
+                value={status}
+                onChange={(value) => setStatus(value === 'mastered' ? 'mastered' : 'pending')}
+              />
+            </div>
           ) : null}
         </div>
+        <ChipRow ariaLabel="按题型筛选" options={TYPE_OPTIONS} value={type} onChange={setType} />
 
         {tab === 'wrong' ? (
           <p className="text-tiny text-ink-2">错题重练连续答对 2 次自动移入已掌握</p>
         ) : null}
+
+        {/* 桌面端：主按钮在筛选行右侧（不浮在页面底部） */}
+        <div className="hidden items-center justify-end md:flex">
+          <button
+            type="button"
+            onClick={() => void startGroup()}
+            disabled={items.length === 0 || busy}
+            className="flex h-[44px] items-center rounded-control bg-brand px-6 text-aux font-medium text-white transition-colors duration-press active:bg-brand-press disabled:bg-line disabled:text-ink-2"
+          >
+            {busy ? '正在组题…' : tab === 'wrong' ? '开始重练（最多 20 题）' : '开始练习'}
+          </button>
+        </div>
 
         {loading ? (
           <div className="flex flex-col gap-2">
@@ -186,63 +203,141 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
             {tab === 'wrong' ? '暂无错题，继续保持' : '还没有收藏的题目'}
           </p>
         ) : (
-          <ul className="flex flex-col gap-2">
-            {items.map((item) => {
-              const isWrong = tab === 'wrong';
-              const wrongItem = item as WrongItem;
-              return (
-                <li
-                  key={item.questionId}
-                  className="rounded-card border border-line bg-white px-4 py-2"
-                >
-                  <p className="truncate text-aux text-ink">{summary(item.stem, 52)}</p>
-                  <div className="mt-1 flex items-center gap-2 text-tiny text-ink-2">
-                    <span>{TYPE_META[item.type].label}</span>
-                    {isWrong ? (
-                      <>
-                        <span className="text-wrong">错 {wrongItem.wrongCount} 次</span>
-                        <span>{relativeTime(wrongItem.lastWrongAt)}</span>
-                        <span className="ml-auto">
-                          {wrongItem.masteredAt
-                            ? '已掌握'
-                            : wrongItem.consecutiveCorrect > 0
-                              ? `连对 ${wrongItem.consecutiveCorrect}/2`
-                              : '待复习'}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <span>{relativeTime((item as FavoriteItem).createdAt)}</span>
-                        <button
-                          type="button"
-                          onClick={() => void unfavorite(item.questionId)}
-                          className="ml-auto flex min-h-[44px] items-center px-2 text-brand"
-                        >
-                          取消收藏
-                        </button>
-                      </>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <>
+            {/* 移动端：卡片列表 */}
+            <ul className="flex flex-col gap-2 md:hidden">
+              {items.map((item) => {
+                const isWrong = tab === 'wrong';
+                const wrongItem = item as WrongItem;
+                return (
+                  <li
+                    key={item.questionId}
+                    className="rounded-card border border-line bg-white px-4 py-2"
+                  >
+                    <p className="truncate text-aux text-ink">{summary(item.stem, 52)}</p>
+                    <div className="mt-1 flex items-center gap-2 text-tiny text-ink-2">
+                      <span>{TYPE_META[item.type].label}</span>
+                      {isWrong ? (
+                        <>
+                          <span className="text-wrong">错 {wrongItem.wrongCount} 次</span>
+                          <span>{relativeTime(wrongItem.lastWrongAt)}</span>
+                          <span className="ml-auto">
+                            {wrongItem.masteredAt
+                              ? '已掌握'
+                              : wrongItem.consecutiveCorrect > 0
+                                ? `连对 ${wrongItem.consecutiveCorrect}/2`
+                                : '待复习'}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{relativeTime((item as FavoriteItem).createdAt)}</span>
+                          <button
+                            type="button"
+                            onClick={() => void unfavorite(item.questionId)}
+                            className="ml-auto flex min-h-[44px] items-center px-2 text-brand"
+                          >
+                            取消收藏
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* 桌面端：标准表格（1px 细线、无斑马纹） */}
+            <table className="hidden w-full border-collapse text-aux md:table">
+              <thead>
+                <tr className="border-b border-line text-tiny text-ink-2">
+                  <th className="py-2 text-left font-normal">题干</th>
+                  <th className="py-2 text-left font-normal">题型</th>
+                  {tab === 'wrong' ? (
+                    <>
+                      <th className="py-2 text-right font-normal">错误次数</th>
+                      <th className="py-2 text-right font-normal">最近做错</th>
+                      <th className="py-2 text-right font-normal">状态</th>
+                      <th className="py-2 text-right font-normal">连续答对</th>
+                    </>
+                  ) : (
+                    <>
+                      <th className="py-2 text-right font-normal">收藏时间</th>
+                      <th className="py-2 text-right font-normal">操作</th>
+                    </>
+                  )}
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((item) => {
+                  const isWrong = tab === 'wrong';
+                  const wrongItem = item as WrongItem;
+                  return (
+                    <tr key={item.questionId} className="border-b border-line last:border-b-0">
+                      <td className="max-w-[420px] truncate py-2 pr-4 text-ink">
+                        {summary(item.stem, 60)}
+                      </td>
+                      <td className="py-2 text-ink-2">{TYPE_META[item.type].label}</td>
+                      {isWrong ? (
+                        <>
+                          <td className="py-2 text-right tabular-nums text-wrong">
+                            {wrongItem.wrongCount}
+                          </td>
+                          <td className="py-2 text-right text-ink-2">
+                            {relativeTime(wrongItem.lastWrongAt)}
+                          </td>
+                          <td className="py-2 text-right text-ink-2">
+                            {wrongItem.masteredAt
+                              ? '已掌握'
+                              : wrongItem.consecutiveCorrect > 0
+                                ? `连对 ${wrongItem.consecutiveCorrect}/2`
+                                : '待复习'}
+                          </td>
+                          <td className="py-2 text-right tabular-nums text-ink-2">
+                            {wrongItem.consecutiveCorrect}/2
+                          </td>
+                        </>
+                      ) : (
+                        <>
+                          <td className="py-2 text-right text-ink-2">
+                            {relativeTime((item as FavoriteItem).createdAt)}
+                          </td>
+                          <td className="py-2 text-right">
+                            <button
+                              type="button"
+                              onClick={() => void unfavorite(item.questionId)}
+                              className="text-brand"
+                            >
+                              取消收藏
+                            </button>
+                          </td>
+                        </>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </>
         )}
       </div>
 
-      <ActionBar
-        variant="single"
-        primary={{
-          label: busy
-            ? '正在组题…'
-            : tab === 'wrong'
-              ? '开始重练（最多 20 题）'
-              : '开始练习',
-          onClick: () => void startGroup(),
-          disabled: items.length === 0,
-          loading: busy,
-        }}
-      />
+      {/* 移动端：底部固定主按钮（桌面端按钮已在筛选行右侧） */}
+      <div className="md:hidden">
+        <ActionBar
+          variant="single"
+          primary={{
+            label: busy
+              ? '正在组题…'
+              : tab === 'wrong'
+                ? '开始重练（最多 20 题）'
+                : '开始练习',
+            onClick: () => void startGroup(),
+            disabled: items.length === 0,
+            loading: busy,
+          }}
+        />
+      </div>
     </>
   );
 }

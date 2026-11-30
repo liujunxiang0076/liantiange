@@ -26,22 +26,24 @@ const daily = dailyStats(user.userId, 14, -480);
         <p class="min-w-0 truncate text-body text-ink">{user.email}</p>
         <p class="shrink-0 text-tiny text-ink-2">单用户站点</p>
       </div>
-      <div class="grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          id="logout-button"
-          class="flex h-[48px] items-center justify-center rounded-control border border-line bg-white text-aux text-ink active:bg-surface-2"
-        >
-          退出登录
-        </button>
+
+      {/* 竖排三个等宽：危险动作（退出登录）降级为文字按钮，不与普通操作同权重 */}
+      <div class="flex flex-col gap-2">
+        <ChangePasswordForm client:visible />
         <a
           href="/admin/banks"
-          class="flex h-[48px] items-center justify-center rounded-control border border-line bg-white text-aux text-ink active:bg-surface-2"
+          class="flex h-[48px] w-full items-center justify-center rounded-control border border-line bg-white text-aux text-ink active:bg-surface-2"
         >
           题库对账
         </a>
+        <button
+          type="button"
+          id="logout-button"
+          class="flex h-[48px] w-full items-center justify-center rounded-control text-aux text-ink-2 active:bg-surface-2"
+        >
+          退出登录
+        </button>
       </div>
-      <ChangePasswordForm client:visible />
     </section>
 
     <MeStats client:visible bySubject={bySubject} />

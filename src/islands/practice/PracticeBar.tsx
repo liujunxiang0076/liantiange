@@ -5,6 +5,8 @@
 import { ActionBar, BarButton } from '../ui/ActionBar.tsx';
 
 export interface PracticeBarProps {
+  /** 与页面内容容器对齐（默认 max-w-page） */
+  containerClassName?: string;
   isFirst: boolean;
   isLast: boolean;
   favorited: boolean;
@@ -21,6 +23,7 @@ export interface PracticeBarProps {
 }
 
 export function PracticeBar({
+  containerClassName = 'max-w-page',
   isFirst,
   isLast,
   favorited,
@@ -49,6 +52,7 @@ export function PracticeBar({
 
   return (
     <ActionBar
+      containerClassName={containerClassName}
       variant="practice"
       left={<BarButton label="上一题" onClick={onPrev} disabled={isFirst} />}
       center={

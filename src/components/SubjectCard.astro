@@ -2,19 +2,25 @@
 /**
  * 科目卡（首页 SSR，零 JS）：题量 + 进度条 + 主按钮。
  * 主按钮带 data-open-sheet，由 HomeDashboard island 用事件委托打开专项抽屉（不新增路由）。
+ * variant：当前科目用实心主色，另一科用描边——一屏大面积主色只留 1 处（PRD 5.0）。
  */
 import type { SubjectWithCounts } from '../shared/types.ts';
 
 interface Props {
   subject: SubjectWithCounts;
+  variant?: 'solid' | 'outline';
 }
-const { subject } = Astro.props;
+const { subject, variant = 'outline' } = Astro.props;
 
 const total = subject.questionCount;
 const attempted = subject.attemptedCount;
 const percent = total > 0 ? Math.min(100, Math.round((attempted / total) * 100)) : 0;
 const started = attempted > 0;
 const accuracy = `${Math.round(subject.accuracy * 100)}%`;
+const buttonClass =
+  variant === 'solid'
+    ? 'bg-brand text-white active:bg-brand-press'
+    : 'border border-line bg-white text-ink active:bg-surface-2';
 ---
 
 <article class="rounded-card border border-line bg-white p-4">
@@ -45,7 +51,10 @@ const accuracy = `${Math.round(subject.accuracy * 100)}%`;
   <button
     type="button"
     data-open-sheet={subject.id}
-    class="mt-4 flex h-[48px] w-full items-center justify-center rounded-control bg-brand text-body font-medium text-white transition-colors duration-press active:bg-brand-press"
+    class:list={[
+      'mt-4 flex h-[48px] w-full items-center justify-center rounded-control text-body font-medium transition-colors duration-press',
+      buttonClass,
+    ]}
   >
     {started ? '继续练习' : '开始练习'}
   </button>
