@@ -6,7 +6,6 @@ import { z } from 'zod';
 import {
   LOGIN_MAX_FAILURES,
   LOGIN_WINDOW_MINUTES,
-  PASSWORD_MIN_LENGTH,
 } from '../../shared/constants.ts';
 import type { AuthUser } from '../../shared/types.ts';
 import { clientIp, readJsonBody, requireUserId } from '../context.ts';
@@ -28,13 +27,13 @@ import { requireSession } from '../middleware/auth.ts';
 import { ok } from '../respond.ts';
 
 const loginSchema = z.object({
-  email: z.string().trim().min(1, '请输入邮箱').email('邮箱格式不正确'),
+  email: z.string().trim().min(1, '请输入账号'),
   password: z.string().min(1, '请输入密码'),
 });
 
 const changePasswordSchema = z.object({
   oldPassword: z.string().min(1, '请输入旧密码'),
-  newPassword: z.string().min(PASSWORD_MIN_LENGTH, `新密码至少 ${PASSWORD_MIN_LENGTH} 位`),
+  newPassword: z.string().min(1, '请输入新密码'),
 });
 
 function toAuthUser(row: users.UserRow): AuthUser {
@@ -70,7 +69,7 @@ authRoutes.post('/login', async (c) => {
 
   if (!user || !passwordOk) {
     loginAttempts.recordAttempt({ ip, email, succeeded: false, at: now });
-    throw new AppError('UNAUTHORIZED', '邮箱或密码不正确');
+    throw new AppError('UNAUTHORIZED', '账号或密码不正确');
   }
 
   loginAttempts.recordAttempt({ ip, email, succeeded: true, at: now });

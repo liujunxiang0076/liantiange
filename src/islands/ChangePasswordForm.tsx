@@ -4,7 +4,6 @@
  */
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { PASSWORD_MIN_LENGTH } from '../shared/constants.ts';
 import { ApiError, apiPost, errorMessage } from '../lib/api.ts';
 
 interface FieldErrors {
@@ -38,8 +37,8 @@ export function ChangePasswordForm(): JSX.Element {
     event.preventDefault();
     const nextErrors: FieldErrors = {};
     if (!oldPassword) nextErrors.oldPassword = '请输入旧密码';
-    if (newPassword.length < PASSWORD_MIN_LENGTH) {
-      nextErrors.newPassword = `新密码至少 ${PASSWORD_MIN_LENGTH} 位`;
+    if (!newPassword) {
+      nextErrors.newPassword = '请输入新密码';
     }
     if (confirm !== newPassword) nextErrors.confirm = '两次输入不一致';
     setErrors(nextErrors);
@@ -105,7 +104,7 @@ export function ChangePasswordForm(): JSX.Element {
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-tiny text-ink-2">新密码（至少 {PASSWORD_MIN_LENGTH} 位）</span>
+            <span className="text-tiny text-ink-2">新密码</span>
             <input
               type="password"
               value={newPassword}

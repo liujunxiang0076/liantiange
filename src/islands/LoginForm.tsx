@@ -23,7 +23,7 @@ export function LoginForm({ next }: LoginFormProps): JSX.Element {
       event.preventDefault();
       if (submitting) return;
       if (!email.trim() || !password) {
-        setError('请填写邮箱和密码');
+        setError('请填写账号和密码');
         return;
       }
       setSubmitting(true);
@@ -50,18 +50,18 @@ export function LoginForm({ next }: LoginFormProps): JSX.Element {
       noValidate
     >
       <label className="flex flex-col gap-1">
-        <span className="text-tiny text-ink-2">邮箱</span>
+        <span className="text-tiny text-ink-2">账号</span>
         <input
-          type="email"
+          type="text"
           name="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          autoComplete="email"
-          inputMode="email"
+          autoComplete="username"
+          inputMode="text"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          placeholder="you@example.com"
+          placeholder="test"
           className="h-[48px] w-full rounded-control border border-line bg-white px-4 text-body text-ink placeholder:text-ink-2/60 focus:border-brand focus:outline-none"
           aria-invalid={error !== null}
         />

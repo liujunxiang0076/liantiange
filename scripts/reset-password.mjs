@@ -23,7 +23,7 @@ async function main() {
     process.exit(1);
   }
   if (password.length < PASSWORD_MIN_LENGTH) {
-    console.error(`[reset-password] 密码至少 ${PASSWORD_MIN_LENGTH} 位`);
+    console.error(`[reset-password] 密码不能为空`);
     process.exit(1);
   }
 

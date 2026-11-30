@@ -28,12 +28,12 @@ async function main() {
   const password = argValue('password') ?? process.env.LT_PASSWORD ?? DEFAULT_PASSWORD;
   const force = process.argv.includes('--force');
 
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    console.error(`[create-user] 邮箱格式不正确：${email}`);
+  if (!email) {
+    console.error('[create-user] 账号不能为空');
     process.exit(1);
   }
   if (password.length < PASSWORD_MIN_LENGTH) {
-    console.error(`[create-user] 密码至少 ${PASSWORD_MIN_LENGTH} 位`);
+    console.error(`[create-user] 密码不能为空`);
     process.exit(1);
   }
 

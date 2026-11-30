@@ -84,7 +84,8 @@ export const PBKDF2_ITERATIONS = 100_000;
 export const PBKDF2_SALT_BYTES = 16;
 export const PBKDF2_KEYLEN = 32;
 
-export const PASSWORD_MIN_LENGTH = 10;
+/** 个人自用站：不做密码长度限制，1 位即可（原 10 位已去掉） */
+export const PASSWORD_MIN_LENGTH = 1;
 export const LOGIN_MAX_FAILURES = 5;
 export const LOGIN_WINDOW_MINUTES = 15;
 
