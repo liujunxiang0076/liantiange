@@ -92,10 +92,18 @@ export function buildGroupResult(input: GroupResultInput): GroupResult {
   const correct = input.outcomes.filter((outcome) => outcome.attempt?.isCorrect).length;
   const byType = aggregateByType(input.outcomes);
   const accuracy = input.total > 0 ? correct / input.total : 0;
-  const worst = byType.find((row) => row.wrong > 0);
+
+  // 「错得最多」只看真正作答错的（跳过题不算错），避免 hint 误导
+  const actualWrong = new Map<QuestionType, number>();
+  for (const outcome of input.outcomes) {
+    if (outcome.attempt && !outcome.attempt.isCorrect) {
+      actualWrong.set(outcome.question.type, (actualWrong.get(outcome.question.type) ?? 0) + 1);
+    }
+  }
+  const worst = [...actualWrong.entries()].sort((a, b) => b[1] - a[1])[0];
   const hint =
     accuracy < 0.8 && worst
-      ? `这组「${worst.label}」错得最多（${worst.wrong} 题）`
+      ? `这组「${TYPE_META[worst[0]].label}」错得最多（${worst[1]} 题）`
       : answered < input.total
         ? `还有 ${input.total - answered} 题没做，补完再看得分`
         : null;
