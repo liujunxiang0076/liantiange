@@ -1,7 +1,8 @@
 /**
  * 底部抽屉（唯一实现，PRD M1 / ARCHITECTURE 7.5）。
- * 职责：44px 抓手 + 遮罩点击关闭 + Esc + 滚动锁 + role=dialog/aria-modal + 焦点移入归还
- *       + translateY 动画（.sheet-panel，reduced-motion 自动降级）+ 内容区独立滚动 + 底部安全区
+ * 三件套：① 44px 抓手（36×4 圆角条）② 遮罩 40% 黑 + 点击关闭 ③ 高度自适应（max 80dvh，内容少就矮）
+ * 另含：Esc 关闭、滚动锁、role=dialog/aria-modal、焦点移入归还、底部安全区、
+ * translateY 入场（.sheet-panel，reduced-motion 自动降级）。
  */
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
@@ -10,24 +11,20 @@ export interface BottomSheetProps {
   open: boolean;
   onClose: () => void;
   title?: string;
-  /** 抽屉高度：默认 min(60dvh, 内容高) */
-  height?: 'auto' | '60dvh' | '70dvh' | '80dvh';
+  /** 最高高度，默认 80dvh；内容少时自动变矮 */
+  maxHeight?: '60dvh' | '70dvh' | '80dvh';
+  /** 固定高度（极少用；默认不固定） */
+  height?: string;
   footer?: ReactNode;
   children: ReactNode;
 }
-
-const HEIGHT_STYLE: Record<NonNullable<BottomSheetProps['height']>, string> = {
-  auto: 'auto',
-  '60dvh': '60dvh',
-  '70dvh': '70dvh',
-  '80dvh': '80dvh',
-};
 
 export function BottomSheet({
   open,
   onClose,
   title,
-  height = '60dvh',
+  maxHeight = '80dvh',
+  height,
   footer,
   children,
 }: BottomSheetProps): JSX.Element | null {
@@ -60,17 +57,15 @@ export function BottomSheet({
 
   if (!open) return null;
 
-  const isAuto = height === 'auto';
-
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="presentation">
-      <button
-        type="button"
-        aria-label="关闭"
+      {/* 遮罩：40% 黑，随面板一起淡入；点击关闭 */}
+      <div
+        className="fade-in absolute inset-0 bg-[#0A0A0C]/40"
         onClick={onClose}
-        className="absolute inset-0 h-full w-full cursor-default bg-ink/40"
-        tabIndex={-1}
+        aria-hidden="true"
       />
+
       <div
         ref={panelRef}
         tabIndex={-1}
@@ -78,22 +73,29 @@ export function BottomSheet({
         aria-modal="true"
         aria-label={title ?? '更多操作'}
         className="sheet-panel relative flex w-full max-w-page flex-col rounded-t-card bg-white outline-none"
-        style={{
-          maxHeight: '85dvh',
-          height: isAuto ? undefined : HEIGHT_STYLE[height],
-          paddingBottom: 'var(--safe-b)',
-        }}
+        style={{ maxHeight, height, paddingBottom: 'var(--safe-b)' }}
       >
-        <div className="flex h-[44px] shrink-0 items-center justify-between border-b border-line px-4">
-          <span className="text-aux text-ink-2">{title}</span>
+        {/* 抓手：整条 44px 命中区，点它也能关 */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="收起"
+          className="flex h-[44px] w-full shrink-0 items-center justify-center"
+        >
+          <span className="h-[4px] w-[36px] rounded-full bg-line" aria-hidden="true" />
+        </button>
+
+        <div className="flex shrink-0 items-center justify-between border-b border-line px-4 pb-2">
+          <span className="truncate text-aux text-ink-2">{title}</span>
           <button
             type="button"
             onClick={onClose}
-            className="-mr-2 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-control text-aux text-ink-2 active:bg-surface-2"
+            className="-mr-2 flex min-h-[36px] min-w-[44px] items-center justify-center rounded-control px-2 text-tiny text-ink-2 active:bg-surface-2"
           >
             关闭
           </button>
         </div>
+
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">{children}</div>
         {footer ? <div className="shrink-0 border-t border-line p-4">{footer}</div> : null}
       </div>

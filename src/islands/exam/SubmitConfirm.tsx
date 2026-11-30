@@ -23,7 +23,7 @@ export function SubmitConfirm({
   onConfirm,
 }: SubmitConfirmProps): JSX.Element {
   return (
-    <BottomSheet open={open} onClose={onCancel} title="交卷确认" height="auto">
+    <BottomSheet open={open} onClose={onCancel} title="交卷确认">
       <div className="flex flex-col gap-2 pb-2">
         <p className="text-body text-ink">
           还有 <span className="font-semibold tabular-nums text-wrong">{unanswered}</span> 题未答

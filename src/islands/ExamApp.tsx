@@ -361,7 +361,7 @@ export function ExamApp(): JSX.Element {
         }
       />
 
-      <BottomSheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="答题卡" height="70dvh">
+      <BottomSheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="答题卡">
         <ExamSheet
           questions={questions}
           answers={answers}

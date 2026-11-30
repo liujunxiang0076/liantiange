@@ -37,7 +37,7 @@ const focusSubjectId =
 ---
 
 <AppLayout title="练题阁" active="home">
-  <div class="flex flex-col gap-6 py-4">
+  <div class="flex flex-col gap-6 py-4 md:gap-8 md:pt-[40px]">
     <HomeDashboard client:load today={todayStats} subjects={subjects} />
 
     {
@@ -66,5 +66,8 @@ const focusSubjectId =
         ))
       }
     </section>
+
+    <!-- 收尾一行灰字：让页面有「落地」的收束感 -->
+    <p class="pt-2 text-aux text-ink-2">共 423 题 · 数据存于本地 data/liantiange.db</p>
   </div>
 </AppLayout>

@@ -574,7 +574,6 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}
         title="答题卡"
-        height="70dvh"
       >
         <AnswerSheet
           sections={sections}

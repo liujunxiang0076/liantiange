@@ -1,6 +1,7 @@
 ---
 /**
- * 对账表（纯 SSR，零 JS）：桌面标准表格 / 移动端按题型堆叠的键值列表。
+ * 对账表（纯 SSR，零 JS）：桌面标准表格 / 移动端按科目分组的行列表。
+ * 移动端不再每行重复科目名：科目名做一次小标题（13px 灰 + border-b），下面只列题型行。
  * 状态只用小字 + 颜色点，不用整行底色。
  */
 import type { BankAuditRow } from '../shared/types.ts';
@@ -10,6 +11,22 @@ interface Props {
 }
 
 const { rows } = Astro.props;
+
+interface Group {
+  subjectId: string;
+  subjectName: string;
+  rows: BankAuditRow[];
+}
+
+const groups: Group[] = [];
+for (const row of rows) {
+  const existing = groups.find((group) => group.subjectId === row.subjectId);
+  if (existing) {
+    existing.rows.push(row);
+  } else {
+    groups.push({ subjectId: row.subjectId, subjectName: row.subjectName, rows: [row] });
+  }
+}
 ---
 
 <div class="flex flex-col gap-2">
@@ -52,40 +69,37 @@ const { rows } = Astro.props;
     </tbody>
   </table>
 
-  <!-- 移动端：键值堆叠 -->
-  <ul class="flex flex-col gap-2 md:hidden">
+  <!-- 移动端：按科目分组（科目名只出现一次） -->
+  <div class="flex flex-col gap-6 md:hidden">
     {
-      rows.map((row) => (
-        <li class="rounded-card border border-line bg-white p-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-aux font-medium text-ink">{row.label}</span>
-            <span class="inline-flex items-center gap-1 text-tiny">
-              <span
-                class:list={[
-                  'inline-block h-[6px] w-[6px] rounded-full',
-                  row.ok ? 'bg-correct' : 'bg-wrong',
-                ]}
-              />
-              <span class={row.ok ? 'text-correct' : 'text-wrong'}>
-                {row.ok ? '已对账' : '不一致'}
-              </span>
-            </span>
-          </div>
-          <p class="mt-1 text-tiny text-ink-2">{row.subjectName}</p>
-          <dl class="mt-2 grid grid-cols-2 gap-1 text-tiny">
-            <dt class="text-ink-2">应有</dt>
-            <dd class="text-right tabular-nums text-ink-2">{row.expected}</dd>
-            <dt class="text-ink-2">已导入</dt>
-            <dd class="text-right tabular-nums text-ink">{row.imported}</dd>
-            {row.passageCount !== undefined ? (
-              <>
-                <dt class="text-ink-2">篇数</dt>
-                <dd class="text-right tabular-nums text-ink-2">{row.passageCount}</dd>
-              </>
-            ) : null}
-          </dl>
-        </li>
+      groups.map((group) => (
+        <section>
+          <p class="border-b border-line pb-1 text-aux text-ink-2">{group.subjectName}</p>
+          <ul class="mt-2 flex flex-col divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
+            {group.rows.map((row) => (
+              <li class="flex items-center justify-between gap-2 px-4 py-2">
+                <span class="shrink-0 text-aux text-ink">{row.label}</span>
+                <span class="flex items-center gap-2 text-tiny">
+                  <span class="tabular-nums text-ink-2">
+                    {row.imported}/{row.expected}
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <span
+                      class:list={[
+                        'inline-block h-[6px] w-[6px] rounded-full',
+                        row.ok ? 'bg-correct' : 'bg-wrong',
+                      ]}
+                    />
+                    <span class={row.ok ? 'text-correct' : 'text-wrong'}>
+                      {row.ok ? '已对账' : '不一致'}
+                    </span>
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))
     }
-  </ul>
+  </div>
 </div>

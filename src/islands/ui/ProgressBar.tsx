@@ -15,7 +15,7 @@ export function ProgressBar({ ratio, label, minFill = 6 }: ProgressBarProps): JS
   const percent = clamped * 100;
   return (
     <div
-      className="h-1 w-full overflow-hidden rounded-full bg-surface-2"
+      className="h-1 w-full overflow-hidden rounded-full bg-[#EFEFF1]"
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}

@@ -149,28 +149,64 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
           ]}
         />
 
-        {/* 两行筛选：科目 + 状态一行（各占一半），题型一行横滚（PRD M9 只允许筛选横滚） */}
-        <div className="flex gap-2">
-          <div className="min-w-0 flex-1">
+        {/* 两行、组间可辨：行1 科目（横滚 + 右端渐变暗示）；行2 题型（横滚）｜竖线｜状态（固定） */}
+        <div className="flex flex-col gap-[12px]">
+          <div className="relative">
             <ChipRow
               ariaLabel="按科目筛选"
               options={SUBJECT_OPTIONS}
               value={subject}
               onChange={setSubject}
             />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 w-[24px] bg-gradient-to-l from-white to-transparent"
+              aria-hidden="true"
+            />
           </div>
-          {tab === 'wrong' ? (
-            <div className="min-w-0 flex-1">
+
+          <div className="flex items-center gap-2">
+            <div className="relative min-w-0 flex-1">
               <ChipRow
-                ariaLabel="按状态筛选"
-                options={STATUS_OPTIONS}
-                value={status}
-                onChange={(value) => setStatus(value === 'mastered' ? 'mastered' : 'pending')}
+                ariaLabel="按题型筛选"
+                options={TYPE_OPTIONS}
+                value={type}
+                onChange={setType}
+              />
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 w-[24px] bg-gradient-to-l from-white to-transparent"
+                aria-hidden="true"
               />
             </div>
-          ) : null}
+
+            {tab === 'wrong' ? (
+              <>
+                <span className="h-[20px] w-px shrink-0 bg-line" aria-hidden="true" />
+                <div className="flex shrink-0 gap-2" role="group" aria-label="按状态筛选">
+                  {STATUS_OPTIONS.map((option) => {
+                    const selected = status === option.value;
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() =>
+                          setStatus(option.value === 'mastered' ? 'mastered' : 'pending')
+                        }
+                        className={`flex h-[36px] items-center justify-center whitespace-nowrap rounded-full border px-3 text-aux transition-colors duration-tap ${
+                          selected
+                            ? 'border-brand bg-brand-soft text-brand'
+                            : 'border-line bg-white text-ink-2'
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : null}
+          </div>
         </div>
-        <ChipRow ariaLabel="按题型筛选" options={TYPE_OPTIONS} value={type} onChange={setType} />
 
         {tab === 'wrong' ? (
           <p className="text-tiny text-ink-2">错题重练连续答对 2 次自动移入已掌握</p>

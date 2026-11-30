@@ -115,7 +115,6 @@ export function HomeDashboard({ today, subjects }: HomeDashboardProps): JSX.Elem
         open={activeSubject !== null}
         onClose={closeSheet}
         title={activeSubject ? `${activeSubject.name} · 选择练什么` : '选择练什么'}
-        height="70dvh"
       >
         {activeSubject ? (
           <TopicSheet
