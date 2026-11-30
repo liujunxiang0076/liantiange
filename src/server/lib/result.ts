@@ -143,6 +143,10 @@ export interface ExamResultInput {
 export function buildExamResult(input: ExamResultInput): ExamResult {
   const answered = input.outcomes.filter((outcome) => outcome.attempt !== null).length;
   const correct = input.outcomes.filter((outcome) => outcome.attempt?.isCorrect).length;
+  // wrongCount 与 wrongItems 同口径：只算「作答了且答错」，未作答单独由 unanswered 表达
+  const wrongCount = input.outcomes.filter(
+    (outcome) => outcome.attempt !== null && !outcome.attempt.isCorrect,
+  ).length;
   const byType = aggregateByType(input.outcomes, input.paper.points);
   return {
     kind: 'exam',
@@ -155,7 +159,7 @@ export function buildExamResult(input: ExamResultInput): ExamResult {
     passLine: input.passLine,
     unanswered: Math.max(0, input.outcomes.length - answered),
     correct,
-    wrongCount: input.outcomes.length - correct,
+    wrongCount,
     usedSec: input.usedSec,
     autoSubmitted: input.autoSubmitted,
     submittedAt: input.submittedAt,

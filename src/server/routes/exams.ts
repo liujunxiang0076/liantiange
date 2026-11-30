@@ -57,13 +57,17 @@ function storedResult(exam: ExamRow, userId: string): ExamSubmitResult {
   const rows = attemptsDb.listByExam(exam.id, userId);
   const correct = rows.filter((row) => row.is_correct === 1).length;
   const answered = rows.filter((row) => attemptsDb.answerOf(row).length > 0).length;
+  // 与首次交卷同口径：wrongCount 只算「作答了且答错」
+  const wrongCount = rows.filter(
+    (row) => row.is_correct === 0 && attemptsDb.answerOf(row).length > 0,
+  ).length;
   return {
     examId: exam.id,
     score: exam.score ?? 0,
     total: exam.total,
     passed: exam.passed === 1,
     correct,
-    wrongCount: rows.length - correct,
+    wrongCount,
     unanswered: Math.max(0, rows.length - answered),
     usedSec: diffSeconds(exam.started_at, exam.submitted_at ?? nowIso()),
     autoSubmitted: exam.auto_submitted === 1,
@@ -92,6 +96,7 @@ function submitExam(options: SubmitOptions): ExamSubmitResult {
     let score = 0;
     let correctCount = 0;
     let answered = 0;
+    let wrongAnswered = 0;
     for (const questionId of questionIds) {
       const question = questionsDb.getWithAnswer(questionId);
       if (!question) continue;
@@ -107,8 +112,10 @@ function submitExam(options: SubmitOptions): ExamSubmitResult {
         mode: 'exam',
         at,
       });
-      if (!isCorrect) {
+      // 只有「真的作答了并且答错」才进错题本；未作答仍记 is_correct=0（算错分），但不污染错题本
+      if (!isCorrect && userAnswer.length > 0) {
         wrongBookDb.upsertWrong(userId, questionId, at);
+        wrongAnswered += 1;
       }
       if (userAnswer.length > 0) answered += 1;
       if (isCorrect) {
@@ -125,7 +132,7 @@ function submitExam(options: SubmitOptions): ExamSubmitResult {
       autoSubmitted: auto,
       answers,
     });
-    return { score, passed, correctCount, answered };
+    return { score, passed, correctCount, answered, wrongAnswered };
   });
 
   const usedSec = auto
@@ -138,7 +145,8 @@ function submitExam(options: SubmitOptions): ExamSubmitResult {
     total: exam.total,
     passed: graded.passed,
     correct: graded.correctCount,
-    wrongCount: questionIds.length - graded.correctCount,
+    // 口径与结果页 wrongItems 一致：只算「作答了且答错」的，未作答单列在 unanswered
+    wrongCount: graded.wrongAnswered,
     unanswered: Math.max(0, questionIds.length - graded.answered),
     usedSec,
     autoSubmitted: auto,

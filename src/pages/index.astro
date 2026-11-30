@@ -11,15 +11,34 @@ import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
 import { latestUnfinished } from '../server/db/practice-groups.ts';
 import { today } from '../server/db/stats.ts';
 import { listWithCounts } from '../server/db/subjects.ts';
+import type { SubjectWithCounts } from '../shared/types.ts';
 
 const user = getPageUser(Astro.request);
 if (!user) {
   return Astro.redirect(loginUrlFor(Astro.url));
 }
 
-const subjects = listWithCounts(user.userId);
-const resumeRow = latestUnfinished(user.userId);
-const todayStats = today(user.userId, -480);
+// 降级策略（PRD 5.2 错误态）：任一段查库失败都不让整页 500——
+// 统计挂了只把数字显示成「—」+ 一行提示，科目卡与「继续上次练习」照常可用。
+let subjects: SubjectWithCounts[] = [];
+let resumeRow: ReturnType<typeof latestUnfinished> = null;
+let todayStats: ReturnType<typeof today> | null = null;
+
+try {
+  subjects = listWithCounts(user.userId);
+} catch (error) {
+  console.error('[page] / 科目统计查询失败', error);
+}
+try {
+  resumeRow = latestUnfinished(user.userId);
+} catch (error) {
+  console.error('[page] / 断点续练查询失败', error);
+}
+try {
+  todayStats = today(user.userId, -480);
+} catch (error) {
+  console.error('[page] / 今日统计查询失败', error);
+}
 const resume = resumeRow
   ? {
       id: resumeRow.id,

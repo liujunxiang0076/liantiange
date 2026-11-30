@@ -9,6 +9,8 @@ export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   integrations: [react()],
+  // 开发工具条在 390×844 下会盖住底部主操作条（提交 / 确认交卷点不到），关掉
+  devToolbar: { enabled: false },
   server: {
     port: Number(process.env.PORT ?? 4321),
     host: true,

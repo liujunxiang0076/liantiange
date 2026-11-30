@@ -22,7 +22,8 @@ export interface HomeStats {
 }
 
 export interface HomeDashboardProps {
-  today: HomeStats;
+  /** null = 统计查询失败（降级为「—」+ 一行提示，不影响开刷） */
+  today: HomeStats | null;
   subjects: SubjectWithCounts[];
 }
 
@@ -35,8 +36,8 @@ export function HomeDashboard({ today, subjects }: HomeDashboardProps): JSX.Elem
     return !hasKey(STORAGE_KEYS.seenHome());
   });
 
-  const attempted = useCountUp(today.attempted, 400, shouldAnimate);
-  const correctRate = useCountUp(Math.round(today.accuracy * 100), 400, shouldAnimate);
+  const attempted = useCountUp(today?.attempted ?? 0, 400, shouldAnimate);
+  const correctRate = useCountUp(Math.round((today?.accuracy ?? 0) * 100), 400, shouldAnimate);
 
   useEffect(() => {
     if (!shouldAnimate) return;
@@ -92,23 +93,26 @@ export function HomeDashboard({ today, subjects }: HomeDashboardProps): JSX.Elem
         <div className="grid grid-cols-3 gap-2">
           <div className="flex flex-col gap-1">
             <span className="text-num font-semibold leading-none tabular-nums text-ink">
-              {attempted}
+              {today ? attempted : '—'}
             </span>
             <span className="text-tiny text-ink-2">今日已练</span>
           </div>
           <div className="flex flex-col gap-1">
             <span className="text-num font-semibold leading-none tabular-nums text-ink">
-              {today.attempted > 0 ? `${correctRate}%` : '—'}
+              {today ? (today.attempted > 0 ? `${correctRate}%` : '—') : '—'}
             </span>
             <span className="text-tiny text-ink-2">正确率</span>
           </div>
           <div className="flex flex-col gap-1">
             <span className="text-num font-semibold leading-none tabular-nums text-ink">
-              {today.wrongPending}
+              {today ? today.wrongPending : '—'}
             </span>
             <span className="text-tiny text-ink-2">待复习</span>
           </div>
         </div>
+        {today ? null : (
+          <p className="mt-2 text-tiny text-ink-2">统计暂时不可用，科目卡与继续练习不受影响</p>
+        )}
       </section>
 
       <BottomSheet

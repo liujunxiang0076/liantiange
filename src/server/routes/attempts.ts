@@ -59,8 +59,11 @@ attemptRoutes.post('/', async (c) => {
     });
 
     let wrongRow;
-    if (!correct) {
+    // 空答案（[]）仍然判错、attemp 照常落库（is_correct=0），但不算「答错」，不进错题本
+    if (!correct && userAnswer.length > 0) {
       wrongRow = wrongBookDb.upsertWrong(userId, question.id, at);
+    } else if (!correct) {
+      wrongRow = wrongBookDb.get(userId, question.id);
     } else if (group?.origin === 'wrong') {
       wrongRow = wrongBookDb.markCorrect(userId, question.id, at);
     } else {
