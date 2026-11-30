@@ -6,7 +6,10 @@
     "cloze": 70,
     "reading_judge": 35,
     "reading_choice": 35,
-    "total": 140
+    "total": 276,
+    "grammar": 75,
+    "translation": 60,
+    "category": 1
   },
   "warnings": [],
   "passages": [
@@ -3567,6 +3570,3682 @@
       "explanation": null,
       "source": "english4.docx",
       "sortOrder": 423
+    },
+    {
+      "id": "en-grammar-001",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I ________ every week.",
+      "options": [
+        {
+          "key": "A",
+          "text": "go swimming"
+        },
+        {
+          "key": "B",
+          "text": "goes swimming"
+        },
+        {
+          "key": "C",
+          "text": "went swimming"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 424
+    },
+    {
+      "id": "en-grammar-002",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I ________ work yesterday.",
+      "options": [
+        {
+          "key": "A",
+          "text": "doesn’t go to"
+        },
+        {
+          "key": "B",
+          "text": "didn’t go to"
+        },
+        {
+          "key": "C",
+          "text": "don’t go to"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 425
+    },
+    {
+      "id": "en-grammar-003",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "________ my father phone me last night?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Do"
+        },
+        {
+          "key": "B",
+          "text": "Does"
+        },
+        {
+          "key": "C",
+          "text": "Did"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 426
+    },
+    {
+      "id": "en-grammar-004",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "What ________ in their spare time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "do the students often read"
+        },
+        {
+          "key": "B",
+          "text": "the students often read"
+        },
+        {
+          "key": "C",
+          "text": "the students do often read"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 427
+    },
+    {
+      "id": "en-grammar-005",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I was reading the newspaper ________ Joyce came over to chat.",
+      "options": [
+        {
+          "key": "A",
+          "text": "at then"
+        },
+        {
+          "key": "B",
+          "text": "when"
+        },
+        {
+          "key": "C",
+          "text": "where"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 428
+    },
+    {
+      "id": "en-grammar-006",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I ________ sleep well when I was younger.",
+      "options": [
+        {
+          "key": "A",
+          "text": "don’t used to"
+        },
+        {
+          "key": "B",
+          "text": "didn’t used to"
+        },
+        {
+          "key": "C",
+          "text": "didn’t use to"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 429
+    },
+    {
+      "id": "en-grammar-007",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "We ________ everything together, but now we don’t.",
+      "options": [
+        {
+          "key": "A",
+          "text": "use to do"
+        },
+        {
+          "key": "B",
+          "text": "used to do"
+        },
+        {
+          "key": "C",
+          "text": "used do"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 430
+    },
+    {
+      "id": "en-grammar-008",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "There have been a lot of changes ________ 1978.",
+      "options": [
+        {
+          "key": "A",
+          "text": "since"
+        },
+        {
+          "key": "B",
+          "text": "from"
+        },
+        {
+          "key": "C",
+          "text": "for"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 431
+    },
+    {
+      "id": "en-grammar-009",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Her brother ________ in the army for three years.",
+      "options": [
+        {
+          "key": "A",
+          "text": "have been"
+        },
+        {
+          "key": "B",
+          "text": "has been"
+        },
+        {
+          "key": "C",
+          "text": "was"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 432
+    },
+    {
+      "id": "en-grammar-010",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I haven’t paid DJ Richard ________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "since"
+        },
+        {
+          "key": "B",
+          "text": "already"
+        },
+        {
+          "key": "C",
+          "text": "yet"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 433
+    },
+    {
+      "id": "en-grammar-011",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Last year I often ________ that library.",
+      "options": [
+        {
+          "key": "A",
+          "text": "went to"
+        },
+        {
+          "key": "B",
+          "text": "go to"
+        },
+        {
+          "key": "C",
+          "text": "goes to"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 434
+    },
+    {
+      "id": "en-grammar-012",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "________ anything wrong with the machine?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Are there"
+        },
+        {
+          "key": "B",
+          "text": "Is there"
+        },
+        {
+          "key": "C",
+          "text": "Do there"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 435
+    },
+    {
+      "id": "en-grammar-013",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Who ________ gave you those flowers?",
+      "options": [
+        {
+          "key": "A",
+          "text": "/"
+        },
+        {
+          "key": "B",
+          "text": "do"
+        },
+        {
+          "key": "C",
+          "text": "did"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 436
+    },
+    {
+      "id": "en-grammar-014",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I ________ some drinks when I noticed this woman.",
+      "options": [
+        {
+          "key": "A",
+          "text": "am making"
+        },
+        {
+          "key": "B",
+          "text": "make"
+        },
+        {
+          "key": "C",
+          "text": "was making"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 437
+    },
+    {
+      "id": "en-grammar-015",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Did you ________ play basketball?",
+      "options": [
+        {
+          "key": "A",
+          "text": "use to"
+        },
+        {
+          "key": "B",
+          "text": "used to"
+        },
+        {
+          "key": "C",
+          "text": "be used to"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 438
+    },
+    {
+      "id": "en-grammar-016",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "She has just ________ Shanghai.",
+      "options": [
+        {
+          "key": "A",
+          "text": "went to"
+        },
+        {
+          "key": "B",
+          "text": "gone to"
+        },
+        {
+          "key": "C",
+          "text": "go to"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 439
+    },
+    {
+      "id": "en-grammar-017",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "You ________ borrow my bike tomorrow.",
+      "options": [
+        {
+          "key": "A",
+          "text": "must"
+        },
+        {
+          "key": "B",
+          "text": "can"
+        },
+        {
+          "key": "C",
+          "text": "should"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 440
+    },
+    {
+      "id": "en-grammar-018",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "You ________ go there.",
+      "options": [
+        {
+          "key": "A",
+          "text": "don’t have to"
+        },
+        {
+          "key": "B",
+          "text": "need not to"
+        },
+        {
+          "key": "C",
+          "text": "don’t need"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 441
+    },
+    {
+      "id": "en-grammar-019",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The nights ________ be cold.",
+      "options": [
+        {
+          "key": "A",
+          "text": "are"
+        },
+        {
+          "key": "B",
+          "text": "should"
+        },
+        {
+          "key": "C",
+          "text": "will"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 442
+    },
+    {
+      "id": "en-grammar-020",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Hurry up,________ we’ll be late.",
+      "options": [
+        {
+          "key": "A",
+          "text": "or"
+        },
+        {
+          "key": "B",
+          "text": "and"
+        },
+        {
+          "key": "C",
+          "text": "but"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 443
+    },
+    {
+      "id": "en-grammar-021",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I ________ go to the party.",
+      "options": [
+        {
+          "key": "A",
+          "text": "might not"
+        },
+        {
+          "key": "B",
+          "text": "not might"
+        },
+        {
+          "key": "C",
+          "text": "mustn’t"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 444
+    },
+    {
+      "id": "en-grammar-022",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He ________ be ill. He looks so pale.",
+      "options": [
+        {
+          "key": "A",
+          "text": "can"
+        },
+        {
+          "key": "B",
+          "text": "must"
+        },
+        {
+          "key": "C",
+          "text": "mustn’t"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 445
+    },
+    {
+      "id": "en-grammar-023",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I can’t promise you ________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "something"
+        },
+        {
+          "key": "B",
+          "text": "anything"
+        },
+        {
+          "key": "C",
+          "text": "nothing"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 446
+    },
+    {
+      "id": "en-grammar-024",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Jim is ________ Jack.",
+      "options": [
+        {
+          "key": "A",
+          "text": "as tall than"
+        },
+        {
+          "key": "B",
+          "text": "as taller as"
+        },
+        {
+          "key": "C",
+          "text": "as tall as"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 447
+    },
+    {
+      "id": "en-grammar-025",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He is ________ boy in our class.",
+      "options": [
+        {
+          "key": "A",
+          "text": "the tallest"
+        },
+        {
+          "key": "B",
+          "text": "the most tall"
+        },
+        {
+          "key": "C",
+          "text": "a tallest"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 448
+    },
+    {
+      "id": "en-grammar-026",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "________ you don’t know the answer, ask me.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Since"
+        },
+        {
+          "key": "B",
+          "text": "Because"
+        },
+        {
+          "key": "C",
+          "text": "If"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 449
+    },
+    {
+      "id": "en-grammar-027",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "You ________ smoke here.",
+      "options": [
+        {
+          "key": "A",
+          "text": "mustn’t"
+        },
+        {
+          "key": "B",
+          "text": "needn’t"
+        },
+        {
+          "key": "C",
+          "text": "don’t"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 450
+    },
+    {
+      "id": "en-grammar-028",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "________ Paris tonight. Look -- here’s the plane ticket.",
+      "options": [
+        {
+          "key": "A",
+          "text": "I’m flying to"
+        },
+        {
+          "key": "B",
+          "text": "I fly to"
+        },
+        {
+          "key": "C",
+          "text": "I can fly to"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 451
+    },
+    {
+      "id": "en-grammar-029",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "My car consumes ________ gas than hers.",
+      "options": [
+        {
+          "key": "A",
+          "text": "few"
+        },
+        {
+          "key": "B",
+          "text": "less"
+        },
+        {
+          "key": "C",
+          "text": "little"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 452
+    },
+    {
+      "id": "en-grammar-030",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Mary has more books ________ her brother.",
+      "options": [
+        {
+          "key": "A",
+          "text": "as"
+        },
+        {
+          "key": "B",
+          "text": "like"
+        },
+        {
+          "key": "C",
+          "text": "than"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 453
+    },
+    {
+      "id": "en-grammar-031",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He is ________of the five brothers.",
+      "options": [
+        {
+          "key": "A",
+          "text": "the younger"
+        },
+        {
+          "key": "B",
+          "text": "the youngest"
+        },
+        {
+          "key": "C",
+          "text": "the most young"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 454
+    },
+    {
+      "id": "en-grammar-032",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "If it rains, I ________ stay at home.",
+      "options": [
+        {
+          "key": "A",
+          "text": "will"
+        },
+        {
+          "key": "B",
+          "text": "might"
+        },
+        {
+          "key": "C",
+          "text": "must"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 455
+    },
+    {
+      "id": "en-grammar-033",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "My car ________ outside the school yesterday.",
+      "options": [
+        {
+          "key": "A",
+          "text": "is parking"
+        },
+        {
+          "key": "B",
+          "text": "was park"
+        },
+        {
+          "key": "C",
+          "text": "was parked"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 456
+    },
+    {
+      "id": "en-grammar-034",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I’ve ________ bought a new house.",
+      "options": [
+        {
+          "key": "A",
+          "text": "just"
+        },
+        {
+          "key": "B",
+          "text": "yet"
+        },
+        {
+          "key": "C",
+          "text": "really"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 457
+    },
+    {
+      "id": "en-grammar-035",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "When we got there, the basketball match ________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "has already started"
+        },
+        {
+          "key": "B",
+          "text": "had already started"
+        },
+        {
+          "key": "C",
+          "text": "had already starting"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 458
+    },
+    {
+      "id": "en-grammar-036",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "They were warmly ________ by the local people.",
+      "options": [
+        {
+          "key": "A",
+          "text": "welcomed"
+        },
+        {
+          "key": "B",
+          "text": "welcome"
+        },
+        {
+          "key": "C",
+          "text": "welcoming"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 459
+    },
+    {
+      "id": "en-grammar-037",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "If I ________ you, I would refuse the money.",
+      "options": [
+        {
+          "key": "A",
+          "text": "am"
+        },
+        {
+          "key": "B",
+          "text": "was"
+        },
+        {
+          "key": "C",
+          "text": "were"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 460
+    },
+    {
+      "id": "en-grammar-038",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "If you dropped the glass, it ________ break.",
+      "options": [
+        {
+          "key": "A",
+          "text": "will"
+        },
+        {
+          "key": "B",
+          "text": "would"
+        },
+        {
+          "key": "C",
+          "text": "can"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 461
+    },
+    {
+      "id": "en-grammar-039",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He told me that he ________ me a special present.",
+      "options": [
+        {
+          "key": "A",
+          "text": "will buy"
+        },
+        {
+          "key": "B",
+          "text": "would bought"
+        },
+        {
+          "key": "C",
+          "text": "had bought"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 462
+    },
+    {
+      "id": "en-grammar-040",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "This house ________ last year.",
+      "options": [
+        {
+          "key": "A",
+          "text": "was built"
+        },
+        {
+          "key": "B",
+          "text": "is built"
+        },
+        {
+          "key": "C",
+          "text": "was build"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 463
+    },
+    {
+      "id": "en-grammar-041",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "________ the end of that year, Henry had collected more than a thousand foreign stamps.",
+      "options": [
+        {
+          "key": "A",
+          "text": "On"
+        },
+        {
+          "key": "B",
+          "text": "At"
+        },
+        {
+          "key": "C",
+          "text": "By"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 464
+    },
+    {
+      "id": "en-grammar-042",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "She said that she ________ about her date.",
+      "options": [
+        {
+          "key": "A",
+          "text": "was really excited"
+        },
+        {
+          "key": "B",
+          "text": "was really exciting"
+        },
+        {
+          "key": "C",
+          "text": "is really excited"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 465
+    },
+    {
+      "id": "en-grammar-043",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Jenny ________ a day’s work.",
+      "options": [
+        {
+          "key": "A",
+          "text": "already has done"
+        },
+        {
+          "key": "B",
+          "text": "has already done"
+        },
+        {
+          "key": "C",
+          "text": "has done already"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 466
+    },
+    {
+      "id": "en-grammar-044",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The song was composed ________ an 8-year-old boy.",
+      "options": [
+        {
+          "key": "A",
+          "text": "with"
+        },
+        {
+          "key": "B",
+          "text": "at"
+        },
+        {
+          "key": "C",
+          "text": "by"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 467
+    },
+    {
+      "id": "en-grammar-045",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He said that he ________ her the day before.",
+      "options": [
+        {
+          "key": "A",
+          "text": "saw"
+        },
+        {
+          "key": "B",
+          "text": "have seen"
+        },
+        {
+          "key": "C",
+          "text": "had seen"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 468
+    },
+    {
+      "id": "en-grammar-046",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I met an old friend of mine ________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "on my way home"
+        },
+        {
+          "key": "B",
+          "text": "on way home"
+        },
+        {
+          "key": "C",
+          "text": "on my way to home"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 469
+    },
+    {
+      "id": "en-grammar-047",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He went ________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "to upstairs"
+        },
+        {
+          "key": "B",
+          "text": "upstairs"
+        },
+        {
+          "key": "C",
+          "text": "stair up"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 470
+    },
+    {
+      "id": "en-grammar-048",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He has an ________ jacket.",
+      "options": [
+        {
+          "key": "A",
+          "text": "black old leather"
+        },
+        {
+          "key": "B",
+          "text": "leather old black"
+        },
+        {
+          "key": "C",
+          "text": "old black leather"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 471
+    },
+    {
+      "id": "en-grammar-049",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The film ________ I saw last night is about a young teacher.",
+      "options": [
+        {
+          "key": "A",
+          "text": "which"
+        },
+        {
+          "key": "B",
+          "text": "who"
+        },
+        {
+          "key": "C",
+          "text": "what"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 472
+    },
+    {
+      "id": "en-grammar-050",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He is sorry ________ the news.",
+      "options": [
+        {
+          "key": "A",
+          "text": "hear"
+        },
+        {
+          "key": "B",
+          "text": "to hear"
+        },
+        {
+          "key": "C",
+          "text": "that hear"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 473
+    },
+    {
+      "id": "en-grammar-051",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "My grandpa is wearing a ________ belt.",
+      "options": [
+        {
+          "key": "A",
+          "text": "red long plastic"
+        },
+        {
+          "key": "B",
+          "text": "long plastic red"
+        },
+        {
+          "key": "C",
+          "text": "long red plastic"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 474
+    },
+    {
+      "id": "en-grammar-052",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "We have friends all over ________ world.",
+      "options": [
+        {
+          "key": "A",
+          "text": "the"
+        },
+        {
+          "key": "B",
+          "text": "a"
+        },
+        {
+          "key": "C",
+          "text": "/"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 475
+    },
+    {
+      "id": "en-grammar-053",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I asked him how he liked ________ Paris.",
+      "options": [
+        {
+          "key": "A",
+          "text": "a"
+        },
+        {
+          "key": "B",
+          "text": "the"
+        },
+        {
+          "key": "C",
+          "text": "/"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 476
+    },
+    {
+      "id": "en-grammar-054",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "There must be life out there ________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "anywhere"
+        },
+        {
+          "key": "B",
+          "text": "somewhere"
+        },
+        {
+          "key": "C",
+          "text": "everywhere"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 477
+    },
+    {
+      "id": "en-grammar-055",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I hate ________bright colours like red and yellow.",
+      "options": [
+        {
+          "key": "A",
+          "text": "wearing"
+        },
+        {
+          "key": "B",
+          "text": "to wear"
+        },
+        {
+          "key": "C",
+          "text": "wear"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 478
+    },
+    {
+      "id": "en-grammar-056",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The ________have a lot of time to do their own research work.",
+      "options": [
+        {
+          "key": "A",
+          "text": "there students"
+        },
+        {
+          "key": "B",
+          "text": "students there"
+        },
+        {
+          "key": "C",
+          "text": "there are students"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 479
+    },
+    {
+      "id": "en-grammar-057",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I ________him singing.",
+      "options": [
+        {
+          "key": "A",
+          "text": "have never heard"
+        },
+        {
+          "key": "B",
+          "text": "never have heard"
+        },
+        {
+          "key": "C",
+          "text": "have heard never"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 480
+    },
+    {
+      "id": "en-grammar-058",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The old man walked home________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "slow"
+        },
+        {
+          "key": "B",
+          "text": "slower"
+        },
+        {
+          "key": "C",
+          "text": "slowly"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 481
+    },
+    {
+      "id": "en-grammar-059",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He often comes to school ________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "late"
+        },
+        {
+          "key": "B",
+          "text": "lately"
+        },
+        {
+          "key": "C",
+          "text": "in late"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 482
+    },
+    {
+      "id": "en-grammar-060",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The girl ________answered the phone was polite enough.",
+      "options": [
+        {
+          "key": "A",
+          "text": "which"
+        },
+        {
+          "key": "B",
+          "text": "that"
+        },
+        {
+          "key": "C",
+          "text": "what"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 483
+    },
+    {
+      "id": "en-grammar-061",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Your shoes need ________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "polish"
+        },
+        {
+          "key": "B",
+          "text": "polished"
+        },
+        {
+          "key": "C",
+          "text": "polishing"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 484
+    },
+    {
+      "id": "en-grammar-062",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "________ abroad can be very exciting.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Travelling"
+        },
+        {
+          "key": "B",
+          "text": "Travel"
+        },
+        {
+          "key": "C",
+          "text": "Travelled"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 485
+    },
+    {
+      "id": "en-grammar-063",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I enjoy ________with you.",
+      "options": [
+        {
+          "key": "A",
+          "text": "work"
+        },
+        {
+          "key": "B",
+          "text": "to work"
+        },
+        {
+          "key": "C",
+          "text": "working"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 486
+    },
+    {
+      "id": "en-grammar-064",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I found my ________ paintings.",
+      "options": [
+        {
+          "key": "A",
+          "text": "two first small oil"
+        },
+        {
+          "key": "B",
+          "text": "first two small oil"
+        },
+        {
+          "key": "C",
+          "text": "first small two oil"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 487
+    },
+    {
+      "id": "en-grammar-065",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I considered ________ better not to go.",
+      "options": [
+        {
+          "key": "A",
+          "text": "it"
+        },
+        {
+          "key": "B",
+          "text": "that"
+        },
+        {
+          "key": "C",
+          "text": "/"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 488
+    },
+    {
+      "id": "en-grammar-066",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I would like ________ more money on clothes.",
+      "options": [
+        {
+          "key": "A",
+          "text": "spending"
+        },
+        {
+          "key": "B",
+          "text": "to spend"
+        },
+        {
+          "key": "C",
+          "text": "spend"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 489
+    },
+    {
+      "id": "en-grammar-067",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "She has two cats. ________big cat is white, and ________ small one is black.",
+      "options": [
+        {
+          "key": "A",
+          "text": "The, a"
+        },
+        {
+          "key": "B",
+          "text": "A, the"
+        },
+        {
+          "key": "C",
+          "text": "The, the"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 490
+    },
+    {
+      "id": "en-grammar-068",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "________ is power.",
+      "options": [
+        {
+          "key": "A",
+          "text": "The knowledge"
+        },
+        {
+          "key": "B",
+          "text": "Knowledge"
+        },
+        {
+          "key": "C",
+          "text": "A knowledge"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 491
+    },
+    {
+      "id": "en-grammar-069",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "We ________ visit our friends in Germany in April. They invited us last week.",
+      "options": [
+        {
+          "key": "A",
+          "text": "are going to"
+        },
+        {
+          "key": "B",
+          "text": "will"
+        },
+        {
+          "key": "C",
+          "text": "are about to"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 492
+    },
+    {
+      "id": "en-grammar-070",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The weather is________ than it was yesterday.",
+      "options": [
+        {
+          "key": "A",
+          "text": "more bad"
+        },
+        {
+          "key": "B",
+          "text": "more worse"
+        },
+        {
+          "key": "C",
+          "text": "worse"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 493
+    },
+    {
+      "id": "en-grammar-071",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "It is one of the best concerts I________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "went to"
+        },
+        {
+          "key": "B",
+          "text": "have ever been to"
+        },
+        {
+          "key": "C",
+          "text": "had gone to"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 494
+    },
+    {
+      "id": "en-grammar-072",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "China is no longer what it________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "used to be"
+        },
+        {
+          "key": "B",
+          "text": "was used to being"
+        },
+        {
+          "key": "C",
+          "text": "used to being"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 495
+    },
+    {
+      "id": "en-grammar-073",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The workers are busy________models for the exhibition.",
+      "options": [
+        {
+          "key": "A",
+          "text": "to make"
+        },
+        {
+          "key": "B",
+          "text": "with making"
+        },
+        {
+          "key": "C",
+          "text": "making"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 496
+    },
+    {
+      "id": "en-grammar-074",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "________you change your mind, I won’t be able to help you.",
+      "options": [
+        {
+          "key": "A",
+          "text": "When"
+        },
+        {
+          "key": "B",
+          "text": "Unless"
+        },
+        {
+          "key": "C",
+          "text": "While"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 497
+    },
+    {
+      "id": "en-grammar-075",
+      "type": "grammar",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I have taken many photos. I’m going to get the film________.",
+      "options": [
+        {
+          "key": "A",
+          "text": "developed"
+        },
+        {
+          "key": "B",
+          "text": "developing"
+        },
+        {
+          "key": "C",
+          "text": "to be developed"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 498
+    },
+    {
+      "id": "en-translation-001",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Last year I often went to the library of that university. U1",
+      "options": [
+        {
+          "key": "A",
+          "text": "去年我常去那所大学的图书馆。"
+        },
+        {
+          "key": "B",
+          "text": "去年我常去那所大学的实验室。"
+        },
+        {
+          "key": "C",
+          "text": "去年我常去那所大学的文学楼。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 499
+    },
+    {
+      "id": "en-translation-002",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "What does your brother do? U1",
+      "options": [
+        {
+          "key": "A",
+          "text": "你哥哥要做什么？"
+        },
+        {
+          "key": "B",
+          "text": "你哥哥在做什么？"
+        },
+        {
+          "key": "C",
+          "text": "你哥哥是做什么的？"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 500
+    },
+    {
+      "id": "en-translation-003",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He does everything on his own. U2",
+      "options": [
+        {
+          "key": "A",
+          "text": "他就做自己的每件事。"
+        },
+        {
+          "key": "B",
+          "text": "他每件事都要自己做。"
+        },
+        {
+          "key": "C",
+          "text": "他确实每件事都自己做。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 501
+    },
+    {
+      "id": "en-translation-004",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The Internet is a good place where people can chat and exchange ideas. U2",
+      "options": [
+        {
+          "key": "A",
+          "text": "网络是一个大家可以聊天交流的好地方。"
+        },
+        {
+          "key": "B",
+          "text": "网络是个好地方，人们在哪里才能聊天、交流思想呢？"
+        },
+        {
+          "key": "C",
+          "text": "除了网络这个好地方，人们在哪里才能聊天、交流思想呢？"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 502
+    },
+    {
+      "id": "en-translation-005",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I hardly recognized him when I saw him. He used to be heavy-weighted. U2",
+      "options": [
+        {
+          "key": "A",
+          "text": "看见他时，我努力了也没认出来。他以前很胖。"
+        },
+        {
+          "key": "B",
+          "text": "看见他时，我差点没认出来。他以前很胖。"
+        },
+        {
+          "key": "C",
+          "text": "看见他时，我几乎没认出来。他一直很胖。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 503
+    },
+    {
+      "id": "en-translation-006",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "My mother often took me to visit my grandpa when he was alive. U3",
+      "options": [
+        {
+          "key": "A",
+          "text": "我爷爷还健康时，我妈妈常带我去看他。"
+        },
+        {
+          "key": "B",
+          "text": "我爷爷还活着时，我妈妈常带我去参观他。"
+        },
+        {
+          "key": "C",
+          "text": "我爷爷还在世时，我妈妈常带我去看他。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 504
+    },
+    {
+      "id": "en-translation-007",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He specializes in chemistry. U3",
+      "options": [
+        {
+          "key": "A",
+          "text": "他专攻化学。"
+        },
+        {
+          "key": "B",
+          "text": "他尤其喜欢化学。"
+        },
+        {
+          "key": "C",
+          "text": "他酷爱化学。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 505
+    },
+    {
+      "id": "en-translation-008",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I haven’t heard from him since 2000. U3",
+      "options": [
+        {
+          "key": "A",
+          "text": "2000年后我就没有听说过他了。"
+        },
+        {
+          "key": "B",
+          "text": "2000年后我就没有见到过他了。"
+        },
+        {
+          "key": "C",
+          "text": "2000年后我就没有收到过他的来信了。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 506
+    },
+    {
+      "id": "en-translation-009",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He hasn’t finished reading the book yet. U3",
+      "options": [
+        {
+          "key": "A",
+          "text": "他还没有完成就看书了。"
+        },
+        {
+          "key": "B",
+          "text": "他还没有看完这本书。"
+        },
+        {
+          "key": "C",
+          "text": "他仍然在看这本书。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 507
+    },
+    {
+      "id": "en-translation-010",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I set up my own business after graduation. U3",
+      "options": [
+        {
+          "key": "A",
+          "text": "毕业后我就开办了自己的公司。"
+        },
+        {
+          "key": "B",
+          "text": "我渐渐地建立起自己的公司。"
+        },
+        {
+          "key": "C",
+          "text": "我逐渐有了自己的生意。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 508
+    },
+    {
+      "id": "en-translation-011",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "My doctor advised me to give up smoking. U3",
+      "options": [
+        {
+          "key": "A",
+          "text": "我的医生建议我抽点烟。"
+        },
+        {
+          "key": "B",
+          "text": "我的医生劝我戒烟。"
+        },
+        {
+          "key": "C",
+          "text": "我的医生问我要不要放弃抽烟。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 509
+    },
+    {
+      "id": "en-translation-012",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Almost one out of six of the students took part in the party yesterday. U4",
+      "options": [
+        {
+          "key": "A",
+          "text": "昨天，六个学生中有一个参加了聚会。"
+        },
+        {
+          "key": "B",
+          "text": "昨天，六个学生全部参加了聚会。"
+        },
+        {
+          "key": "C",
+          "text": "昨天，几乎有六分之一的学生参加了聚会。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 510
+    },
+    {
+      "id": "en-translation-013",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "In 1970, China successfully launched a man-made satellite. U4",
+      "options": [
+        {
+          "key": "A",
+          "text": "1970年，中国成功地发射了一颗人造卫星。"
+        },
+        {
+          "key": "B",
+          "text": "1970年，中国成功地开发了一颗人造卫星。"
+        },
+        {
+          "key": "C",
+          "text": "1970年，中国成功地上市了一颗人造卫星。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 511
+    },
+    {
+      "id": "en-translation-014",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "She doesn’t have to take a shower every morning. U4",
+      "options": [
+        {
+          "key": "A",
+          "text": "她没必要每天早上都做秀。"
+        },
+        {
+          "key": "B",
+          "text": "她没必要每天早上都洗淋浴。"
+        },
+        {
+          "key": "C",
+          "text": "她没必要每天早上都吃药。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 512
+    },
+    {
+      "id": "en-translation-015",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I can lift this stone. U4",
+      "options": [
+        {
+          "key": "A",
+          "text": "我能举起这块石头。"
+        },
+        {
+          "key": "B",
+          "text": "我能移开这块泥土。"
+        },
+        {
+          "key": "C",
+          "text": "我能挪动这个炉子。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 513
+    },
+    {
+      "id": "en-translation-016",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I’ll have a white coffee and toast. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "我要一杯白色的咖啡和吐司。"
+        },
+        {
+          "key": "B",
+          "text": "我要一杯清咖啡和吐司。"
+        },
+        {
+          "key": "C",
+          "text": "我要一杯加奶咖啡和吐司。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 514
+    },
+    {
+      "id": "en-translation-017",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "You won’t find a ticket for the match. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "你不会找到比赛用的球拍的。"
+        },
+        {
+          "key": "B",
+          "text": "你不会搞到看比赛的票的。"
+        },
+        {
+          "key": "C",
+          "text": "你不会弄到相应的票的。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 515
+    },
+    {
+      "id": "en-translation-018",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "On our way back, we met Mr. Smith. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "在对面的路上，我们遇到了史密斯先生。"
+        },
+        {
+          "key": "B",
+          "text": "在后面的路上，我们遇到了史密斯先生。"
+        },
+        {
+          "key": "C",
+          "text": "在回来的路上，我们遇到了史密斯先生。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 516
+    },
+    {
+      "id": "en-translation-019",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "You can go into this building and explore it by yourself. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "你可以自己去这栋楼把它炸了。"
+        },
+        {
+          "key": "B",
+          "text": "你可以亲自进到这栋楼里探个究竟。"
+        },
+        {
+          "key": "C",
+          "text": "你可以自己进到这栋楼里寻宝。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 517
+    },
+    {
+      "id": "en-translation-020",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Have you ever seen the beautiful views of the West Lake? U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "你见过西湖的美景吗？"
+        },
+        {
+          "key": "B",
+          "text": "你见过对西湖美景的评论吗？"
+        },
+        {
+          "key": "C",
+          "text": "你见过对西湖的美好评论吗？"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 518
+    },
+    {
+      "id": "en-translation-021",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "It began to rain last night and lasted until this afternoon. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "昨晚开始下雨，最后，今天下午停了。"
+        },
+        {
+          "key": "B",
+          "text": "大雨昨晚开始下，一直持续到今天下午。"
+        },
+        {
+          "key": "C",
+          "text": "前天晚上开始下雨，今天下午才停。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 519
+    },
+    {
+      "id": "en-translation-022",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "They are all typical of Hollywood movies. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "它们是好莱坞电影的典型代表。"
+        },
+        {
+          "key": "B",
+          "text": "他们是好莱坞电影的典型演员。"
+        },
+        {
+          "key": "C",
+          "text": "它们就是好莱坞电影。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 520
+    },
+    {
+      "id": "en-translation-023",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Parents agree that computer games only do harm to children. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "家长们都同意，电脑游戏对孩子只有一点帮助。"
+        },
+        {
+          "key": "B",
+          "text": "家长们一致认为，电脑游戏只会引导孩子做错事。"
+        },
+        {
+          "key": "C",
+          "text": "家长们都认为，电脑游戏对孩子有害无益。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 521
+    },
+    {
+      "id": "en-translation-024",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I’m taking the bus to school right now. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "我正在坐汽车回学校。"
+        },
+        {
+          "key": "B",
+          "text": "我马上就坐汽车回学校。"
+        },
+        {
+          "key": "C",
+          "text": "我现在就带着汽车回学校。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 522
+    },
+    {
+      "id": "en-translation-025",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "My parents will be lonely without me. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "我不在，我父母会孤独的。"
+        },
+        {
+          "key": "B",
+          "text": "没有我，我父母就独立了。"
+        },
+        {
+          "key": "C",
+          "text": "没有我，我父母就轻松了。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 523
+    },
+    {
+      "id": "en-translation-026",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Peter might be playing basketball. U5",
+      "options": [
+        {
+          "key": "A",
+          "text": "彼得可能会打篮球。"
+        },
+        {
+          "key": "B",
+          "text": "彼得可能在打篮球。"
+        },
+        {
+          "key": "C",
+          "text": "彼得可能擅长篮球。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 524
+    },
+    {
+      "id": "en-translation-027",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Patients are advised to cut down on their consumption of alcohol. U6",
+      "options": [
+        {
+          "key": "A",
+          "text": "要耐心地降低酒的消耗。"
+        },
+        {
+          "key": "B",
+          "text": "建议降低酒的消费。"
+        },
+        {
+          "key": "C",
+          "text": "建议病人减少饮酒量。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 525
+    },
+    {
+      "id": "en-translation-028",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Do you have any proof that this man stole your bag? U6",
+      "options": [
+        {
+          "key": "A",
+          "text": "你有证据证明这个人偷了你的包吗？"
+        },
+        {
+          "key": "B",
+          "text": "你是否确信这个人偷了你的包？"
+        },
+        {
+          "key": "C",
+          "text": "你有证人证明这个人偷了你的包吗？"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 526
+    },
+    {
+      "id": "en-translation-029",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Tom is not as handsome as Jack. U6",
+      "options": [
+        {
+          "key": "A",
+          "text": "汤姆跟杰克一样英俊。"
+        },
+        {
+          "key": "B",
+          "text": "汤姆不如杰克英俊。"
+        },
+        {
+          "key": "C",
+          "text": "杰克不如汤姆英俊。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 527
+    },
+    {
+      "id": "en-translation-030",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Jane is the best singer in her class. U6",
+      "options": [
+        {
+          "key": "A",
+          "text": "简在她的班里歌唱得最好。"
+        },
+        {
+          "key": "B",
+          "text": "简在她的班里是个最优秀的单身女。"
+        },
+        {
+          "key": "C",
+          "text": "简在她的班里身材最高挑。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 528
+    },
+    {
+      "id": "en-translation-031",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "If you cook the supper, I’ll wash the dishes. U6",
+      "options": [
+        {
+          "key": "A",
+          "text": "是否你做晚饭我洗碗？"
+        },
+        {
+          "key": "B",
+          "text": "要是你煮汤，我就洗碗。"
+        },
+        {
+          "key": "C",
+          "text": "如果你做晚饭，我就洗碗。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 529
+    },
+    {
+      "id": "en-translation-032",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I guess she will get used to the life in America. U7",
+      "options": [
+        {
+          "key": "A",
+          "text": "我想她会习惯在美国的生活。"
+        },
+        {
+          "key": "B",
+          "text": "我猜测她曾经在美国的生活。"
+        },
+        {
+          "key": "C",
+          "text": "我想她曾经在美国过得很好。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 530
+    },
+    {
+      "id": "en-translation-033",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I suppose he will lend you some money. U7",
+      "options": [
+        {
+          "key": "A",
+          "text": "我估计他会跟你借钱的。"
+        },
+        {
+          "key": "B",
+          "text": "我建议他借钱给你。"
+        },
+        {
+          "key": "C",
+          "text": "我想他会借钱给你的。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 531
+    },
+    {
+      "id": "en-translation-034",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Our school was founded in 1957. U7",
+      "options": [
+        {
+          "key": "A",
+          "text": "我们学校成立于1957年。"
+        },
+        {
+          "key": "B",
+          "text": "我们学校被发现于1957年。"
+        },
+        {
+          "key": "C",
+          "text": "我们学校于1957年被外界所知。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 532
+    },
+    {
+      "id": "en-translation-035",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Please remember to close the windows before you leave. U7",
+      "options": [
+        {
+          "key": "A",
+          "text": "请记住你离开前关好了门窗。"
+        },
+        {
+          "key": "B",
+          "text": "请记住离开前关好门窗。"
+        },
+        {
+          "key": "C",
+          "text": "记得你关好了门窗。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 533
+    },
+    {
+      "id": "en-translation-036",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "We hadn’t even arrived at the airport when the plane took off. U8",
+      "options": [
+        {
+          "key": "A",
+          "text": "飞机降落时我们甚至还没赶到机场。"
+        },
+        {
+          "key": "B",
+          "text": "飞机起飞时我们甚至还没赶到机场。"
+        },
+        {
+          "key": "C",
+          "text": "飞机被拖走时我们甚至还没赶到机场。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 534
+    },
+    {
+      "id": "en-translation-037",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I learnt yesterday that his mother had gone abroad. U8",
+      "options": [
+        {
+          "key": "A",
+          "text": "我昨天得知他妈妈已经出国了。"
+        },
+        {
+          "key": "B",
+          "text": "我得知他妈妈已经在昨天出国了。"
+        },
+        {
+          "key": "C",
+          "text": "昨天我得知他妈妈上船了。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 535
+    },
+    {
+      "id": "en-translation-038",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He didn’t go to bed until he had finished his work. U8",
+      "options": [
+        {
+          "key": "A",
+          "text": "他把工作做完后才去睡觉。"
+        },
+        {
+          "key": "B",
+          "text": "他要完成工作才去睡觉。"
+        },
+        {
+          "key": "C",
+          "text": "他完成了工作，所以就去睡觉了。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 536
+    },
+    {
+      "id": "en-translation-039",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The old lady was looking at him from head to foot. U8",
+      "options": [
+        {
+          "key": "A",
+          "text": "那位老太太从头到脚都很好看。"
+        },
+        {
+          "key": "B",
+          "text": "那位老太太从头到脚都是他的样子。"
+        },
+        {
+          "key": "C",
+          "text": "那位老太太从头到脚地看着他。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 537
+    },
+    {
+      "id": "en-translation-040",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I suddenly saw a spider on the ceiling. U8",
+      "options": [
+        {
+          "key": "A",
+          "text": "我突然看到天花板上有个蜘蛛。"
+        },
+        {
+          "key": "B",
+          "text": "我突然看到房顶上有个辣椒。"
+        },
+        {
+          "key": "C",
+          "text": "我突然看到扶手上有个钩子。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 538
+    },
+    {
+      "id": "en-translation-041",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "What can you see if you shut your eyes? U8",
+      "options": [
+        {
+          "key": "A",
+          "text": "如果蒙上眼睛，你还能看到什么？"
+        },
+        {
+          "key": "B",
+          "text": "如果闭上眼睛，你还能看到什么？"
+        },
+        {
+          "key": "C",
+          "text": "如果眨巴一下眼睛，你还能看到什么？"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 539
+    },
+    {
+      "id": "en-translation-042",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I had to admit that I know little about economics. U8",
+      "options": [
+        {
+          "key": "A",
+          "text": "我得承认，我对经济学所知甚少。"
+        },
+        {
+          "key": "B",
+          "text": "我必须承认，我了解一点点经济学知识。"
+        },
+        {
+          "key": "C",
+          "text": "我要承认，我对经济有点了解。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 540
+    },
+    {
+      "id": "en-translation-043",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "His writing has improved greatly this semester. U8",
+      "options": [
+        {
+          "key": "A",
+          "text": "这个学期，他的书法有了很大进步。"
+        },
+        {
+          "key": "B",
+          "text": "这个夏天，他的写作有了很大进步。"
+        },
+        {
+          "key": "C",
+          "text": "这个学期，他的写作有了很大进步。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 541
+    },
+    {
+      "id": "en-translation-044",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The new road meets the villagers’ long-felt need.",
+      "options": [
+        {
+          "key": "A",
+          "text": "这条新路解决了村民们长久以来的需求。"
+        },
+        {
+          "key": "B",
+          "text": "这条新路遭遇了村民们的长久抵抗。"
+        },
+        {
+          "key": "C",
+          "text": "这条新路满足了村民们的需求，他们表示真心地感谢。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 542
+    },
+    {
+      "id": "en-translation-045",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "If I left my mobile phone at home, I would go back for it. U9",
+      "options": [
+        {
+          "key": "A",
+          "text": "如果我真的把手机落在家里了，我就回去取了。"
+        },
+        {
+          "key": "B",
+          "text": "我把手机落在家里了，我回去取。"
+        },
+        {
+          "key": "C",
+          "text": "我把手机落在家里了，我会回去取的。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 543
+    },
+    {
+      "id": "en-translation-046",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He said he had learnt about three thousand English words by the end of middle school. U9",
+      "options": [
+        {
+          "key": "A",
+          "text": "他说到学期中时，他大约学了3000个英语单词。"
+        },
+        {
+          "key": "B",
+          "text": "他说到期末时，他大约学了3000个英语单词。"
+        },
+        {
+          "key": "C",
+          "text": "他说到中学毕业时，他大约学了3000个英语单词。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 544
+    },
+    {
+      "id": "en-translation-047",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He said he had won the first place in the English speech contest. U9",
+      "options": [
+        {
+          "key": "A",
+          "text": "他说在英语演讲竞赛中，他获得了第一名。"
+        },
+        {
+          "key": "B",
+          "text": "他说在英语话语比赛中，他赢得了一等奖。"
+        },
+        {
+          "key": "C",
+          "text": "他说在英语语言比赛中，他获得了第一名。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 545
+    },
+    {
+      "id": "en-translation-048",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "He is deeply moved. U10",
+      "options": [
+        {
+          "key": "A",
+          "text": "他被狠狠地移了位。"
+        },
+        {
+          "key": "B",
+          "text": "他被深深地感动了。"
+        },
+        {
+          "key": "C",
+          "text": "他被彻底地征服了。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 546
+    },
+    {
+      "id": "en-translation-049",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "You speak English very well. U10",
+      "options": [
+        {
+          "key": "A",
+          "text": "你讲英语，很好。"
+        },
+        {
+          "key": "B",
+          "text": "你说，英语很好。"
+        },
+        {
+          "key": "C",
+          "text": "你英语讲得很好。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 547
+    },
+    {
+      "id": "en-translation-050",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Some people are fighting against this new style. U10",
+      "options": [
+        {
+          "key": "A",
+          "text": "有些人正在抵制这种新风尚。"
+        },
+        {
+          "key": "B",
+          "text": "有些人正和这种新风尚作对。"
+        },
+        {
+          "key": "C",
+          "text": "有些人正和这种新风尚打架。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 548
+    },
+    {
+      "id": "en-translation-051",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "It is a dialogue between two languages and cultures. U10",
+      "options": [
+        {
+          "key": "A",
+          "text": "这是两种语言和文化之间的较量。"
+        },
+        {
+          "key": "B",
+          "text": "这是两种语言和文化之间的对话。"
+        },
+        {
+          "key": "C",
+          "text": "这是两种语言和文化之间的谈判。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 549
+    },
+    {
+      "id": "en-translation-052",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "In New York City, one in five people speaks Spanish at home. U10",
+      "options": [
+        {
+          "key": "A",
+          "text": "在纽约市，五分之一的人们在国内说西班牙语。"
+        },
+        {
+          "key": "B",
+          "text": "在纽约市，五分之一的西班牙人在家里说西班牙语。"
+        },
+        {
+          "key": "C",
+          "text": "在纽约市，每五个人里就有一个人在家里说西班牙语。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 550
+    },
+    {
+      "id": "en-translation-053",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I read something in the newspaper that you may be interested in. U10",
+      "options": [
+        {
+          "key": "A",
+          "text": "我在报纸上看到了你也许会感兴趣的事情。"
+        },
+        {
+          "key": "B",
+          "text": "我在你也许会感兴趣的报纸上看到了一些消息。"
+        },
+        {
+          "key": "C",
+          "text": "我在报纸上看到了一些消息，你一定会感兴趣。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 551
+    },
+    {
+      "id": "en-translation-054",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "You are not who I thought you were. U10",
+      "options": [
+        {
+          "key": "A",
+          "text": "你不是我想的那个人。"
+        },
+        {
+          "key": "B",
+          "text": "你不是我原先所想的那种人。"
+        },
+        {
+          "key": "C",
+          "text": "你不是那谁，我以为。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 552
+    },
+    {
+      "id": "en-translation-055",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I do not know the man who wrote the article. U10",
+      "options": [
+        {
+          "key": "A",
+          "text": "我不知道是谁写的这篇文章。"
+        },
+        {
+          "key": "B",
+          "text": "我不认识那个人。谁写的文章？"
+        },
+        {
+          "key": "C",
+          "text": "我不认识写这篇文章的那个人。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 553
+    },
+    {
+      "id": "en-translation-056",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "I like a jacket and tie on top instead of a T-shirt. U11",
+      "options": [
+        {
+          "key": "A",
+          "text": "我喜欢夹克衫，上面打领带，不喜欢T恤衫。"
+        },
+        {
+          "key": "B",
+          "text": "我喜欢上面穿夹克打领带，不喜欢穿T恤。"
+        },
+        {
+          "key": "C",
+          "text": "我喜欢夹克衫和领带，不喜欢T恤。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 554
+    },
+    {
+      "id": "en-translation-057",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "You look very smart in your new suit. U11",
+      "options": [
+        {
+          "key": "A",
+          "text": "你穿上新衣服显得很帅。"
+        },
+        {
+          "key": "B",
+          "text": "你穿上新衣服显得很聪明。"
+        },
+        {
+          "key": "C",
+          "text": "你穿上新衣服显得很挺。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 555
+    },
+    {
+      "id": "en-translation-058",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "You can learn how to type there. U11",
+      "options": [
+        {
+          "key": "A",
+          "text": "你可以学习如何在那里打字。"
+        },
+        {
+          "key": "B",
+          "text": "在那里你可以学习打字。"
+        },
+        {
+          "key": "C",
+          "text": "你会了解怎么打字的。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 556
+    },
+    {
+      "id": "en-translation-059",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "The Japanese I know works very hard. U12",
+      "options": [
+        {
+          "key": "A",
+          "text": "我知道日本人工作很努力。"
+        },
+        {
+          "key": "B",
+          "text": "我知道日本人的工作很难做。"
+        },
+        {
+          "key": "C",
+          "text": "我认识的那个日本人工作很勤奋。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 557
+    },
+    {
+      "id": "en-translation-060",
+      "type": "translation",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "Sarah was annoyed because Peter was telling the lies again. U12",
+      "options": [
+        {
+          "key": "A",
+          "text": "萨拉很烦恼，因为彼得又在说谎了。"
+        },
+        {
+          "key": "B",
+          "text": "萨拉很生气，因为彼得又告诉她要走。"
+        },
+        {
+          "key": "C",
+          "text": "萨拉很震怒，因为彼得又要她躺下。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 558
+    },
+    {
+      "id": "en-category-001",
+      "type": "category",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "找出不同类别的词语",
+      "options": [
+        {
+          "key": "A",
+          "text": "noisy"
+        },
+        {
+          "key": "B",
+          "text": "dirty"
+        },
+        {
+          "key": "C",
+          "text": "beautiful"
+        },
+        {
+          "key": "D",
+          "text": "crowded"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 559
     }
   ]
 }

@@ -44,7 +44,7 @@ function attributesOf(node) {
   return attrs && typeof attrs === 'object' ? attrs : {};
 }
 
-function colorOfRun(runNode) {
+function propertyOfRun(runNode, property) {
   const runTag = tagOf(runNode);
   if (!runTag || !Array.isArray(runTag.children)) return null;
   for (const child of runTag.children) {
@@ -52,7 +52,7 @@ function colorOfRun(runNode) {
     if (!tag || tag.name !== 'rPr' || !Array.isArray(tag.children)) continue;
     for (const prop of tag.children) {
       const propTag = tagOf(prop);
-      if (!propTag || propTag.name !== 'color') continue;
+      if (!propTag || propTag.name !== property) continue;
       const attrs = attributesOf(prop);
       const val = attrs['@_w:val'] ?? attrs['@_val'];
       return typeof val === 'string' ? val.toUpperCase() : null;
@@ -94,14 +94,16 @@ function textOf(nodes) {
 function paragraphInfo(children) {
   let text = '';
   let redText = '';
-  if (!Array.isArray(children)) return { text, redText };
+  const runs = [];
+  if (!Array.isArray(children)) return { text, redText, runs };
   for (const node of children) {
     const tag = tagOf(node);
     if (!tag) continue;
     if (tag.name === 'r') {
       const runText = textOf(tag.children);
       if (!runText) continue;
-      const color = colorOfRun(node);
+      const color = propertyOfRun(node, 'color');
+      runs.push({ text: runText, color, highlight: propertyOfRun(node, 'highlight'), underline: propertyOfRun(node, 'u') });
       if (color && RED_VALUES.has(color)) redText += runText;
       text += runText;
       continue;
@@ -111,9 +113,10 @@ function paragraphInfo(children) {
       const nested = paragraphInfo(tag.children);
       text += nested.text;
       redText += nested.redText;
+      runs.push(...nested.runs);
     }
   }
-  return { text, redText };
+  return { text, redText, runs };
 }
 
 function collectTableRows(tableChildren, out) {
@@ -155,6 +158,7 @@ function walkBody(nodes, out) {
         out.push({
           kind: 'p',
           text: trimmed,
+          runs: info.runs,
           red: info.redText.length > 0,
           redText: info.redText,
         });

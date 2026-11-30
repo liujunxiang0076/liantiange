@@ -40,16 +40,27 @@ export function runMigrations(db: Database.Database): MigrationResult {
       continue;
     }
     const sql = fs.readFileSync(path.join(dir, file), 'utf8');
-    db.exec('BEGIN');
+    // SQLite requires foreign keys disabled outside the transaction when rebuilding a referenced table.
+    const rebuild = file === '002_question_types.sql';
+    if (rebuild) db.pragma('foreign_keys = OFF');
     try {
+      db.exec('BEGIN IMMEDIATE');
+      if (db.prepare('SELECT 1 FROM schema_migrations WHERE name = ?').get(file)) {
+        db.exec('COMMIT');
+        skipped.push(file);
+        continue;
+      }
       db.exec(sql);
+      if (rebuild && db.prepare('PRAGMA foreign_key_check').all().length) throw new Error('外键校验失败');
       insert.run(file, new Date().toISOString());
       db.exec('COMMIT');
       applied.push(file);
     } catch (error) {
-      db.exec('ROLLBACK');
+      if (db.inTransaction) db.exec('ROLLBACK');
       const message = error instanceof Error ? error.message : String(error);
       throw new Error(`[migrate] ${file} 执行失败：${message}`);
+    } finally {
+      if (rebuild) db.pragma('foreign_keys = ON');
     }
   }
 

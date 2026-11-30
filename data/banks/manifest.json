@@ -1,6 +1,6 @@
 {
-  "expectedTotal": 423,
-  "pendingTotal": 140,
+  "expectedTotal": 559,
+  "pendingTotal": 4,
   "subjects": [
     {
       "subjectId": "autocontrol",
@@ -37,8 +37,23 @@
     {
       "subjectId": "english4",
       "subjectName": "大学英语（4）",
-      "expected": 140,
+      "expected": 276,
       "types": [
+        {
+          "type": "grammar",
+          "label": "语法",
+          "expected": 75
+        },
+        {
+          "type": "translation",
+          "label": "句子翻译",
+          "expected": 60
+        },
+        {
+          "type": "category",
+          "label": "找出不同类别的词语",
+          "expected": 1
+        },
         {
           "type": "cloze",
           "label": "完型填空",
@@ -62,22 +77,12 @@
   ],
   "pending": {
     "file": "大学英语（4）期末复习指导（-4-.docx）",
-    "count": 140,
+    "count": 4,
     "groups": [
       {
-        "group": "语法",
-        "count": 75,
-        "reason": "原文件无答案"
-      },
-      {
-        "group": "句子翻译选择",
-        "count": 60,
-        "reason": "原文件无答案"
-      },
-      {
         "group": "找出不同类别的词语",
-        "count": 5,
-        "reason": "原文件无答案"
+        "count": 4,
+        "reason": "原件未标明唯一答案"
       }
     ]
   }

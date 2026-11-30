@@ -10,7 +10,10 @@ export type QuestionType =
   | 'judge'
   | 'cloze'
   | 'reading_judge'
-  | 'reading_choice';
+  | 'reading_choice'
+  | 'grammar'
+  | 'translation'
+  | 'category';
 
 /** API 层聚合别名：'reading' 匹配 reading_judge | reading_choice */
 export type QuestionTypeFilter = QuestionType | 'reading';

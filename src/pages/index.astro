@@ -87,6 +87,6 @@ const focusSubjectId =
     </section>
 
     <!-- 收尾一行灰字：让页面有「落地」的收束感 -->
-    <p class="pt-2 text-aux text-ink-2">共 423 题 · 数据存于本地 data/liantiange.db</p>
+    <p class="pt-2 text-aux text-ink-2">共 {subjects.reduce((sum, subject) => sum + subject.questionCount, 0)} 题 · 数据存于本地 data/liantiange.db</p>
   </div>
 </AppLayout>

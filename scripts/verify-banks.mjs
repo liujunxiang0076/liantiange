@@ -4,13 +4,13 @@
  *
  * 硬断言（对不上就非 0 退出，绝不静默放过）：
  *   自控 283 = 判断 139（对 64 / 错 75）+ 单选 100（A/B/C/D 各 25）+ 多选 44
- *   英语 140 = 完型 7 篇×10 + 阅读判断 7 篇×5 + 阅读选择 7 篇×5
- *   待补充 140 = 语法 75 + 翻译 60 + 找不同类别 5
+ *   英语 276 = 篇章题 140 + 语法 75 + 翻译 60 + 分类示例 1
+ *   待补充 4 = 找不同类别第 2–5 题
  */
 import path from 'node:path';
 import { readJsonFile, projectRoot } from './lib/io.mjs';
 import { writeManifest } from './lib/manifest.mjs';
-import { BANK_EXPECTATION, PENDING_BANK_GROUPS } from '../src/shared/constants.ts';
+import { BANK_EXPECTATION, PENDING_BANK_GROUPS, PENDING_TOTAL, TYPE_META } from '../src/shared/constants.ts';
 
 const ROOT = projectRoot();
 const BANK_FILES = {
@@ -52,7 +52,7 @@ function checkQuestions(subjectId, questions) {
       fail(`${subjectId}：sortOrder 重复 ${question.sortOrder}（${question.id}）`);
     }
     sortOrders.add(question.sortOrder);
-    const needsOptions = ['single', 'multiple', 'cloze', 'reading_choice'].includes(question.type);
+    const needsOptions = TYPE_META[question.type]?.hasOptions;
     if (needsOptions) {
       const keys = (question.options ?? []).map((option) => option.key);
       if (keys.length < 2) fail(`${subjectId}：选项少于 2 个 ${question.id}`);
@@ -177,7 +177,7 @@ async function main() {
       fail(`待补充「${group}」期望 ${expected}，实际 ${actual}`);
     }
   }
-  if (pendingTotal !== 140) fail(`待补充合计期望 140，实际 ${pendingTotal}`);
+  if (pendingTotal !== PENDING_TOTAL) fail(`待补充合计期望 ${PENDING_TOTAL}，实际 ${pendingTotal}`);
 
   // ---- 输出对账报告（格式固定，供验收逐字比对）
   const singleCounts = ['A', 'B', 'C', 'D'].map((key) => singleAnswers[key] ?? 0);
@@ -187,7 +187,7 @@ async function main() {
     : `单选 ${acSingle}（A ${singleCounts[0]} / B ${singleCounts[1]} / C ${singleCounts[2]} / D ${singleCounts[3]}）`;
   const report = [
     `自控 ${acTotal} = 判断 ${acJudge}（对 ${judgeAnswers.T ?? 0} / 错 ${judgeAnswers.F ?? 0}）+ ${singleLine}+ 多选 ${acMultiple}`,
-    `英语 ${enTotal} = 完型 ${enPassageByType.cloze ?? 0} 篇×10 + 阅读判断 ${enPassageByType.reading_judge ?? 0} 篇×5 + 阅读选择 ${enPassageByType.reading_choice ?? 0} 篇×5`,
+    `英语 ${enTotal} = 完型 ${enPassageByType.cloze ?? 0} 篇×10 + 阅读判断 ${enPassageByType.reading_judge ?? 0} 篇×5 + 阅读选择 ${enPassageByType.reading_choice ?? 0} 篇×5 + 语法 ${enByType.grammar} + 翻译 ${enByType.translation} + 找不同类别 ${enByType.category}`,
     `待补充 ${pendingTotal} = 语法 ${pendingByGroup['语法'] ?? 0} + 翻译 ${pendingByGroup['句子翻译选择'] ?? 0} + 找不同类别 ${pendingByGroup['找出不同类别的词语'] ?? 0}`,
   ];
 

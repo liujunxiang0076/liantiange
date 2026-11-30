@@ -1,6 +1,6 @@
 # 练题阁（liantiange）
 
-个人自用刷题网站 V1：把「自动控制原理 283 题 + 大学英语（4）140 题」变成能在手机浏览器上
+个人自用刷题网站 V1：把「自动控制原理 283 题 + 大学英语（4）276 题」变成能在手机浏览器上
 **练 → 判 → 懂 → 复盘 → 再练 → 模拟考** 的闭环。
 
 单进程本地全栈：**Astro 5 SSR + React 18 islands + Hono 4 + better-sqlite3（SQLite 单文件）**。
@@ -74,7 +74,7 @@ node scripts/create-user.mjs --help    # 其实没有 --help，参数就这两�
 migrations/001_init.sql     12 张表 + 索引 + subjects 种子（D1 兼容语法）
 data/source/*.docx          题库原件（只读）
 data/banks/*.json           题库真源（脚本生成，提交 Git）
-data/pending/*.json         英语缺答案 140 题清单（不进练习/统计）
+data/pending/*.json         英语待确认答案 4 题清单（不进练习/统计）
 scripts/                    migrate / parse / verify / import / create-user
 src/shared/                 前后端共用类型与常量（无 IO）
 src/server/                 Hono app、中间件、db 访问层、lib（判分/组卷/会话/密码）
@@ -98,7 +98,7 @@ tests/                      grading / parsers / api.smoke
 | `/wrong` | `WrongBoard` island | 错题/收藏双 tab + chip 筛选 + 销号规则常驻 |
 | `/exam` | `ExamApp` island | 组卷→计时→答题卡→交卷确认；超时自动交卷；草稿本地保存 |
 | `/me` | SSR 账号行 + 3 个 island | 统计、近 14 天柱状图、改密码（其他设备失效） |
-| `/admin/banks` | **纯 SSR 零 JS** | 对账 6 行 + 待补充 140 题 + 导入记录，只读 |
+| `/admin/banks` | **纯 SSR 零 JS** | 对账 9 行 + 待补充 4 题 + 导入记录，只读 |
 
 题库真源是 JSON：**改题 = 改 JSON → `pnpm import:banks` → 打开 `/admin/banks` 对账**。
 没有在线题库编辑器（PRD X7）。
@@ -138,8 +138,8 @@ tests/                      grading / parsers / api.smoke
 | 科目 | 题型 | 题数 |
 |---|---|---|
 | 自动控制原理 | 判断 139（对 64 / 错 75）+ 单选 100（A/B/C/D 各 25）+ 多选 44 | **283** |
-| 大学英语（4） | 完型 7 篇×10 + 阅读判断 7 篇×5 + 阅读选择 7 篇×5 | **140** |
-| 合计 | | **423** |
-| 待补充（缺答案，不导入） | 语法 75 + 翻译 60 + 找不同类别 5 | 140 |
+| 大学英语（4） | 完型 7 篇×10 + 阅读判断 7 篇×5 + 阅读选择 7 篇×5 + 语法 75 + 翻译 60 + 找不同类别 1 | **276** |
+| 合计 | | **559** |
+| 待补充（缺答案，不导入） | 找不同类别第 2–5 题 | 4 |
 
 `pnpm verify:banks` 的输出就是这三行对账结论；任何一篇答案字母数 ≠ 小题数都会整篇失败并报错。

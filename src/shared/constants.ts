@@ -20,6 +20,9 @@ export const QUESTION_TYPES: readonly QuestionType[] = [
   'cloze',
   'reading_judge',
   'reading_choice',
+  'grammar',
+  'translation',
+  'category',
 ];
 
 export interface TypeMeta {
@@ -34,6 +37,9 @@ export const TYPE_META: Record<QuestionType, TypeMeta> = {
   judge: { label: '判断', hasOptions: false, isPassage: false },
   single: { label: '单选', hasOptions: true, isPassage: false },
   multiple: { label: '多选', hasOptions: true, isPassage: false },
+  grammar: { label: '语法', hasOptions: true, isPassage: false },
+  translation: { label: '句子翻译', hasOptions: true, isPassage: false },
+  category: { label: '找出不同类别的词语', hasOptions: true, isPassage: false },
   cloze: { label: '完型填空', hasOptions: true, isPassage: true },
   reading_judge: { label: '阅读判断', hasOptions: false, isPassage: true },
   reading_choice: { label: '阅读选择', hasOptions: true, isPassage: true },
@@ -112,21 +118,22 @@ export const BANK_EXPECTATION: readonly BankExpectation[] = [
     answerDistribution: { A: 25, B: 25, C: 25, D: 25 },
   },
   { subjectId: 'autocontrol', type: 'multiple', expected: 44 },
+  { subjectId: 'english4', type: 'grammar', expected: 75 },
+  { subjectId: 'english4', type: 'translation', expected: 60 },
+  { subjectId: 'english4', type: 'category', expected: 1 },
   { subjectId: 'english4', type: 'cloze', expected: 70, passageCount: 7 },
   { subjectId: 'english4', type: 'reading_judge', expected: 35, passageCount: 7 },
   { subjectId: 'english4', type: 'reading_choice', expected: 35, passageCount: 7 },
 ];
 
-export const EXPECTED_TOTAL = 423;
+export const EXPECTED_TOTAL = BANK_EXPECTATION.reduce((sum, row) => sum + row.expected, 0);
 
 /** 待补充题库（缺答案，V1 不导入） */
 export const PENDING_BANK_FILE = '大学英语（4）期末复习指导（-4-.docx）';
 export const PENDING_BANK_GROUPS = [
-  { group: '语法', count: 75, reason: '原文件无答案' },
-  { group: '句子翻译选择', count: 60, reason: '原文件无答案' },
-  { group: '找出不同类别的词语', count: 5, reason: '原文件无答案' },
+  { group: '找出不同类别的词语', count: 4, reason: '原件未标明唯一答案' },
 ] as const;
-export const PENDING_TOTAL = 140;
+export const PENDING_TOTAL = PENDING_BANK_GROUPS.reduce((sum, group) => sum + group.count, 0);
 
 // ---------- 模拟考卷面（PRD 8.1，可一处改全站生效） ----------
 export interface ExamPresetSection extends ExamSection {

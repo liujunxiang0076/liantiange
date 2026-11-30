@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * 大学英语（4）docx → data/banks/english4.json（有答案的 140 题）
- *                    + data/pending/english4-no-answer.json（缺答案的 140 题清单）
+ * 大学英语（4）docx → data/banks/english4.json（篇章题及具有唯一答案标记的散题）
+ *                    + data/pending/english4-no-answer.json（待确认清单）
  *
  * 硬规则（ARCHITECTURE R2 / 附录解析规则契约）：
  *   1) 第一道小题行之前的全部段落 = 篇章正文；选项只归属最近一条小题行。
@@ -418,69 +418,69 @@ function toOptions(words) {
   return words.map((text, index) => ({ key: String.fromCharCode(65 + index), text }));
 }
 
-function parseCategory(paragraphs) {
-  const items = [];
-  for (const text of paragraphs) {
-    const value = normalizeText(text).trim();
-    if (!value) continue;
-    if (/^示例/.test(value)) continue;
-    if (/^[（(]/.test(value)) continue;
-    if (/^[A-E](\s+[A-E])+\s*$/.test(value)) continue; // 示例的 A B C D 标号行
-    const words = splitWords(value.replace(/^\d{1,2}\s+/, ''));
-    if (words.length < 2) continue;
-    items.push({ stem: collapseSpaces(words.join('  ')), options: toOptions(words) });
-  }
-  return items;
-}
-
-function parseGrammar(paragraphs) {
-  const items = [];
-  let current = null;
-  for (const text of paragraphs) {
-    const value = normalizeText(text).trim();
-    if (!value) continue;
-    if (/^Grammar\s*:/i.test(value)) continue;
-    const tokens = /^\s*A(?=[\s.．])/.test(value) ? splitOptionTokens(value) : [];
-    if (tokens.length >= 2 && current) {
-      current.options = tokens;
-      continue;
-    }
-    current = { stem: collapseSpaces(value), options: [] };
-    items.push(current);
-  }
-  return items;
-}
-
-/**
- * 翻译题的选项行是中文，题干是英文句子；
- * 且个别选项写成 `B请记住……`（字母后没有空格），因此用「含中文」来判定选项行，
- * 避免把以 A 开头的英文题干误判成选项。
- */
-function matchTranslationOption(value) {
-  const match = /^([A-E])[\s.．]?(.+)$/.exec(value);
-  if (!match) return null;
-  const rest = (match[2] ?? '').trim();
-  if (!rest) return null;
-  if (!/[\u4e00-\u9fff]/.test(rest)) return null;
-  return { key: match[1], text: collapseSpaces(rest) };
-}
-
-function parseTranslation(paragraphs) {
-  const items = [];
-  let current = null;
-  for (const text of paragraphs) {
-    const value = normalizeText(text).trim();
-    if (!value) continue;
-    if (/^Choose the best translation/i.test(value)) continue;
-    const option = matchTranslationOption(value);
-    if (option && current && current.options.length < 3) {
-      if (!current.options.some((o) => o.key === option.key)) {
-        current.options.push(option);
-        continue;
+/** Keep styled character offsets aligned with the original text (including tabs). */
+function markedChoices(block, choices, property, value) {
+  const marked = new Set();
+  let offset = 0;
+  for (const run of block.runs) {
+    if (run[property] === value) {
+      for (const { key, start, end } of choices) {
+        if (run.text.slice(Math.max(0, start - offset), Math.max(0, end - offset)).trim()) marked.add(key);
       }
     }
-    current = { stem: collapseSpaces(value), options: [] };
-    items.push(current);
+    offset += run.text.length;
+  }
+  return [...marked];
+}
+
+function grammarItems(blocks) {
+  const lines = blocks.filter(b => !/^Grammar\s*:/i.test(b.text));
+  const items = [];
+  for (let i = 0; i < lines.length; i += 2) {
+    const stem = collapseSpaces(lines[i].runs.map(r => r.underline === 'SINGLE' && !r.text.trim() ? '________' : r.text).join(''));
+    const block = lines[i + 1];
+    const text = block.runs.map(r => r.text).join('');
+    const labels = [];
+    for (const match of text.matchAll(/(?<!\S)([ABC])(?=[\s.．])/g)) {
+      if (match[1] === 'ABC'[labels.length]) labels.push(match);
+    }
+    if (labels.map(m => m[1]).join('') !== 'ABC') throw Error(`语法第 ${i/2+1} 题选项不完整：${text}`);
+    const choices = labels.map((m,j) => ({ key: m[1], start: m.index, end: labels[j+1]?.index ?? text.length }));
+    const options = choices.map(({key,start,end}) => ({key, text: collapseSpaces(text.slice(start+1,end))}));
+    items.push({stem, options, answer: markedChoices(block, choices, 'color','FF0000')});
+  }
+  return items;
+}
+
+function translationItems(blocks) {
+  const lines = blocks.filter(b => !/^Choose the best translation/i.test(b.text));
+  const items = [];
+  for (let i=0; i<lines.length; i+=4) {
+    const options = [], answer = [];
+    for (const block of lines.slice(i+1,i+4)) {
+      const match = /^([ABC])\s*(.+)$/u.exec(block.text);
+      if (!match) throw Error(`翻译选项格式错误：${block.text}`);
+      options.push({key:match[1], text:collapseSpaces(match[2])});
+      if (block.runs.some(r => r.highlight === 'YELLOW' && r.text.trim())) answer.push(match[1]);
+    }
+    if (options.map(o=>o.key).join('') !== 'ABC') throw Error(`翻译第 ${i/4+1} 题选项不完整`);
+    items.push({stem:lines[i].text, options, answer});
+  }
+  return items;
+}
+
+function categoryItems(blocks) {
+  const items = [];
+  for (const block of blocks) {
+    if (/^示例|^[（(]/.test(block.text)) continue;
+    const words = splitWords(block.text.replace(/^\d+\s+/, ''));
+    if (words.join('') === 'ABCD') {
+      if (block.redText.trim() !== items.at(-1)?.answer[0]) throw Error('示例选项与字母标记冲突');
+      continue;
+    }
+    if (words.length !== 4) throw Error(`分类题词数错误：${block.text}`);
+    const options = toOptions(words);
+    items.push({stem:'找出不同类别的词语', options, answer:options.filter(o => o.text === block.redText.trim()).map(o=>o.key)});
   }
   return items;
 }
@@ -489,7 +489,7 @@ function parseTranslation(paragraphs) {
 function sectionRanges(paragraphs) {
   const found = [];
   paragraphs.forEach((text, index) => {
-    const value = normalizeText(text).trim();
+    const value = normalizeText(text.text).trim();
     for (const marker of MARKERS) {
       if (marker.re.test(value)) {
         found.push({ key: marker.key, index });
@@ -507,7 +507,7 @@ function sectionRanges(paragraphs) {
 
 async function main() {
   const blocks = await readDocxBlocks(SRC);
-  const paragraphs = blocks.filter((b) => b.kind === 'p').map((b) => b.text);
+  const paragraphs = blocks.filter((b) => b.kind === 'p');
   const ranges = sectionRanges(paragraphs);
 
   for (const key of ['cloze', 'reading_judge', 'reading_choice', 'grammar', 'translation', 'category']) {
@@ -517,9 +517,9 @@ async function main() {
     }
   }
 
-  const cloze = parseCloze(ranges.get('cloze'));
-  const judge = parseReadingJudge(ranges.get('reading_judge'));
-  const choice = parseReadingChoice(ranges.get('reading_choice'));
+  const cloze = parseCloze(ranges.get('cloze').map(b => b.text));
+  const judge = parseReadingJudge(ranges.get('reading_judge').map(b => b.text));
+  const choice = parseReadingChoice(ranges.get('reading_choice').map(b => b.text));
 
   const passages = [...cloze.passages, ...judge.passages, ...choice.passages];
   // 篇章 sort_order 连续（完型 1-7 → 判断 8-14 → 选择 15-21）
@@ -549,32 +549,27 @@ async function main() {
   if (counts.reading_choice !== 35) errors.push(`阅读选择题量期望 35，实际 ${counts.reading_choice}`);
   if (counts.total !== 140) errors.push(`英语合计期望 140，实际 ${counts.total}`);
 
-  const pendingGroups = [
-    {
-      group: '找出不同类别的词语',
-      count: 0,
-      reason: '原文件无答案',
-      items: parseCategory(ranges.get('category')),
-    },
-    { group: '语法', count: 0, reason: '原文件无答案', items: parseGrammar(ranges.get('grammar')) },
-    {
-      group: '句子翻译选择',
-      count: 0,
-      reason: '原文件无答案',
-      items: parseTranslation(ranges.get('translation')),
-    },
-  ].map((entry) => ({ ...entry, count: entry.items.length }));
-
-  const pendingTotal = pendingGroups.reduce((sum, group) => sum + group.count, 0);
-  const expectedPending = { 找出不同类别的词语: 5, 语法: 75, 句子翻译选择: 60 };
-  for (const group of pendingGroups) {
-    const expected = expectedPending[group.group];
-    if (group.count !== expected) {
-      errors.push(`待补充「${group.group}」期望 ${expected} 项，实际 ${group.count}`);
-    }
+  const pendingGroups = [];
+  for (const [type, group, items] of [
+    ['grammar', '语法', grammarItems(ranges.get('grammar'))],
+    ['translation', '句子翻译选择', translationItems(ranges.get('translation'))],
+    ['category', '找出不同类别的词语', categoryItems(ranges.get('category'))],
+  ]) {
+    const unresolved = [];
+    let confirmed = 0;
+    items.forEach(({stem, options, answer}, i) => {
+      if (answer.length !== 1) {
+        unresolved.push({sourceNumber:i+1, stem, options});
+        return;
+      }
+      questions.push({id:`en-${type}-${String(i+1).padStart(3,'0')}`, type, subjectId:'english4', passageId:null, stem, options, answer, explanation:null, source:SOURCE_FILE, sortOrder:284+questions.length});
+      confirmed++;
+    });
+    counts[type] = confirmed;
+    if (unresolved.length) pendingGroups.push({group, count:unresolved.length, reason:'原件未标明唯一答案', items:unresolved});
   }
-  if (pendingTotal !== 140) errors.push(`待补充合计期望 140，实际 ${pendingTotal}`);
-
+  counts.total = questions.length;
+  const pendingTotal = pendingGroups.reduce((n,g) => n+g.count,0);
   if (errors.length > 0) {
     console.error(`\n[parse-english4] 失败，共 ${errors.length} 个问题：`);
     for (const message of errors) console.error(`  ✗ ${message}`);
@@ -598,7 +593,7 @@ async function main() {
   await writeJsonFile(OUT_PENDING, {
     subjectId: 'english4',
     source: ANSWER_SOURCE_NAME,
-    note: '原文件无答案，V1 不导入、不进练习、不进统计；仅在 /admin/banks 作为「待补充」清单展示',
+    note: '原件未标明唯一答案，仅在待补充清单展示。',
     counts: { total: pendingTotal },
     groups: pendingGroups,
   });

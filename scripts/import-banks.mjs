@@ -70,6 +70,13 @@ async function importSubject({ subjectId, file }) {
   let keptBecauseAttempted = 0;
 
   tx(() => {
+    if (process.argv.includes('--incremental')) {
+      const oldQuestions = new Set(questionsDb.listAllIds(subjectId));
+      const oldPassages = new Set(passagesDb.listAllIds(subjectId));
+      passagesDb.upsertMany(passages.filter(p => !oldPassages.has(p.id)));
+      questionsDb.upsertMany(questions.filter(q => !oldQuestions.has(q.id)), createdAt);
+      return;
+    }
     passagesDb.upsertMany(passages);
     questionsDb.upsertMany(questions, createdAt);
 
