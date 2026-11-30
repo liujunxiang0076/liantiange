@@ -1,0 +1,36 @@
+---
+/**
+ * 结果页（PRD 5.4）：?group=<id> 或 ?exam=<id>，只读汇总。
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import ResultView from '../islands/ResultView.tsx';
+import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
+
+const user = getPageUser(Astro.request);
+if (!user) {
+  return Astro.redirect(loginUrlFor(Astro.url));
+}
+
+const groupId = Astro.url.searchParams.get('group');
+const examId = Astro.url.searchParams.get('exam');
+const kind = examId ? 'exam' : 'group';
+const id = examId ?? groupId ?? '';
+---
+
+<AppLayout title="练习结果 · 练题阁">
+  {
+    id ? (
+      <ResultView client:load kind={kind} id={id} />
+    ) : (
+      <div class="flex flex-col items-center gap-4 py-16">
+        <p class="text-aux text-ink-2">未找到该次练习记录</p>
+        <a
+          href="/"
+          class="flex h-[48px] min-w-[160px] items-center justify-center rounded-control bg-brand text-body font-medium text-white active:bg-brand-press"
+        >
+          返回首页
+        </a>
+      </div>
+    )
+  }
+</AppLayout>
