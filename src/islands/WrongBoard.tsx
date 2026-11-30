@@ -171,9 +171,10 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
                 options={TYPE_OPTIONS}
                 value={type}
                 onChange={setType}
+                bleed={false}
               />
               <div
-                className="pointer-events-none absolute inset-y-0 right-0 w-[24px] bg-gradient-to-l from-white to-transparent"
+                className="pointer-events-none absolute inset-y-0 right-0 w-[56px] bg-gradient-to-l from-white via-white to-transparent"
                 aria-hidden="true"
               />
             </div>
