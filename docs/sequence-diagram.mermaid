@@ -1,0 +1,142 @@
+%% 练题阁 V1 · 核心时序图（4 条）
+%% 源文档：docs/ARCHITECTURE.md 第 5 章
+
+%% ---------- 5.1 登录 ----------
+sequenceDiagram
+    autonumber
+    participant B as 浏览器
+    participant A as Astro页面与API入口
+    participant H as Hono routes/auth
+    participant P as lib/password
+    participant D as SQLite数据库
+
+    B->>A: GET /login
+    A->>D: 读 cookie → sessions.getValid()
+    alt 已登录
+        A-->>B: 302 /
+    else 未登录
+        A-->>B: 200 HTML + LoginForm island(client:load)
+        B->>A: POST /api/auth/login {email, password}
+        A->>H: app.fetch(request)
+        H->>D: login-attempts.countRecentFailures(ip)
+        alt 近 15 分钟失败 >= 5
+            H-->>B: 429 RATE_LIMITED
+        else
+            H->>D: users.findByEmail(email)
+            H->>P: verify(password, password_hash)
+            Note over P: PBKDF2-SHA256(100k) + timingSafeEqual<br/>邮箱不存在也执行一次，防时序泄露
+            alt 校验失败
+                H->>D: login-attempts.record(ip,false)
+                H-->>B: 401 UNAUTHORIZED「邮箱或密码不正确」
+            else 成功
+                H->>H: token = randomBytes(32).hex
+                H->>D: sessions.create(sha256(token+SECRET), now+7d)
+                H->>D: users.touchLogin(now)
+                H-->>B: 200 {data:{user}} + Set-Cookie lt_session
+                B->>B: location = next || '/'
+            end
+        end
+    end
+
+%% ---------- 5.2 练习判分（含错题 upsert 与连对销号） ----------
+sequenceDiagram
+    autonumber
+    participant PA as PracticeApp(island)
+    participant API as Hono routes/practice
+    participant AT as Hono routes/attempts
+    participant G as lib/grading
+    participant D as db
+
+    PA->>API: POST /api/practice/groups {subjectId,type,mode,limit}
+    API->>D: questions.pickSequential/Random/Special → ids[]
+    API->>D: practice_groups.create(id, ids, total, origin)
+    API-->>PA: 201 {group, passages[], questions[]}（无 answer）
+    PA->>PA: state=answering, cursor=group.cursor
+
+    loop 每题
+        PA->>AT: POST /api/attempts {questionId, answer[], groupId}
+        AT->>D: questions.getWithAnswer(questionId)
+        AT->>G: grade({type,answer}, userAnswer)
+        G-->>AT: correct
+        AT->>D: begin tx
+        AT->>D: attempts.insert(..., mode)
+        alt correct = false
+            AT->>D: wrong_book.upsertWrong：wrong_count+1,<br/>consecutive_correct=0, mastered_at=NULL, last_wrong_at=now
+        else correct = true 且 group.origin='wrong'
+            AT->>D: wrong_book.markCorrect：consecutive_correct+1；=2 则 mastered_at=now
+        else correct = true 且普通练习
+            AT->>D: 不改动 wrong_book
+        end
+        AT->>D: practice_groups.touchCursor(cursor+1, answered+1, correct+Δ)
+        AT->>D: commit
+        AT-->>PA: 200 {correct, answer, explanation, source, wrongBook, group}
+        PA->>PA: state=judged（锁题 + 展开解析区，A3/A4）
+        PA->>PA: 下一题 → cursor==total 时 finish → /result?group=
+    end
+
+%% ---------- 5.3 考试交卷 ----------
+sequenceDiagram
+    autonumber
+    participant EA as ExamApp(island)
+    participant E as Hono routes/exams
+    participant P as lib/papers
+    participant G as lib/grading
+    participant D as db
+
+    EA->>E: POST /api/exams {subjectId, durationMin}
+    E->>D: exams.findActive(user) → 有则 409
+    E->>P: buildPaper(subjectId)
+    P->>D: questions.pickByType / passages.pickWhole
+    E->>D: exams.create(paper, question_ids, started_at=now, expires_at=now+duration)
+    E-->>EA: 201 {exam, structure, passages, questions}（无 answer）
+
+    Note over EA: 倒计时以 expires_at 为准，前端仅展示<br/>考试中不判分、不显示答案与解析
+
+    EA->>E: POST /api/exams/:id/submit {answers{}}
+    E->>D: exams.get(id)
+    alt submitted_at 已存在
+        E-->>EA: 200 首次结果（幂等，不重复写 attempts）
+    else now >= expires_at
+        E->>E: 按 expires_at 时刻内容判分，auto_submitted=1
+    else 正常
+        E->>E: 按 answers 判分
+    end
+    E->>D: begin tx
+    loop 卷面每题
+        E->>G: grade(question, answers[qid] ?? [])
+        E->>D: attempts.insert(mode='exam', exam_id, user_answer, is_correct)
+        alt 答错
+            E->>D: wrong_book.upsertWrong
+        end
+    end
+    E->>D: exams.submit(score, passed, submitted_at, answers)
+    E->>D: commit
+    E-->>EA: 200 {score,total,passed,correct,wrongCount,unanswered,usedSec,autoSubmitted}
+    EA->>EA: location = /result?exam=e_xxx
+
+%% ---------- 5.4 断点续练恢复 ----------
+sequenceDiagram
+    autonumber
+    participant B as 浏览器
+    participant HD as HomeDashboard(island)
+    participant API as Hono routes/practice
+    participant D as db
+
+    B->>HD: 首屏渲染（client:load）
+    HD->>API: GET /api/practice/resume
+    API->>D: practice_groups.latestUnfinished(user_id)
+    alt 有未完成组
+        API-->>HD: {group:{id:g_7f3a, cursor:7, total:20}}
+        HD->>B: 顶部细条「继续练习 · 第 8/20 题」+ 箭头
+        B->>B: 点击 → /practice?resume=1
+    else 无
+        API-->>HD: {group:null}
+        HD->>B: 隐藏「继续上次练习」，按钮文案「开始练习」
+    end
+
+    B->>API: GET /api/practice/groups/g_7f3a
+    API->>D: group + questions(ids) + answeredQuestionIds
+    API-->>B: {group, passages, questions, answeredQuestionIds}
+    B->>B: 合并 localStorage['lt:progress:g_7f3a']（未提交选项/标记）<br/>已提交以服务端 answeredQuestionIds 为准
+    B->>B: cursor=group.cursor → 渲染第 cursor+1 题
+    Note over B: group.finished_at 非空 → 直接跳 /result?group=g_7f3a

@@ -1,0 +1,6 @@
+# pnpm 11 设置（`pnpm` 字段已不再从 package.json 读取）
+# 允许执行安装脚本的依赖：better-sqlite3（原生模块）、esbuild（二进制校验）、sharp（Astro 图像）
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true
+  sharp: true

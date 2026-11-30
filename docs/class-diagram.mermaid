@@ -1,0 +1,220 @@
+classDiagram
+    direction LR
+
+    class Subject {
+      +string id
+      +string name
+      +string slug
+      +number sortOrder
+    }
+    class Passage {
+      +string id
+      +string subjectId
+      +PassageType type
+      +string title
+      +string content
+      +string sourceNote
+      +number sortOrder
+    }
+    class Question {
+      +string id
+      +string subjectId
+      +string passageId
+      +QuestionType type
+      +string stem
+      +Option[] options
+      +string[] answer
+      +string explanation
+      +string source
+      +number sortOrder
+      +getWithAnswer(id)$ Question
+      +toDTO(row)$ QuestionDTO
+    }
+    class QuestionDTO {
+      +string id
+      +QuestionType type
+      +string stem
+      +Option[] options
+      +string passageId
+      +number index
+    }
+    class Option {
+      +string key
+      +string text
+    }
+    class User {
+      +string id
+      +string email
+      +string passwordHash
+      +string createdAt
+      +string lastLoginAt
+    }
+    class Session {
+      +string id
+      +string userId
+      +string expiresAt
+      +string userAgent
+    }
+    class LoginAttempt {
+      +number id
+      +string ip
+      +boolean succeeded
+      +string createdAt
+    }
+    class PracticeGroup {
+      +string id
+      +string userId
+      +string subjectId
+      +QuestionType type
+      +PracticeMode mode
+      +AttemptMode origin
+      +string[] questionIds
+      +number total
+      +number cursor
+      +number answered
+      +number correct
+      +string finishedAt
+    }
+    class Attempt {
+      +string id
+      +string userId
+      +string questionId
+      +string groupId
+      +string examId
+      +string[] userAnswer
+      +boolean isCorrect
+      +AttemptMode mode
+      +string createdAt
+    }
+    class WrongBookEntry {
+      +string userId
+      +string questionId
+      +number wrongCount
+      +number consecutiveCorrect
+      +string lastWrongAt
+      +string masteredAt
+    }
+    class Favorite {
+      +string userId
+      +string questionId
+      +string createdAt
+    }
+    class Exam {
+      +string id
+      +string userId
+      +string subjectId
+      +ExamSection[] sections
+      +string[] questionIds
+      +map answers
+      +number score
+      +number total
+      +number passLine
+      +number durationSec
+      +string startedAt
+      +string expiresAt
+      +string submittedAt
+      +boolean autoSubmitted
+    }
+    class ExamSection {
+      +QuestionType type
+      +string label
+      +number count
+      +number points
+      +number subtotal
+    }
+    class ImportLog {
+      +string id
+      +string file
+      +number questionCount
+      +string status
+      +string createdAt
+    }
+
+    class AuthService {
+      +login(email, password) Session
+      +verifySession(token) User
+      +touch(token) void
+      +logout(token) void
+      +changePassword(userId, old, next) number
+    }
+    class PasswordLib {
+      +hash(plain) string
+      +verify(plain, stored) boolean
+    }
+    class GradingLib {
+      +grade(q, userAnswer) boolean
+      +normalizeAnswer(raw, type) string[]
+    }
+    class PaperLib {
+      +buildPaper(subjectId) Paper
+    }
+    class QuestionRepo {
+      +pickSequential(filter) string[]
+      +pickRandom(filter, excludeRecent) string[]
+      +pickWholePassage(passageId) string[]
+      +fetchDTOs(ids) QuestionDTO[]
+      +passagesByIds(ids) PassageDTO[]
+      +countByType(subjectId) TypeCount[]
+    }
+    class PracticeRepo {
+      +create(group) PracticeGroup
+      +get(id, userId) PracticeGroup
+      +touchCursor(id, cursor, answered, correct) void
+      +finish(id) void
+      +latestUnfinished(userId) PracticeGroup
+    }
+    class AttemptService {
+      +submit(userId, questionId, answer, groupId) AttemptResult
+    }
+    class WrongBookRepo {
+      +upsertWrong(userId, questionId, at) WrongBookEntry
+      +markCorrect(userId, questionId, at) WrongBookEntry
+      +master(userId, questionId, at) void
+      +list(filter) WrongItem[]
+      +summary(userId) WrongSummary
+    }
+    class ExamService {
+      +create(userId, subjectId, durationMin) Exam
+      +active(userId) Exam
+      +submit(userId, examId, answers) ExamResult
+    }
+    class StatsRepo {
+      +perSubject(userId) SubjectStats[]
+      +today(userId, tzOffset) Today
+      +daily(userId, days, tzOffset) DailyPoint[]
+    }
+    class BankAuditRepo {
+      +auditCounts() AuditRow[]
+      +importLogs(limit) ImportLog[]
+    }
+
+    Subject "1" --> "*" Passage : 拥有
+    Subject "1" --> "*" Question : 拥有
+    Passage "1" --> "0..*" Question : 承载（完型10空/阅读5题）
+    Question "1" --> "0..6" Option : options JSON
+    Question ..> QuestionDTO : 白名单投影（去掉 answer）
+    User "1" --> "*" Session : 登录态
+    User "1" --> "*" PracticeGroup : 拥有
+    PracticeGroup "1" --> "*" Attempt : 记录
+    Question "1" --> "*" Attempt : 被作答
+    Question "1" --> "0..1" WrongBookEntry : 错题状态
+    Question "1" --> "0..1" Favorite : 收藏
+    User "1" --> "*" Exam : 拥有
+    Exam "1" --> "*" ExamSection : 卷面结构
+    Exam "1" --> "*" Attempt : exam_id 回填
+    LoginAttempt ..> User : 限流参考
+    ImportLog ..> Subject : 导入记录
+
+    AuthService ..> PasswordLib
+    AuthService ..> Session
+    QuestionRepo ..> Question
+    PracticeRepo ..> PracticeGroup
+    AttemptService ..> GradingLib
+    AttemptService ..> Attempt
+    AttemptService ..> WrongBookRepo
+    AttemptService ..> PracticeRepo
+    ExamService ..> PaperLib
+    ExamService ..> GradingLib
+    ExamService ..> Exam
+    StatsRepo ..> Attempt
+    BankAuditRepo ..> ImportLog

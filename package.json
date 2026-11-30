@@ -1,0 +1,49 @@
+{
+  "name": "liantiange",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "练题阁 · 个人刷题网站（Astro SSR + Hono + SQLite 单进程本地全栈）",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "node ./dist/server/entry.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "parse:banks": "node scripts/parse-autocontrol.mjs && node scripts/parse-english4.mjs",
+    "verify:banks": "node scripts/verify-banks.mjs",
+    "import:banks": "node scripts/import-banks.mjs",
+    "create-user": "node scripts/create-user.mjs",
+    "reset-password": "node scripts/reset-password.mjs",
+    "setup": "pnpm migrate && pnpm parse:banks && pnpm verify:banks && pnpm import:banks",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.1.0",
+    "@astrojs/react": "^4.1.0",
+    "astro": "^5.2.0",
+    "better-sqlite3": "^12.0.0",
+    "hono": "^4.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.7.0",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "fast-xml-parser": "^4.5.0",
+    "jszip": "^3.10.1",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["better-sqlite3", "esbuild", "sharp"]
+  }
+}
