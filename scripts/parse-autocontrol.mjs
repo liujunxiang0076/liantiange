@@ -14,6 +14,7 @@
 import path from 'node:path';
 import { readDocxBlocks } from './lib/docx.mjs';
 import { writeJsonFile, projectRoot } from './lib/io.mjs';
+import { writeManifest } from './lib/manifest.mjs';
 import {
   extractChoiceLetters,
   normalizeJudgeLetter,
@@ -188,7 +189,6 @@ async function main() {
     subjectId: 'autocontrol',
     subjectName: '自动控制原理',
     source: SOURCE_FILE,
-    generatedAt: new Date().toISOString(),
     counts: { ...counters, total },
     answerDistribution: distributions,
     warnings,
@@ -197,9 +197,11 @@ async function main() {
   };
 
   await writeJsonFile(OUT, payload);
+  const manifestFile = await writeManifest();
 
   console.log('[parse-autocontrol] 完成');
   console.log(`  输出：${path.relative(ROOT, OUT)}`);
+  console.log(`  输出：${path.relative(ROOT, manifestFile)}`);
   console.log(`  判断 ${counters.judge}（对 ${distributions.judge.T ?? 0} / 错 ${distributions.judge.F ?? 0}）`);
   console.log(
     `  单选 ${counters.single}（A ${distributions.single.A ?? 0} / B ${distributions.single.B ?? 0} / C ${distributions.single.C ?? 0} / D ${distributions.single.D ?? 0}）`,

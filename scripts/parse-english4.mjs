@@ -14,6 +14,7 @@
 import path from 'node:path';
 import { readDocxBlocks } from './lib/docx.mjs';
 import { writeJsonFile, projectRoot } from './lib/io.mjs';
+import { writeManifest } from './lib/manifest.mjs';
 import {
   collapseSpaces,
   extractKeyLetters,
@@ -588,7 +589,6 @@ async function main() {
     subjectId: 'english4',
     subjectName: '大学英语（4）',
     source: SOURCE_FILE,
-    generatedAt: new Date().toISOString(),
     counts,
     warnings,
     passages,
@@ -599,14 +599,15 @@ async function main() {
     subjectId: 'english4',
     source: ANSWER_SOURCE_NAME,
     note: '原文件无答案，V1 不导入、不进练习、不进统计；仅在 /admin/banks 作为「待补充」清单展示',
-    generatedAt: new Date().toISOString(),
     counts: { total: pendingTotal },
     groups: pendingGroups,
   });
+  const manifestFile = await writeManifest();
 
   console.log('[parse-english4] 完成');
   console.log(`  输出：${path.relative(ROOT, OUT_BANK)}`);
   console.log(`  输出：${path.relative(ROOT, OUT_PENDING)}`);
+  console.log(`  输出：${path.relative(ROOT, manifestFile)}`);
   console.log(
     `  完型 ${cloze.passages.length} 篇 × 10 = ${counts.cloze}；阅读判断 ${judge.passages.length} 篇 × 5 = ${counts.reading_judge}；阅读选择 ${choice.passages.length} 篇 × 5 = ${counts.reading_choice}`,
   );

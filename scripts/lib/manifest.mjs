@@ -34,7 +34,6 @@ export function buildManifest() {
   });
 
   return {
-    generatedAt: new Date().toISOString(),
     expectedTotal: EXPECTED_TOTAL,
     pendingTotal: PENDING_TOTAL,
     subjects,
