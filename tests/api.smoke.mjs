@@ -11,6 +11,16 @@ const BASE = process.env.LT_BASE ?? 'http://localhost:4321';
 const EMAIL = process.env.LT_EMAIL ?? 'admin@liantiange.local';
 const PASSWORD = process.env.LT_PASSWORD ?? 'liantiange2026';
 
+/**
+ * 写库开关。默认关闭：本脚本的「判分」与「组卷交卷」会真实写 attempts / exams /
+ * wrong_book。若直接打默认的 4321（真实开发库），每跑一次就留下 50 条空作答
+ * attempts 和 1 场 0 分考试，污染统计与错题本。
+ * 想跑写路径请指向隔离库，例如：
+ *   DB_PATH=data/qa.db PORT=4399 pnpm dev
+ *   LT_BASE=http://127.0.0.1:4399 LT_ALLOW_MUTATION=1 pnpm test
+ */
+const ALLOW_MUTATION = process.env.LT_ALLOW_MUTATION === '1';
+
 let cookie = '';
 let reachable = false;
 
@@ -78,6 +88,7 @@ test('取题接口物理上不含答案', async (t) => {
 
 test('建组 → 判分 → 错题本 → 结果页', async (t) => {
   if (!reachable) return t.skip('服务未启动');
+  if (!ALLOW_MUTATION) return t.skip('写库用例需 LT_ALLOW_MUTATION=1（防止污染真实库）');
 
   const created = await call('/api/practice/groups', {
     method: 'POST',
@@ -119,6 +130,7 @@ test('建组 → 判分 → 错题本 → 结果页', async (t) => {
 
 test('组卷 → 交卷（幂等）→ 统计', async (t) => {
   if (!reachable) return t.skip('服务未启动');
+  if (!ALLOW_MUTATION) return t.skip('写库用例需 LT_ALLOW_MUTATION=1（防止污染真实库）');
 
   const active = await call('/api/exams/active');
   assert.equal(active.status, 200);

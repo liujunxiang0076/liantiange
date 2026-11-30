@@ -17,7 +17,8 @@
  *   E21 答题卡抽屉：跳题 / 点遮罩关闭 / 打开时背景不滚动
  *   E22 断点续练：练 3 题 → 首页出现「继续上次练习」→ 回到原组原位
  *   E23 考试中：本地草稿刷新仍在 / 倒计时在走 / 交卷确认写明未答题数
- *   E24 错误态：阻断 /api/stats 后首页不阻塞开刷（并记录「—/重试」是否符合 PRD）
+ *   E24 首页与 /api/stats 的关系：阻断该接口不影响首页（SSR 渲染），科目卡仍可开刷
+ *   E25 统计查询真失败时降级：数字「—」+ 提示文案 + 科目卡可用 + 不整页 500（PRD 5.2）
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -110,6 +111,25 @@ page.on('load', () => {
 async function goto(url) {
   await page.goto(url, { waitUntil: 'networkidle' });
   await hideDevToolbar();
+  await waitForHydration();
+}
+
+/**
+ * 等 React island 水合完成再交互。
+ * Astro 渲染的 <astro-island ssr> 在水合完成后会去掉 ssr 属性；
+ * 不等就点按钮，可能命中「原生表单提交」（登录页会变成 GET /login?email=…&password=…）。
+ */
+async function waitForHydration() {
+  await page
+    .waitForFunction(
+      () => {
+        const islands = Array.from(document.querySelectorAll('astro-island'));
+        return islands.length > 0 && islands.every((element) => !element.hasAttribute('ssr'));
+      },
+      null,
+      { timeout: 20000 },
+    )
+    .catch(() => undefined);
 }
 
 // ---------- 工具 ----------
@@ -418,9 +438,9 @@ await check('E23 考试中：刷新后答案仍在、倒计时在走、交卷确
 });
 
 // ============================================================================
-// E24 错误态：阻断 /api/stats 后首页仍可开刷
+// E24 首页与 /api/stats 的关系（SSR 渲染，浏览器端不请求该接口）
 // ============================================================================
-await check('E24 阻断 /api/stats：首页不阻塞开刷（科目卡仍可点开专项抽屉）', async () => {
+await check('E24 阻断 /api/stats 不影响首页（今日进度走 SSR，科目卡仍可开刷）', async () => {
   const statsCalls = [];
   await context.route('**/api/stats**', async (route) => {
     statsCalls.push(route.request().url());
@@ -440,21 +460,56 @@ await check('E24 阻断 /api/stats：首页不阻塞开刷（科目卡仍可点�
   const text = ((await dialog.textContent()) ?? '').replace(/\s+/g, ' ');
   assert(/选择练什么/.test(text), `点科目卡应打开专项抽屉，实际：${text}`);
 
-  // 观察项：PRD 5.2 要求「统计接口失败 → 数字区 — + 重试」
   const bodyText = (await page.textContent('body')) ?? '';
-  const hasRetry = /重试/.test(bodyText);
-  const hasDash = /—/.test(bodyText);
-  if (statsCalls.length === 0) {
-    warn(
-      'E24-warn 首页错误态未走 /api/stats',
-      `首页今日进度由 SSR（index.astro 直接查库）渲染，浏览器端未请求 /api/stats，` +
-        `因此「阻断 /api/stats」不会触发 PRD 5.2 的「—＋重试」错误态（当前 dash=${hasDash} retry=${hasRetry}）。` +
-        `科目卡仍可点（开刷未被阻塞）。`,
-    );
-  } else if (!hasRetry || !hasDash) {
-    warn('E24-warn 错误态文案缺失', `已请求 /api/stats，但首页没有「—」+「重试」（dash=${hasDash} retry=${hasRetry}）`);
-  }
+  assert(!/统计暂时不可用/.test(bodyText), '正常路径不应出现降级文案');
+  assert(statsCalls.length === 0, `首页不应在浏览器端请求 /api/stats（实际 ${statsCalls.length} 次）`);
   await context.unroute('**/api/stats**');
+});
+
+// ============================================================================
+// E25 统计查询真失败时降级：数字「—」+ 提示 + 科目卡照常可用（PRD 5.2）
+//     手法：把隔离库的 wrong_book 临时改名 → 只有 today() 的 wrongPending 查询会抛错
+//          （subjects / resume 走别的表，因此能验证「局部降级」而不是整页 500）
+// ============================================================================
+await check('E25 统计查询失败降级：数字「—」+ 提示文案 + 科目卡可用 + 不整页 500', async () => {
+  const requireProject = createRequire(path.resolve('package.json'));
+  const Database = requireProject('better-sqlite3');
+  const dbFile = process.env.LT_DB ?? 'data/qa.db';
+  const db = new Database(dbFile);
+  db.pragma('busy_timeout = 5000');
+
+  let renamed = false;
+  try {
+    db.exec('ALTER TABLE wrong_book RENAME TO wrong_book_qa_degraded');
+    renamed = true;
+
+    const response = await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+    await hideDevToolbar();
+    assert(response && response.status() === 200, `统计失败时首页仍应返回 200，实际 ${response?.status()}`);
+    await page.waitForTimeout(600);
+
+    const bodyText = ((await page.textContent('body')) ?? '').replace(/\s+/g, ' ');
+    assert(/统计暂时不可用/.test(bodyText), `应出现降级提示文案，实际：${bodyText.slice(0, 200)}`);
+    const dashes = (bodyText.match(/—/g) ?? []).length;
+    assert(dashes >= 3, `今日进度三个数字都应显示「—」，实际出现 ${dashes} 个`);
+
+    // 科目卡照常渲染且可点（局部降级，不是整页白屏）
+    const cardButtons = page.locator('[data-open-sheet]');
+    assert((await cardButtons.count()) >= 2, '统计失败时科目卡仍必须渲染');
+    await cardButtons.first().click();
+    const dialog = page.getByRole('dialog');
+    await dialog.waitFor({ state: 'visible', timeout: 3000 });
+    const dialogText = ((await dialog.textContent()) ?? '').replace(/\s+/g, ' ');
+    assert(/选择练什么/.test(dialogText), '统计失败时也应能打开专项抽屉直接开刷');
+  } finally {
+    if (renamed) db.exec('ALTER TABLE wrong_book_qa_degraded RENAME TO wrong_book');
+    db.close();
+  }
+
+  // 恢复后首页应回到正常数字
+  await goto(`${BASE}/`);
+  const afterText = (await page.textContent('body')) ?? '';
+  assert(!/统计暂时不可用/.test(afterText), '恢复后不应再显示降级文案');
 });
 
 // ---------- 收尾 ----------

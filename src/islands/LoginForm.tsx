@@ -40,8 +40,15 @@ export function LoginForm({ next }: LoginFormProps): JSX.Element {
     [email, password, submitting, next],
   );
 
+  // method/action 是兜底：island 未水合时若走原生提交，密码不会被拼进 URL。
   return (
-    <form onSubmit={onSubmit} className="flex w-full flex-col gap-4" noValidate>
+    <form
+      onSubmit={onSubmit}
+      method="post"
+      action="/login"
+      className="flex w-full flex-col gap-4"
+      noValidate
+    >
       <label className="flex flex-col gap-1">
         <span className="text-tiny text-ink-2">邮箱</span>
         <input

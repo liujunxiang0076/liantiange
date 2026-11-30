@@ -52,6 +52,9 @@ const wrongAnswerFor = (questionId) => {
   return [keys[0] ?? 'A']; // 多选只给一个不相交项 → 必然错
 };
 
+/** 每次运行换一个 IP，避免限流用例在「连跑同一个库」时互相影响 */
+const randomIp = (prefix) => `${prefix}.${Math.floor(Math.random() * 250) + 1}`;
+
 let reachable = false;
 let cookie = '';
 let userId = '';
@@ -127,6 +130,11 @@ const wrongRow = (questionId) => {
   );
 };
 const pendingCount = async () => (await call('/api/wrong?status=pending&limit=1')).payload.data.pendingCount;
+/** 答错一道题后「待复习数」的预期变化：
+ *   不在本 → +1；在本但已掌握 → +1（重新入待复习）；在本且待复习 → 0
+ *  （只判断「行是否存在」会漏掉 mastered_at 非空的情况，脏库重跑会误报） */
+const pendingDeltaForWrong = (masteredAt) => (masteredAt === null || masteredAt === undefined ? 0 : 1);
+
 const activeExam = async () => (await call('/api/exams/active')).payload.data.exam;
 const finishActiveExam = async () => {
   const exam = await activeExam();
@@ -194,7 +202,7 @@ test('QA-13b 公开端点：health 无需登录、login 无需登录', async (t)
   const health = await call('/api/health', { cookie: '' });
   assert.equal(health.status, 200);
   assert.equal(health.payload.data.ok, true);
-  const badLogin = await login('definitely-wrong-password', { ip: '10.90.0.1' });
+  const badLogin = await login('definitely-wrong-password', { ip: randomIp('10.90.0') });
   assert.equal(badLogin.status, 401, 'login 不应因未登录而 401 之外的行为');
 });
 
@@ -357,10 +365,15 @@ test('QA-5 答错：wrong_count+1、consecutive_correct=0、重新进待复习',
   );
 
   const pendingAfter = await pendingCount();
+  const expectedDelta = before === null ? 1 : pendingDeltaForWrong(before.mastered_at);
   assert.equal(
     pendingAfter,
-    pendingBefore + (before ? 0 : 1),
-    before ? '已在错题本里的题再错，待复习数不变' : '首次答错，待复习数 +1',
+    pendingBefore + expectedDelta,
+    before === null
+      ? '首次答错，待复习数 +1'
+      : before.mastered_at === null
+        ? '已在待复习里的题再错，待复习数不变'
+        : '已掌握的题再错，应重新入待复习（+1）',
   );
 });
 
@@ -723,6 +736,7 @@ test('QA-12 未作答的题不得计入错题本（只有答错的才进）', as
   assert.equal(submitted.status, 200);
   assert.equal(submitted.payload.data.unanswered, 39, '未答应为 39');
   assert.equal(submitted.payload.data.correct, 0);
+  assert.equal(submitted.payload.data.wrongCount, 1, 'wrongCount 只算「作答了且答错」的 1 题（不含 39 道未答）');
 
   if (conn) {
     // ① 未作答题的 wrong_count / mastered_at 一律不得被改动
@@ -746,12 +760,219 @@ test('QA-12 未作答的题不得计入错题本（只有答错的才进）', as
   }
 
   const pendingAfter = await pendingCount();
-  const expectedDelta = snapshot.get(target) ? 0 : 1;
+  const targetBeforeRow = snapshot.get(target);
+  const expectedDelta = targetBeforeRow === null ? 1 : pendingDeltaForWrong(targetBeforeRow.masteredAt);
   assert.equal(
     pendingAfter - pendingBefore,
     expectedDelta,
     `待复习数只应因「答错的 1 题」变化（期望 ${expectedDelta}），实际变化 ${pendingAfter - pendingBefore}`,
   );
+});
+
+// ============================================================================
+// 五、第二轮回归：BUG-1 反向场景（确认修复没有「修过头」）
+//     —— 未作答不计入；答错的仍要进；答对的不进；空答案/非法选项的边界要明确
+// ============================================================================
+
+/** 记录一批题在 wrong_book 的当前状态，便于前后对比 */
+function snapshotWrongBook(questionIds) {
+  const out = new Map();
+  for (const questionId of questionIds) {
+    const row = wrongRow(questionId);
+    out.set(questionId, row ? { count: row.wrong_count, masteredAt: row.mastered_at } : null);
+  }
+  return out;
+}
+
+test('QA-R2-1 白卷交卷：待复习 +0、unanswered=40、wrongCount=0、wrong_book 一行都不新增', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  await finishActiveExam();
+  const created = await call('/api/exams', { method: 'POST', body: { subjectId: 'english4' } });
+  const exam = created.payload.data;
+  const ids = exam.questions.map((question) => question.id);
+
+  const before = snapshotWrongBook(ids);
+  const pendingBefore = await pendingCount();
+
+  const submitted = await call(`/api/exams/${exam.exam.id}/submit`, { method: 'POST', body: { answers: {} } });
+  assert.equal(submitted.status, 200);
+  const data = submitted.payload.data;
+  assert.equal(data.correct, 0);
+  assert.equal(data.unanswered, 40, '一题未答：unanswered 必须是 40');
+  assert.equal(data.wrongCount, 0, '一题未答：wrongCount 必须是 0（旧实现会返回 40）');
+
+  const pendingAfter = await pendingCount();
+  assert.equal(pendingAfter, pendingBefore, `白卷交卷后待复习数必须不变（${pendingBefore} → ${pendingAfter}）`);
+
+  const changed = ids.filter((questionId) => {
+    const beforeRow = before.get(questionId);
+    const afterRow = wrongRow(questionId);
+    return (afterRow?.wrong_count ?? 0) !== (beforeRow?.count ?? 0) || afterRow?.mastered_at !== beforeRow?.masteredAt;
+  });
+  assert.deepEqual(changed, [], `白卷交卷改动了 ${changed.length} 道题的错题本状态：${changed.join(', ')}`);
+
+  // 结果页口径：未答 40、错 0、错题列表空
+  const result = await call(`/api/exams/${exam.exam.id}/result`);
+  assert.equal(result.status, 200);
+  assert.equal(result.payload.data.unanswered, 40, '结果页未答题数 = 40');
+  assert.equal(result.payload.data.wrongCount, 0, '结果页 wrongCount = 0');
+  assert.deepEqual(result.payload.data.wrongItems, [], '结果页错题列表必须为空');
+  assert.equal(result.payload.data.score, 0);
+
+  // attempts 仍要落（考场记录不能丢）：40 条、全部 is_correct=0、答案为空
+  const conn = openDb();
+  if (conn) {
+    const rows = conn
+      .prepare('SELECT user_answer, is_correct FROM attempts WHERE exam_id = ?')
+      .all(exam.exam.id);
+    assert.equal(rows.length, 40, '未作答也要落 attempts（考场记录完整）');
+    assert.equal(rows.every((row) => row.user_answer === '[]' && row.is_correct === 0), true);
+  }
+});
+
+test('QA-R2-2 考试中答错：仍然必须进错题本且 wrong_count+1（没修过头）', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  await finishActiveExam();
+  const created = await call('/api/exams', { method: 'POST', body: { subjectId: 'autocontrol' } });
+  const exam = created.payload.data;
+  const targets = exam.questions.slice(0, 2).map((question) => question.id);
+  const before = snapshotWrongBook(targets);
+
+  const answers = Object.fromEntries(targets.map((questionId) => [questionId, wrongAnswerFor(questionId)]));
+  const submitted = await call(`/api/exams/${exam.exam.id}/submit`, { method: 'POST', body: { answers } });
+  assert.equal(submitted.status, 200);
+  assert.equal(submitted.payload.data.correct, 0);
+  assert.equal(submitted.payload.data.wrongCount, 2, '答错 2 题：wrongCount = 2');
+  assert.equal(submitted.payload.data.unanswered, 48);
+
+  for (const questionId of targets) {
+    const beforeRow = before.get(questionId);
+    const afterRow = wrongRow(questionId);
+    assert.ok(afterRow, `${questionId} 答错必须进错题本`);
+    assert.equal(
+      afterRow.wrong_count,
+      (beforeRow?.count ?? 0) + 1,
+      `${questionId} 的 wrong_count 必须 +1（${beforeRow?.count ?? 0} → ${afterRow.wrong_count}）`,
+    );
+    assert.equal(afterRow.consecutive_correct, 0, '答错必须清零连对');
+    assert.equal(afterRow.mastered_at, null, '答错必须回到待复习');
+  }
+});
+
+test('QA-R2-3 考试中答对：不得进错题本', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  await finishActiveExam();
+  const created = await call('/api/exams', { method: 'POST', body: { subjectId: 'autocontrol' } });
+  const exam = created.payload.data;
+  const conn = openDb();
+  assert.ok(conn, '需要直连库挑「还没进过错题本」的题');
+
+  const clean = exam.questions
+    .map((question) => question.id)
+    .filter((questionId) => wrongRow(questionId) === null)
+    .slice(0, 2);
+  assert.equal(clean.length, 2, '前置：卷面上至少要有 2 道尚未进错题本的题');
+
+  const answers = Object.fromEntries(clean.map((questionId) => [questionId, answerOf(questionId)]));
+  const submitted = await call(`/api/exams/${exam.exam.id}/submit`, { method: 'POST', body: { answers } });
+  assert.equal(submitted.status, 200);
+  assert.equal(submitted.payload.data.correct, 2, '答对 2 题');
+  assert.equal(submitted.payload.data.wrongCount, 0, '答对不算错题');
+
+  for (const questionId of clean) {
+    assert.equal(wrongRow(questionId), null, `${questionId} 答对后不得出现在错题本`);
+  }
+});
+
+test('QA-R2-4 练习接口边界：answer=[] 不写错题本；answer=["Z"] 的实际行为记录', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  const conn = openDb();
+  assert.ok(conn);
+  // 动态取一道「还没进错题本」的单选题（写死题号会在脏库重跑时失效）
+  const candidate = conn
+    .prepare(
+      `SELECT q.id AS id FROM questions q
+        WHERE q.type = 'single'
+          AND NOT EXISTS (SELECT 1 FROM wrong_book w WHERE w.question_id = q.id AND w.user_id = ?)
+        ORDER BY q.sort_order LIMIT 1`,
+    )
+    .get(userId);
+  const target = candidate?.id;
+  assert.ok(target, '前置：需要一道还没进错题本的单选题');
+
+  // ① 空答案：判错、落 attempts，但不写错题本
+  const empty = await call('/api/attempts', { method: 'POST', body: { questionId: target, answer: [] } });
+  assert.equal(empty.status, 200);
+  assert.equal(empty.payload.data.correct, false, '空答案仍判错');
+  assert.equal(empty.payload.data.wrongBook, null, '空答案不写错题本 → wrongBook 应为 null');
+  assert.equal(wrongRow(target), null, '空答案不得在 wrong_book 里建行');
+  const emptyAttempt = conn
+    .prepare('SELECT user_answer, is_correct FROM attempts WHERE question_id = ? ORDER BY rowid DESC LIMIT 1')
+    .get(target);
+  assert.equal(emptyAttempt.user_answer, '[]', '空答案仍要落 attempts（is_correct=0）');
+  assert.equal(emptyAttempt.is_correct, 0);
+
+  // ② 非法选项（不在 A–E 范围内）：记录实际行为
+  const illegal = await call('/api/attempts', { method: 'POST', body: { questionId: target, answer: ['Z'] } });
+  const illegalRow = wrongRow(target);
+  console.log(
+    `[QA-R2-4] answer=["Z"] → HTTP ${illegal.status}, correct=${illegal.payload?.data?.correct}, ` +
+      `wrongBook=${JSON.stringify(illegal.payload?.data?.wrongBook)}, 落错题本=${illegalRow !== null}`,
+  );
+  assert.equal(illegal.status, 200, '非法选项当前不报 400（按「非空作答即判错」处理）');
+  assert.equal(illegal.payload.data.correct, false, '非法选项必须判错，不能蒙对');
+  assert.ok(illegalRow, '非法选项属于「真的作答了」，会进错题本（记录在案，供产品决定是否要 400）');
+});
+
+test('QA-R2-5 / OBS-3 口径一致：答错 2 题 + 白卷 38 题 → wrongCount=2 且 wrongItems=2', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  await finishActiveExam();
+  const created = await call('/api/exams', { method: 'POST', body: { subjectId: 'english4' } });
+  const exam = created.payload.data;
+  assert.equal(exam.questions.length, 40);
+
+  const wrongIds = exam.questions.slice(0, 2).map((question) => question.id);
+  const unansweredIds = exam.questions.slice(2).map((question) => question.id);
+  assert.equal(unansweredIds.length, 38);
+
+  const before = snapshotWrongBook([...wrongIds, ...unansweredIds]);
+  const pendingBefore = await pendingCount();
+  const answers = Object.fromEntries(wrongIds.map((questionId) => [questionId, wrongAnswerFor(questionId)]));
+
+  const submitted = await call(`/api/exams/${exam.exam.id}/submit`, { method: 'POST', body: { answers } });
+  assert.equal(submitted.status, 200);
+  const data = submitted.payload.data;
+  assert.equal(data.correct, 0);
+  assert.equal(data.wrongCount, 2, '答错 2 题 → wrongCount=2（未答的 38 题不计）');
+  assert.equal(data.unanswered, 38, '未答 38 题');
+
+  const result = await call(`/api/exams/${exam.exam.id}/result`);
+  assert.equal(result.payload.data.wrongCount, 2, '结果页 wrongCount 与提交响应同口径');
+  assert.equal(result.payload.data.wrongItems.length, 2, 'wrongItems 条数必须等于 wrongCount');
+  assert.equal(result.payload.data.unanswered, 38);
+  assert.deepEqual(
+    result.payload.data.wrongItems.map((item) => item.questionId).sort(),
+    [...wrongIds].sort(),
+    '错题列表必须正好是那 2 道答错的题',
+  );
+
+  const polluted = unansweredIds.filter((questionId) => {
+    const beforeRow = before.get(questionId);
+    const afterRow = wrongRow(questionId);
+    return (afterRow?.wrong_count ?? 0) !== (beforeRow?.count ?? 0);
+  });
+  assert.deepEqual(polluted, [], `38 道未作答题里被改动错题本的有 ${polluted.length} 道：${polluted.join(', ')}`);
+  const expectedDelta = wrongIds.reduce((sum, questionId) => {
+    const snapshotRow = before.get(questionId);
+    return sum + (snapshotRow === null ? 1 : pendingDeltaForWrong(snapshotRow.masteredAt));
+  }, 0);
+  assert.equal(await pendingCount(), pendingBefore + expectedDelta, '待复习增量应只来自那 2 道答错的题');
+
+  // 幂等路径也要同口径（storedResult 是另一段代码）
+  const again = await call(`/api/exams/${exam.exam.id}/submit`, { method: 'POST', body: { answers: {} } });
+  assert.equal(again.status, 200);
+  assert.equal(again.payload.data.wrongCount, 2, '重复交卷（storedResult 路径）wrongCount 仍为 2');
+  assert.equal(again.payload.data.unanswered, 38);
 });
 
 // ============================================================================
@@ -952,4 +1173,10 @@ test('QA-15 改密码：其他 session 立即失效、新密码可登录、旧�
     const conn = openDb();
     if (conn) conn.prepare('DELETE FROM login_attempts WHERE ip = ?').run(ip);
   }
+});
+
+test.after(() => {
+  // 收尾：清掉本套用例产生的登录失败记录，别把隔离库越跑越脏
+  const conn = openDb();
+  if (conn) conn.prepare("DELETE FROM login_attempts WHERE ip LIKE '10.90.%'").run();
 });
