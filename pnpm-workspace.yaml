@@ -1,5 +1,8 @@
 # pnpm 11 设置（`pnpm` 字段已不再从 package.json 读取）
 # 允许执行安装脚本的依赖：better-sqlite3（原生模块）、esbuild（二进制校验）、sharp（Astro 图像）
+# 部署说明：pnpm 9/10 要求 pnpm-workspace.yaml 包含 packages 字段，否则 pnpm install 报错 "packages field missing or empty"（Railway 构建器使用 pnpm 9.15.9）
+packages:
+  - '.'
 allowBuilds:
   better-sqlite3: true
   esbuild: true
