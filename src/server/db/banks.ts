@@ -1,10 +1,28 @@
 /**
- * 题库对账 / 导入记录（GET /api/banks，只读）。
+ * 题库对账 / 导入记录（GET /api/banks 与 /admin/banks 共用，只读）。
  */
-import { db } from './index.ts';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  BANK_EXPECTATION,
+  EXPECTED_TOTAL,
+  PENDING_BANK_FILE,
+  PENDING_BANK_GROUPS,
+  PENDING_TOTAL,
+  SUBJECT_NAMES,
+  TYPE_META,
+} from '../../shared/constants.ts';
+import type {
+  BankAuditRow,
+  BanksData,
+  ImportLogItem,
+  PendingBankItem,
+  QuestionType,
+  SubjectId,
+} from '../../shared/types.ts';
 import { newImportLogId } from '../lib/id.ts';
 import { nowIso } from '../lib/time.ts';
-import type { ImportLogItem, QuestionType, SubjectId } from '../../shared/types.ts';
+import { db } from './index.ts';
 
 export interface TypeCountRow {
   subjectId: SubjectId;
@@ -122,5 +140,74 @@ export function insertImportLog(input: InsertImportLogInput): ImportLogItem {
     status: input.status,
     detail: input.detail,
     createdAt,
+  };
+}
+
+// ---------------------------------------------------------------- 对账数据装配
+interface PendingFilePayload {
+  counts?: { total?: number };
+  groups?: Array<{ group: string; count: number; reason?: string }>;
+}
+
+function readPending(): { file: string; count: number; items: PendingBankItem[] } {
+  const fallback = {
+    file: PENDING_BANK_FILE,
+    count: PENDING_TOTAL,
+    items: PENDING_BANK_GROUPS.map((group) => ({ ...group })),
+  };
+  const file = path.resolve(process.cwd(), 'data', 'pending', 'english4-no-answer.json');
+  if (!fs.existsSync(file)) return fallback;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8')) as PendingFilePayload;
+    const items = (parsed.groups ?? []).map((group) => ({
+      group: group.group,
+      count: group.count,
+      reason: group.reason ?? '原文件无答案',
+    }));
+    if (items.length === 0) return fallback;
+    return {
+      file: fallback.file,
+      count: parsed.counts?.total ?? items.reduce((sum, item) => sum + item.count, 0),
+      items,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+/** /api/banks 与 /admin/banks（纯 SSR）共用同一份对账数据，避免两处逻辑漂移 */
+export function buildBanksData(): BanksData {
+  const importedByKey = new Map(
+    countsByType().map((row) => [`${row.subjectId}/${row.type}`, row.total]),
+  );
+
+  const audit: BankAuditRow[] = BANK_EXPECTATION.map((row) => {
+    const imported = importedByKey.get(`${row.subjectId}/${row.type}`) ?? 0;
+    const isPassage = TYPE_META[row.type].isPassage;
+    return {
+      subjectId: row.subjectId,
+      subjectName: SUBJECT_NAMES[row.subjectId],
+      type: row.type,
+      label: TYPE_META[row.type].label,
+      expected: row.expected,
+      imported,
+      ok: imported === row.expected,
+      ...(row.type === 'judge' || row.type === 'single'
+        ? { answerDistribution: answerDistribution(row.subjectId, row.type) }
+        : {}),
+      ...(isPassage ? { passageCount: passageCountByType(row.subjectId, row.type) } : {}),
+    };
+  });
+
+  const importedTotal = audit.reduce((sum, row) => sum + row.imported, 0);
+  return {
+    audit,
+    summary: {
+      expected: EXPECTED_TOTAL,
+      imported: importedTotal,
+      ok: importedTotal === EXPECTED_TOTAL && audit.every((row) => row.ok),
+    },
+    pending: readPending(),
+    imports: importLogs(20),
   };
 }

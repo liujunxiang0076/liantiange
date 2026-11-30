@@ -1,0 +1,91 @@
+---
+/**
+ * 对账表（纯 SSR，零 JS）：桌面标准表格 / 移动端按题型堆叠的键值列表。
+ * 状态只用小字 + 颜色点，不用整行底色。
+ */
+import type { BankAuditRow } from '../shared/types.ts';
+
+interface Props {
+  rows: BankAuditRow[];
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="flex flex-col gap-2">
+  <!-- 桌面：标准表格 -->
+  <table class="hidden w-full border-collapse text-aux md:table">
+    <thead>
+      <tr class="border-b border-line text-tiny text-ink-2">
+        <th class="py-2 text-left font-normal">科目 / 题型</th>
+        <th class="py-2 text-right font-normal">应有</th>
+        <th class="py-2 text-right font-normal">已导入</th>
+        <th class="py-2 text-right font-normal">状态</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr class="border-b border-line last:border-b-0">
+            <td class="py-2 text-ink">
+              {row.subjectName}
+              <span class="ml-2 text-ink-2">{row.label}</span>
+            </td>
+            <td class="py-2 text-right tabular-nums text-ink-2">{row.expected}</td>
+            <td class="py-2 text-right tabular-nums text-ink">{row.imported}</td>
+            <td class="py-2 text-right">
+              <span class="inline-flex items-center gap-1 text-tiny">
+                <span
+                  class:list={[
+                    'inline-block h-[6px] w-[6px] rounded-full',
+                    row.ok ? 'bg-correct' : 'bg-wrong',
+                  ]}
+                />
+                <span class={row.ok ? 'text-correct' : 'text-wrong'}>
+                  {row.ok ? '已对账' : '不一致'}
+                </span>
+              </span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <!-- 移动端：键值堆叠 -->
+  <ul class="flex flex-col gap-2 md:hidden">
+    {
+      rows.map((row) => (
+        <li class="rounded-card border border-line bg-white p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-aux font-medium text-ink">{row.label}</span>
+            <span class="inline-flex items-center gap-1 text-tiny">
+              <span
+                class:list={[
+                  'inline-block h-[6px] w-[6px] rounded-full',
+                  row.ok ? 'bg-correct' : 'bg-wrong',
+                ]}
+              />
+              <span class={row.ok ? 'text-correct' : 'text-wrong'}>
+                {row.ok ? '已对账' : '不一致'}
+              </span>
+            </span>
+          </div>
+          <p class="mt-1 text-tiny text-ink-2">{row.subjectName}</p>
+          <dl class="mt-2 grid grid-cols-2 gap-1 text-tiny">
+            <dt class="text-ink-2">应有</dt>
+            <dd class="text-right tabular-nums text-ink-2">{row.expected}</dd>
+            <dt class="text-ink-2">已导入</dt>
+            <dd class="text-right tabular-nums text-ink">{row.imported}</dd>
+            {row.passageCount !== undefined ? (
+              <>
+                <dt class="text-ink-2">篇数</dt>
+                <dd class="text-right tabular-nums text-ink-2">{row.passageCount}</dd>
+              </>
+            ) : null}
+          </dl>
+        </li>
+      ))
+    }
+  </ul>
+</div>

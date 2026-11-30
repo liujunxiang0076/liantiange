@@ -1,0 +1,47 @@
+---
+/**
+ * 题库管理（PRD 5.8）：**对账页，不是 CMS**。全部 SSR、零 JS、只读。
+ * 移动端：「待补充」在上、对账表在下；桌面：左对账表 + 右待补充/导入记录。
+ */
+import AppLayout from '../../layouts/AppLayout.astro';
+import AuditTable from '../../components/AuditTable.astro';
+import PendingBanks from '../../components/PendingBanks.astro';
+import ImportLogList from '../../components/ImportLogList.astro';
+import { getPageUser, loginUrlFor } from '../../server/lib/page-auth.ts';
+import { buildBanksData } from '../../server/db/banks.ts';
+
+const user = getPageUser(Astro.request);
+if (!user) {
+  return Astro.redirect(loginUrlFor(Astro.url));
+}
+
+const data = buildBanksData();
+const statusText = data.summary.ok ? '已对账' : '存在差异';
+---
+
+<AppLayout title="题库管理 · 练题阁">
+  <div class="flex flex-col gap-4 py-4">
+    <header class="flex flex-col gap-1">
+      <h1 class="text-num font-semibold text-ink">题库管理</h1>
+      <p class="text-aux text-ink-2">
+        应有 {data.summary.expected} 题 · 已导入 {data.summary.imported} 题 ·
+        <span class:list={[data.summary.ok ? 'text-correct' : 'text-wrong']}>
+          {statusText}
+        </span>
+      </p>
+      <p class="text-tiny text-ink-2">只读页面，改题请改 data/banks/*.json 后重新导入。</p>
+    </header>
+
+    <div class="flex flex-col gap-4 md:grid md:grid-cols-[1fr_320px] md:items-start md:gap-6">
+      <section class="order-2 flex flex-col gap-2 md:order-1" aria-label="对账表">
+        <h2 class="text-aux font-medium text-ink">对账</h2>
+        <AuditTable rows={data.audit} />
+      </section>
+
+      <div class="order-1 flex flex-col gap-4 md:order-2">
+        <PendingBanks file={data.pending.file} count={data.pending.count} items={data.pending.items} />
+        <ImportLogList logs={data.imports} />
+      </div>
+    </div>
+  </div>
+</AppLayout>

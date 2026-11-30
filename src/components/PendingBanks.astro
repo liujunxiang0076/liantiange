@@ -1,0 +1,39 @@
+---
+/**
+ * 待补充题库区块（纯 SSR）：英语语法 75 / 翻译 60 / 找不同类别 5 = 140，写明原始文件名。
+ */
+import type { PendingBankItem } from '../shared/types.ts';
+
+interface Props {
+  file: string;
+  count: number;
+  items: PendingBankItem[];
+}
+
+const { file, count, items } = Astro.props;
+---
+
+<section class="rounded-card border border-line bg-white p-4" aria-label="待补充题库">
+  <div class="flex items-baseline justify-between gap-2">
+    <h2 class="text-aux font-medium text-ink">待补充题库</h2>
+    <span class="text-tiny tabular-nums text-ink-2">{count} 题</span>
+  </div>
+  <p class="mt-1 text-tiny text-ink-2">原始文件：{file}</p>
+
+  <ul class="mt-2 flex flex-col divide-y divide-line">
+    {
+      items.map((item) => (
+        <li class="flex items-center justify-between gap-2 py-2 text-aux">
+          <span class="min-w-0 truncate text-ink">{item.group}</span>
+          <span class="shrink-0 text-tiny text-ink-2">
+            {item.count} 题 · {item.reason}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="mt-2 text-tiny text-ink-2">
+    缺答案，V1 不导入、不进练习与统计；拿到可靠答案后走补录流程（PRD 4.3 X11）。
+  </p>
+</section>

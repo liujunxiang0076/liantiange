@@ -1,0 +1,77 @@
+---
+/**
+ * 我的（PRD 5.7）：账号行（SSR 直出邮箱）+ 统计 + 近 14 天 + 修改密码。
+ * 不塞头像 / 等级 / 勋章。
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import MeStats from '../islands/MeStats.tsx';
+import DailyBars from '../islands/DailyBars.tsx';
+import ChangePasswordForm from '../islands/ChangePasswordForm.tsx';
+import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
+import { daily as dailyStats, perSubject } from '../server/db/stats.ts';
+
+const user = getPageUser(Astro.request);
+if (!user) {
+  return Astro.redirect(loginUrlFor(Astro.url));
+}
+
+const bySubject = perSubject(user.userId);
+const daily = dailyStats(user.userId, 14, -480);
+---
+
+<AppLayout title="我的 · 练题阁" active="me">
+  <div class="flex flex-col gap-6 py-4">
+    <section aria-label="账号" class="flex flex-col gap-2">
+      <div class="flex items-baseline justify-between gap-2">
+        <p class="min-w-0 truncate text-body text-ink">{user.email}</p>
+        <p class="shrink-0 text-tiny text-ink-2">单用户站点</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          id="logout-button"
+          class="flex h-[48px] items-center justify-center rounded-control border border-line bg-white text-aux text-ink active:bg-surface-2"
+        >
+          退出登录
+        </button>
+        <a
+          href="/admin/banks"
+          class="flex h-[48px] items-center justify-center rounded-control border border-line bg-white text-aux text-ink active:bg-surface-2"
+        >
+          题库对账
+        </a>
+      </div>
+      <ChangePasswordForm client:visible />
+    </section>
+
+    <MeStats client:visible bySubject={bySubject} />
+    <DailyBars client:visible daily={daily} />
+
+    <section class="flex flex-col gap-2" aria-label="进阶入口">
+      <a
+        href="/wrong"
+        class="flex min-h-[48px] items-center justify-between rounded-card border border-line bg-white px-4 text-aux text-ink active:bg-surface-2"
+      >
+        <span>错题本 / 收藏</span>
+        <span aria-hidden="true" class="text-ink-2">→</span>
+      </a>
+      <a
+        href="/exam"
+        class="flex min-h-[48px] items-center justify-between rounded-card border border-line bg-white px-4 text-aux text-ink active:bg-surface-2"
+      >
+        <span>模拟考试</span>
+        <span aria-hidden="true" class="text-ink-2">→</span>
+      </a>
+    </section>
+  </div>
+</AppLayout>
+
+<script>
+  const logout = document.getElementById('logout-button');
+  logout?.addEventListener('click', () => {
+    if (!window.confirm('确定退出登录？')) return;
+    void fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).then(() => {
+      window.location.assign('/login');
+    });
+  });
+</script>

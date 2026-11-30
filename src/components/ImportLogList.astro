@@ -1,0 +1,45 @@
+---
+/**
+ * 导入记录（纯 SSR）：时间 / 文件 / 导入题数 / 校验结果。
+ */
+import type { ImportLogItem } from '../shared/types.ts';
+import { dateTime } from '../lib/format.ts';
+
+interface Props {
+  logs: ImportLogItem[];
+}
+
+const { logs } = Astro.props;
+---
+
+<section class="rounded-card border border-line bg-white p-4" aria-label="导入记录">
+  <h2 class="text-aux font-medium text-ink">导入记录</h2>
+  {
+    logs.length === 0 ? (
+      <p class="mt-2 text-tiny text-ink-2">还没有导入记录，先运行 pnpm import:banks</p>
+    ) : (
+      <ul class="mt-2 flex flex-col divide-y divide-line">
+        {logs.map((log) => (
+          <li class="flex flex-col gap-1 py-2">
+            <div class="flex items-center justify-between gap-2 text-aux">
+              <span class="min-w-0 truncate text-ink">{log.file}</span>
+              <span class="shrink-0 tabular-nums text-ink-2">{log.questionCount} 题</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-tiny text-ink-2">
+              <span>{dateTime(log.createdAt)}</span>
+              <span class="inline-flex items-center gap-1">
+                <span
+                  class:list={[
+                    'inline-block h-[6px] w-[6px] rounded-full',
+                    log.status === 'ok' ? 'bg-correct' : 'bg-wrong',
+                  ]}
+                />
+                {log.detail ?? log.status}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>
