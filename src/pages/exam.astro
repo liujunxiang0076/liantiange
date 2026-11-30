@@ -1,0 +1,18 @@
+---
+/**
+ * 模拟考试页（PRD 5.6）：组卷 → 计时 → 答题卡 → 交卷确认 → 出分。
+ * 有未交卷考试时自动续考（island 内判断）。
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import ExamApp from '../islands/ExamApp.tsx';
+import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
+
+const user = getPageUser(Astro.request);
+if (!user) {
+  return Astro.redirect(loginUrlFor(Astro.url));
+}
+---
+
+<AppLayout title="模拟考试 · 练题阁" active="exam" wide>
+  <ExamApp client:load />
+</AppLayout>
