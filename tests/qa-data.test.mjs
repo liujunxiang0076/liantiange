@@ -3,7 +3,7 @@
  *
  * 覆盖：
  *   · 题库 JSON 的题量 / 答案域 / 选项域 / 主键唯一（PRD 附录 A）
- *   · 待补充 140 题的构成（75 + 60 + 5）
+ *   · 原件有标记的新增题及其余 4 道待补充题
  *   · 模拟考卷面分值算式（PRD 8.1：英语 40 题 100 分、自控 50 题 100 分）
  *
  * 运行：node --test tests/qa-data.test.mjs
@@ -21,37 +21,50 @@ const allQuestions = [...ac.questions, ...en.questions];
 const countByType = (list, type) => list.filter((item) => item.type === type).length;
 
 // ---------------------------------------------------------------- 题量
-test('QA-16 Java题库题量与 PRD 附录 A 逐项一致（423 = 283 + 140）', () => {
+test('QA-16 九类正式题逐项对账（559 = 283 + 276）', () => {
   assert.equal(ac.questions.length, 283);
   assert.equal(countByType(ac.questions, 'judge'), 139);
   assert.equal(countByType(ac.questions, 'single'), 100);
   assert.equal(countByType(ac.questions, 'multiple'), 44);
   assert.equal(139 + 100 + 44, 283);
 
-  assert.equal(en.questions.length, 140);
+  assert.equal(en.questions.length, 276);
   assert.equal(countByType(en.questions, 'cloze'), 70);
   assert.equal(countByType(en.questions, 'reading_judge'), 35);
   assert.equal(countByType(en.questions, 'reading_choice'), 35);
-  assert.equal(70 + 35 + 35, 140);
-
-  assert.equal(allQuestions.length, 423);
+  assert.equal(countByType(en.questions, 'grammar'), 75);
+  assert.equal(countByType(en.questions, 'translation'), 60);
+  assert.equal(countByType(en.questions, 'category'), 1);
+  assert.equal(allQuestions.length, 559);
 });
 
-test('QA-16b 待补充清单 140 = 语法 75 + 翻译 60 + 找不同 5，且不混入正题量', () => {
-  assert.equal(pending.counts.total, 140);
-  const groups = pending.groups ?? pending.items ?? [];
-  const byGroup = Object.fromEntries(groups.map((item) => [item.group ?? item.name, item.count]));
-  assert.equal(byGroup['语法'], 75);
-  assert.equal(byGroup['句子翻译选择'], 60);
-  assert.equal(byGroup['找出不同类别的词语'], 5);
-  assert.equal(75 + 60 + 5, 140);
-  // 这 140 题不得出现在已导入题库里（PRD X11）
-  const importedStems = new Set(allQuestions.map((item) => item.stem.trim()));
-  const leaked = groups
-    .flatMap((item) => item.samples ?? item.items ?? [])
-    .map((item) => (typeof item === 'string' ? item : item.stem))
-    .filter((stem) => typeof stem === 'string' && importedStems.has(stem.trim()));
-  assert.equal(leaked.length, 0, '缺答案题不得进入已导入题库');
+test('QA-16b 找不同第 2–5 题待补，第 1 题示例进入正式题库', () => {
+  assert.equal(pending.counts.total, 4);
+  assert.equal(pending.groups.length, 1);
+  const [group] = pending.groups;
+  assert.equal(group.group, '找出不同类别的词语');
+  assert.equal(group.count, 4);
+  assert.deepEqual(group.items.map((item) => item.sourceNumber), [2, 3, 4, 5]);
+  const [example] = en.questions.filter((item) => item.type === 'category');
+  assert.deepEqual(example.options.map((option) => option.text), ['noisy', 'dirty', 'beautiful', 'crowded']);
+  assert.deepEqual(example.answer, ['C']);
+  for (const item of group.items) assert.notDeepEqual(item.options, example.options);
+});
+
+test('QA-17 新增语法与翻译题按题号匹配原件可见标记', () => {
+  const sourceKeys = {
+    grammar: 'ABCABCBABC ABACABBACA ABBCACAABC BACABACBBA CABCCABCAB CACBABACAB CACBABCBBC BACBA',
+    translation: 'ACBABCACBA BCABACBCBA BACBABCABA CACABBAACA BACAACABCA BCABCBABCA',
+  };
+  for (const [type, sequence] of Object.entries(sourceKeys)) {
+    const keys = sequence.replaceAll(' ', '');
+    const questions = en.questions.filter((item) => item.type === type).sort((a, b) => a.id.localeCompare(b.id));
+    assert.equal(questions.length, keys.length);
+    questions.forEach((question, index) => {
+      assert.equal(question.id, `en-${type}-${String(index + 1).padStart(3, '0')}`);
+      assert.deepEqual(question.answer, [keys[index]], question.id);
+    });
+  }
 });
 
 // ---------------------------------------------------------------- 主键 / 答案域
@@ -69,7 +82,7 @@ test('QA-16c 主键唯一、页码连续、答案非空且全部落在选项域�
     if (isPassageType(question.type)) {
       assert.ok(question.passageId, `${question.id} 篇章题必须挂 passageId`);
     }
-    const hasOptions = ['single', 'multiple', 'cloze', 'reading_choice'].includes(question.type);
+    const hasOptions = ['single', 'multiple', 'cloze', 'reading_choice', 'grammar', 'translation', 'category'].includes(question.type);
     if (hasOptions) {
       const keys = question.options.map((option) => option.key);
       assert.ok(keys.length >= 3, `${question.id} 选项数应 ≥3`);
@@ -117,9 +130,14 @@ test('QA-16f 英语 21 篇：篇内题数 == passage.questionCount，且篇数 7
   assert.deepEqual(byType, { cloze: 7, reading_judge: 7, reading_choice: 7 });
 });
 
-test('QA-16g 原件无解析：explanation 必须全为 null（禁止编造，PRD 附录 A 约束 1）', () => {
+test('QA-16g 仅语法第 39 题保留原标疑误说明', () => {
   for (const question of allQuestions) {
-    assert.equal(question.explanation, null, `${question.id} explanation 必须为 null`);
+    if (question.id === 'en-grammar-039') {
+      assert.deepEqual(question.answer, ['B']);
+      assert.match(question.explanation, /原文标注 B.*would bought.*待复核/);
+    } else {
+      assert.equal(question.explanation, null, `${question.id} explanation 必须为 null`);
+    }
   }
 });
 

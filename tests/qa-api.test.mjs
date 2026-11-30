@@ -979,12 +979,12 @@ test('QA-R2-5 / OBS-3 口径一致：答错 2 题 + 白卷 38 题 → wrongCount
 // 五、数据完整性 / 泄答案红线
 // ============================================================================
 
-test('QA-16h /api/banks：6 行全部 ok=true，合计 423，待补充 140 = 75+60+5', async (t) => {
+test('QA-16h /api/banks：9 行全部 ok=true，合计 559，待补充 4', async (t) => {
   if (skipIfNoServer(t)) return;
   const banks = await call('/api/banks');
   assert.equal(banks.status, 200);
   const data = banks.payload.data;
-  assert.equal(data.audit.length, 6, '对账必须逐题型 6 行');
+  assert.equal(data.audit.length, 9, '对账必须逐题型 9 行');
   for (const row of data.audit) {
     assert.equal(row.ok, true, `${row.subjectId}/${row.type} 未对账：expected=${row.expected} imported=${row.imported}`);
     assert.equal(row.expected, row.imported);
@@ -996,6 +996,9 @@ test('QA-16h /api/banks：6 行全部 ok=true，合计 423，待补充 140 = 75+
     'english4/cloze': 70,
     'english4/reading_judge': 35,
     'english4/reading_choice': 35,
+    'english4/grammar': 75,
+    'english4/translation': 60,
+    'english4/category': 1,
   };
   for (const [key, expected] of Object.entries(expectRows)) {
     const [subjectId, type] = key.split('/');
@@ -1003,13 +1006,11 @@ test('QA-16h /api/banks：6 行全部 ok=true，合计 423，待补充 140 = 75+
     assert.ok(row, `缺少对账行 ${key}`);
     assert.equal(row.imported, expected, `${key} 题量不符`);
   }
-  assert.equal(data.summary.imported, 423);
+  assert.equal(data.summary.imported, 559);
   assert.equal(data.summary.ok, true);
-  assert.equal(data.pending.count, 140);
+  assert.equal(data.pending.count, 4);
   const pendingMap = Object.fromEntries((data.pending.items ?? []).map((item) => [item.group, item.count]));
-  assert.equal(pendingMap['语法'], 75);
-  assert.equal(pendingMap['句子翻译选择'], 60);
-  assert.equal(pendingMap['找出不同类别的词语'], 5);
+  assert.deepEqual(pendingMap, { '找出不同类别的词语': 4 });
 });
 
 test('QA-18 泄答案红线：取题/建组/组卷/续考响应体不得含 answer / explanation', async (t) => {
