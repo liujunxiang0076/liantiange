@@ -170,17 +170,13 @@ test('组卷 → 交卷（幂等）→ 统计', async (t) => {
   assert.equal(stats.payload.data.daily.length, 14);
 });
 
-test('对账接口 6 行全部一致', async (t) => {
+test('对账接口覆盖全部 9 种题型', async (t) => {
   if (!reachable) return t.skip('服务未启动');
   const banks = await call('/api/banks');
   assert.equal(banks.status, 200);
   const data = banks.payload.data;
-  assert.equal(data.audit.length, 6);
-  assert.equal(
-    data.audit.every((row) => row.ok),
-    true,
-    '6 行应全部已对账',
-  );
-  assert.equal(data.summary.imported, 423);
-  assert.equal(data.pending.count, 140);
+  assert.equal(data.audit.length, 9);
+  assert.ok(data.audit.every((row) => row.ok), '各题型的实际题数应与清单一致');
+  assert.equal(data.summary.imported, 559);
+  assert.equal(data.pending.count, 4);
 });
