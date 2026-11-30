@@ -1,0 +1,27 @@
+/**
+ * 解析区（PRD 5.3 / 红线段）：就地展开、150ms 淡入、不跳页不弹窗。
+ * 原件无解析 → 只显示「暂无解析」+ 来源文件名，不留空盒、不编造任何内容。
+ */
+export interface ExplanationPanelProps {
+  explanation: string | null;
+  source: string | null;
+}
+
+export function ExplanationPanel({ explanation, source }: ExplanationPanelProps): JSX.Element {
+  return (
+    <section
+      aria-label="解析"
+      className="fade-in mt-4 rounded-control border border-line bg-surface-2 p-4"
+    >
+      <h3 className="text-tiny tracking-wide text-ink-2">解析</h3>
+      {explanation ? (
+        <p className="mt-1 whitespace-pre-wrap text-body leading-[1.7] text-ink">{explanation}</p>
+      ) : (
+        <p className="mt-1 text-aux text-ink-2">
+          暂无解析
+          {source ? <span className="text-ink-2/80"> · 来源：{source}</span> : null}
+        </p>
+      )}
+    </section>
+  );
+}

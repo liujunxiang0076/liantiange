@@ -1,0 +1,21 @@
+---
+/**
+ * 答题页外壳（PRD 5.3）：SSR 只渲染页面壳（无答案、无题目），题目全在 island 里取。
+ * 参数：?group=<id> 指定练习组 / 无参数取最近未完成组 / ?question=<qid> 定位某题
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import PracticeApp from '../islands/PracticeApp.tsx';
+import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
+
+const user = getPageUser(Astro.request);
+if (!user) {
+  return Astro.redirect(loginUrlFor(Astro.url));
+}
+
+const groupId = Astro.url.searchParams.get('group');
+const questionId = Astro.url.searchParams.get('question');
+---
+
+<AppLayout title="答题 · 练题阁" wide>
+  <PracticeApp client:load groupId={groupId} questionId={questionId} />
+</AppLayout>
