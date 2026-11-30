@@ -1,0 +1,58 @@
+---
+/**
+ * 首页（PRD 5.2）：只做「还欠多少 + 一键开刷」，可见区块 ≤4。
+ * ① 今日进度（island，数字 count-up）② 继续上次练习细条 ③ 两张科目卡（SSR，零 JS）
+ * 专项选择在底部抽屉里（TopicSheet），不新增路由。
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import SubjectCard from '../components/SubjectCard.astro';
+import HomeDashboard from '../islands/HomeDashboard.tsx';
+import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
+import { latestUnfinished } from '../server/db/practice-groups.ts';
+import { today } from '../server/db/stats.ts';
+import { listWithCounts } from '../server/db/subjects.ts';
+
+const user = getPageUser(Astro.request);
+if (!user) {
+  return Astro.redirect(loginUrlFor(Astro.url));
+}
+
+const subjects = listWithCounts(user.userId);
+const resumeRow = latestUnfinished(user.userId);
+const todayStats = today(user.userId, -480);
+const resume = resumeRow
+  ? {
+      id: resumeRow.id,
+      cursor: resumeRow.cursor,
+      total: resumeRow.total,
+      label:
+        subjects.find((subject) => subject.id === resumeRow.subject_id)?.name ?? '练习',
+    }
+  : null;
+---
+
+<AppLayout title="练题阁" active="home">
+  <div class="flex flex-col gap-6 py-4">
+    <HomeDashboard client:load today={todayStats} subjects={subjects} />
+
+    {
+      resume ? (
+        <a
+          href={`/practice?group=${resume.id}`}
+          class="flex min-h-[48px] items-center justify-between gap-2 rounded-card border border-line bg-white px-4 text-aux transition-colors duration-tap active:bg-surface-2"
+        >
+          <span class="truncate text-ink">
+            继续上次练习 · {resume.label} 第 {Math.min(resume.cursor + 1, resume.total)}/{resume.total} 题
+          </span>
+          <span class="shrink-0 text-ink-2" aria-hidden="true">
+            →
+          </span>
+        </a>
+      ) : null
+    }
+
+    <section aria-label="科目" class="flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-6">
+      {subjects.map((subject) => <SubjectCard subject={subject} />)}
+    </section>
+  </div>
+</AppLayout>

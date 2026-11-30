@@ -1,0 +1,33 @@
+---
+/**
+ * 登录页（PRD 5.1）：唯一入口。已登录直接跳 next 或首页。
+ */
+import AuthLayout from '../layouts/AuthLayout.astro';
+import LoginForm from '../islands/LoginForm.tsx';
+import { getPageUser } from '../server/lib/page-auth.ts';
+
+const user = getPageUser(Astro.request);
+const rawNext = Astro.url.searchParams.get('next') ?? '/';
+const next = rawNext.startsWith('/') ? rawNext : '/';
+
+if (user) {
+  return Astro.redirect(next);
+}
+---
+
+<AuthLayout title="登录 · 练题阁">
+  <div class="flex w-full max-w-[360px] flex-col gap-6 pt-8 md:pt-16">
+    <header class="flex flex-col gap-1">
+      <h1 class="text-num font-semibold tracking-tight text-ink">练题阁</h1>
+      <p class="text-aux text-ink-2">登录后继续你的刷题进度</p>
+    </header>
+
+    <LoginForm client:load next={next} />
+
+    <p class="text-tiny text-ink-2">
+      单用户站点，账号由初始化脚本创建；忘记密码请在本地执行
+      <code class="mx-1 rounded bg-surface-2 px-1 py-[2px] text-tiny">pnpm reset-password</code>
+      。
+    </p>
+  </div>
+</AuthLayout>
