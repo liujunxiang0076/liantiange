@@ -4620,7 +4620,7 @@
       "answer": [
         "B"
       ],
-      "explanation": null,
+      "explanation": "原文标注 B（would bought），该选项疑似词形错误，待复核。",
       "source": "english4.docx",
       "sortOrder": 462
     },
@@ -7221,7 +7221,7 @@
       "type": "category",
       "subjectId": "english4",
       "passageId": null,
-      "stem": "找出不同类别的词语",
+      "stem": "原件示例：找出不同类别的词语",
       "options": [
         {
           "key": "A",

@@ -562,7 +562,10 @@ async function main() {
         unresolved.push({sourceNumber:i+1, stem, options});
         return;
       }
-      questions.push({id:`en-${type}-${String(i+1).padStart(3,'0')}`, type, subjectId:'english4', passageId:null, stem, options, answer, explanation:null, source:SOURCE_FILE, sortOrder:284+questions.length});
+      const example = type === 'category' && i === 0;
+      const note = type === 'grammar' && i === 38 && answer[0] === 'B' && options[1]?.text === 'would bought'
+        ? '原文标注 B（would bought），该选项疑似词形错误，待复核。' : null;
+      questions.push({id:`en-${type}-${String(i+1).padStart(3,'0')}`, type, subjectId:'english4', passageId:null, stem:example ? `原件示例：${stem}` : stem, options, answer, explanation:note, source:SOURCE_FILE, sortOrder:284+questions.length});
       confirmed++;
     });
     counts[type] = confirmed;

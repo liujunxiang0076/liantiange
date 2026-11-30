@@ -187,7 +187,7 @@ async function main() {
     : `单选 ${acSingle}（A ${singleCounts[0]} / B ${singleCounts[1]} / C ${singleCounts[2]} / D ${singleCounts[3]}）`;
   const report = [
     `自控 ${acTotal} = 判断 ${acJudge}（对 ${judgeAnswers.T ?? 0} / 错 ${judgeAnswers.F ?? 0}）+ ${singleLine}+ 多选 ${acMultiple}`,
-    `英语 ${enTotal} = 完型 ${enPassageByType.cloze ?? 0} 篇×10 + 阅读判断 ${enPassageByType.reading_judge ?? 0} 篇×5 + 阅读选择 ${enPassageByType.reading_choice ?? 0} 篇×5 + 语法 ${enByType.grammar} + 翻译 ${enByType.translation} + 找不同类别 ${enByType.category}`,
+    `英语 ${enTotal} = 完型 ${enPassageByType.cloze ?? 0} 篇×10 + 阅读判断 ${enPassageByType.reading_judge ?? 0} 篇×5 + 阅读选择 ${enPassageByType.reading_choice ?? 0} 篇×5 + 语法 ${enByType.grammar} + 翻译 ${enByType.translation} + 找不同教学示例 ${enByType.category}`,
     `待补充 ${pendingTotal} = 语法 ${pendingByGroup['语法'] ?? 0} + 翻译 ${pendingByGroup['句子翻译选择'] ?? 0} + 找不同类别 ${pendingByGroup['找出不同类别的词语'] ?? 0}`,
   ];
 
