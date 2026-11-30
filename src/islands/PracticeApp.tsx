@@ -12,6 +12,7 @@ import type { AttemptResult, PracticeGroupDetail, QuestionDTO } from '../shared/
 import { TYPE_META } from '../shared/constants.ts';
 import { apiDelete, apiGet, apiPost, errorMessage } from '../lib/api.ts';
 import { clearProgress, readProgress, saveProgress } from '../lib/storage.ts';
+import { ActionBar, BarButton } from './ui/ActionBar.tsx';
 import { BottomSheet } from './ui/BottomSheet.tsx';
 import { ErrorLine } from './ui/ErrorLine.tsx';
 import { Skeleton } from './ui/Skeleton.tsx';
@@ -347,20 +348,29 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
 
   // ---------- 渲染 ----------
   if (status === 'loading') {
+    // PRD 5.3 加载态：进度条与操作条立即可见，只有题干区是骨架（不整页白屏）
     return (
-      <div className="flex flex-col gap-4 py-4">
-        <Skeleton height="20px" width="40%" />
-        <Skeleton height="8px" />
-        <div className="mt-4 flex flex-col gap-2">
-          <Skeleton height="24px" width="90%" />
-          <Skeleton height="24px" width="70%" />
+      <>
+        <div className="flex w-full flex-col md:py-4">
+          <ProgressHeader index={0} total={0} sectionLabel={null} onOpenSheet={() => undefined} />
+          <div className="flex flex-col gap-2 pt-4">
+            <Skeleton height="24px" width="92%" />
+            <Skeleton height="24px" width="72%" />
+          </div>
+          <div className="mt-4 flex flex-col gap-2">
+            <Skeleton height="48px" />
+            <Skeleton height="48px" />
+            <Skeleton height="48px" />
+            <Skeleton height="48px" />
+          </div>
         </div>
-        <div className="mt-4 flex flex-col gap-2">
-          <Skeleton height="48px" />
-          <Skeleton height="48px" />
-          <Skeleton height="48px" />
-        </div>
-      </div>
+        <ActionBar
+          variant="practice"
+          left={<BarButton label="上一题" onClick={() => undefined} disabled />}
+          center={<BarButton label="收藏" onClick={() => undefined} disabled />}
+          right={<BarButton label="下一题" onClick={() => undefined} disabled />}
+        />
+      </>
     );
   }
 

@@ -49,7 +49,7 @@ export function QuestionCard({
 
   return (
     <div className="rise-in">
-      <p className="whitespace-pre-wrap text-stem leading-[1.7] text-ink">{question.stem}</p>
+      <p className="whitespace-pre-wrap break-words text-stem leading-[1.7] text-ink">{question.stem}</p>
 
       <div className="mt-4 flex flex-col gap-2" role="group" aria-label="选项">
         {options.map((option) => (

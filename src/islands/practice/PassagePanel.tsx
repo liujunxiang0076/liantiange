@@ -30,7 +30,7 @@ export function PassagePanel({ passage, mobileOpen, onToggle }: PassagePanelProp
         {mobileOpen ? (
           <div className="fade-in mt-2 max-h-[70dvh] overflow-y-auto overscroll-contain rounded-control border border-line bg-white p-4">
             <h2 className="text-aux font-medium text-ink-2">{passage.title}</h2>
-            <p className="mt-2 whitespace-pre-wrap text-body leading-[1.8] text-ink">
+            <p className="mt-2 whitespace-pre-wrap break-words text-body leading-[1.8] text-ink">
               {passage.content}
             </p>
           </div>
@@ -43,7 +43,7 @@ export function PassagePanel({ passage, mobileOpen, onToggle }: PassagePanelProp
           {passage.title}
         </h2>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
-          <p className="whitespace-pre-wrap text-body leading-[1.8] text-ink">{passage.content}</p>
+          <p className="whitespace-pre-wrap break-words text-body leading-[1.8] text-ink">{passage.content}</p>
         </div>
       </div>
     </>

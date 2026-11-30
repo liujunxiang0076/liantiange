@@ -32,7 +32,7 @@ export function AnswerSheet({
           {section.title ? (
             <p className="truncate text-tiny text-ink-2">{section.title}</p>
           ) : null}
-          <div className="grid grid-cols-6 gap-2 md:grid-cols-5">
+          <div className="grid grid-cols-5 gap-2 md:grid-cols-3">
             {section.indexes.map((itemIndex) => {
               const questionId = questionIds[itemIndex] ?? '';
               const answered = answeredIds.has(questionId);

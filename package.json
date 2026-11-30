@@ -19,7 +19,7 @@
     "create-user": "node scripts/create-user.mjs",
     "reset-password": "node scripts/reset-password.mjs",
     "setup": "pnpm migrate && pnpm parse:banks && pnpm verify:banks && pnpm import:banks",
-    "test": "node --test tests/"
+    "test": "node --test tests/grading.test.mjs tests/parsers.test.mjs tests/api.smoke.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^9.1.0",

@@ -64,7 +64,7 @@ node scripts/create-user.mjs --help    # 其实没有 --help，参数就这两�
 | `pnpm import:banks` | JSON → SQLite 幂等导入 + 写 `import_logs` + 打印对账 |
 | `pnpm setup` | 上面四个串起来（首次必跑） |
 | `pnpm create-user` / `pnpm reset-password` | 账号 |
-| `pnpm test` | 单元/冒烟测试（T19 补齐） |
+| `pnpm test` | 单测 + 端到端冒烟（冒烟需先 `pnpm dev`，未启动则自动 skip） |
 
 ---
 
@@ -78,9 +78,27 @@ data/pending/*.json         英语缺答案 140 题清单（不进练习/统计�
 scripts/                    migrate / parse / verify / import / create-user
 src/shared/                 前后端共用类型与常量（无 IO）
 src/server/                 Hono app、中间件、db 访问层、lib（判分/组卷/会话/密码）
-src/pages/api/[...path].ts  唯一 API 入口 → app.fetch(request)
-src/styles/global.css       设计令牌 + 安全区 + 骨架 + reduced-motion 降级
+src/pages/                  8 个页面（SSR 外壳）；src/pages/api/[...path].ts 是唯一 API 入口
+src/layouts/                BaseLayout / AppLayout / AuthLayout
+src/components/             纯 Astro 零 JS 组件（导航、科目卡、对账表…）
+src/islands/                React island（首页/答题/结果/错题/考试/我的）+ ui 原语
+src/lib/                    api / store / useAsync / useMedia / storage / format / motion
+src/styles/global.css       设计令牌 + 安全区 + 骨架 + 动效关键帧 + reduced-motion 降级
+tests/                      grading / parsers / api.smoke
 ```
+
+## 3.1 八个页面
+
+| 路由 | 形态 | 关键点 |
+|---|---|---|
+| `/login` | AuthLayout + `LoginForm` island | 已登录 SSR 跳转；回车提交；错误只一行红字 |
+| `/` | SSR 科目卡 + `HomeDashboard` island | 今日进度 count-up、继续练习条、专项抽屉（不新增路由） |
+| `/practice` | `PracticeApp` island（状态机） | 一屏一题、点选即判、判分锁题、篇章折叠/三栏、答题卡抽屉 |
+| `/result` | `ResultView` island | 分数、按题型小结（错得最多在前）、错题对照、重练错题 |
+| `/wrong` | `WrongBoard` island | 错题/收藏双 tab + chip 筛选 + 销号规则常驻 |
+| `/exam` | `ExamApp` island | 组卷→计时→答题卡→交卷确认；超时自动交卷；草稿本地保存 |
+| `/me` | SSR 账号行 + 3 个 island | 统计、近 14 天柱状图、改密码（其他设备失效） |
+| `/admin/banks` | **纯 SSR 零 JS** | 对账 6 行 + 待补充 140 题 + 导入记录，只读 |
 
 题库真源是 JSON：**改题 = 改 JSON → `pnpm import:banks` → 打开 `/admin/banks` 对账**。
 没有在线题库编辑器（PRD X7）。

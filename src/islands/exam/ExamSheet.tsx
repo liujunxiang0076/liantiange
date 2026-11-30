@@ -13,7 +13,7 @@ export interface ExamSheetProps {
 
 export function ExamSheet({ questions, answers, marks, index, onPick }: ExamSheetProps): JSX.Element {
   return (
-    <div className="grid grid-cols-6 gap-2 md:grid-cols-7">
+    <div className="grid grid-cols-5 gap-2 md:grid-cols-3">
       {questions.map((question, itemIndex) => {
         const answered = (answers[question.id] ?? []).length > 0;
         const marked = marks.has(question.id);
