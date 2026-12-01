@@ -5,7 +5,7 @@ import { getViteConfig } from 'astro/config';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 
 // 使用 Astro 自带的 Vite 编译页面。middlewareMode 允许在没有监听端口时运行。
-export async function checkRenderedPages(t, fixture) {
+export async function createPageRenderer(t, base) {
   const fromAstro = createRequire(import.meta.resolve('astro'));
   const { createServer } = await import(pathToFileURL(fromAstro.resolve('vite')));
   const config = await getViteConfig({
@@ -15,25 +15,31 @@ export async function checkRenderedPages(t, fixture) {
   }, { logLevel: 'error' })({ command: 'serve', mode: 'test' });
   const vite = await createServer(config);
   t.after(() => vite.close());
-  const container = await AstroContainer.create();
+  const container = await AstroContainer.create({
+    manifest: { middleware: () => vite.ssrLoadModule('/src/middleware.ts') },
+  });
   const { default: react } = await vite.ssrLoadModule('@astrojs/react/server.js');
   container.addServerRenderer({ name: '@astrojs/react', renderer: react });
   container.addClientRenderer({ name: '@astrojs/react', entrypoint: '@astrojs/react/client.js' });
 
+  return async function render(file, pathname, cookie) {
+    const { default: page } = await vite.ssrLoadModule(`/src/pages/${file}.astro`);
+    const request = new Request(new URL(pathname, base), { headers: { cookie } });
+    return container.renderToResponse(page, { request });
+  };
+}
+
+export async function checkRenderedPages(t, fixture) {
+  const render = await createPageRenderer(t, fixture.base);
   const account = fixture.createUser();
   const login = await fixture.request(new URL('/api/auth/login', fixture.base), {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(account),
   });
   assert.equal(login.status, 200);
   const cookie = login.headers.get('set-cookie').split(';')[0];
-  async function render(file, pathname) {
-    const { default: page } = await vite.ssrLoadModule(`/src/pages/${file}.astro`);
-    const request = new Request(new URL(pathname, fixture.base), { headers: { cookie } });
-    return container.renderToResponse(page, { request });
-  }
 
   await t.test('普通账号访问 /admin/banks 返回跳转首页的响应', async () => {
-    const response = await render('admin/banks', '/admin/banks');
+    const response = await render('admin/banks', '/admin/banks', cookie);
     assert.equal(response.status, 302);
     assert.equal(new URL(response.headers.get('location'), fixture.base).pathname, '/');
   });
@@ -46,8 +52,8 @@ export async function checkRenderedPages(t, fixture) {
       });
       assert.equal(result.status, 200);
     }
-    const home = await render('index', '/');
-    const me = await render('me', '/me');
+    const home = await render('index', '/', cookie);
+    const me = await render('me', '/me', cookie);
     assert.equal(home.status, 200);
     assert.equal(me.status, 200);
     const homeHtml = await home.text();
