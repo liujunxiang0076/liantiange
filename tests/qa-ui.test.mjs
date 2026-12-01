@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { dev } from 'astro';
+import Database from 'better-sqlite3';
 import { createQaDatabase } from './qa-fixture.mjs';
 
 const require = createRequire(process.env.LT_PW_DIR ? path.resolve(process.env.LT_PW_DIR, 'package.json') : import.meta.url);
@@ -44,8 +45,7 @@ after(async () => {
   }
 });
 
-async function learner(t) {
-  const account = fixture.createUser();
+async function learner(t, account = fixture.createUser()) {
   const context = await browser.newContext({
     baseURL: `http://127.0.0.1:${site.address.port}`,
     viewport: { width: 1280, height: 900 },
@@ -374,4 +374,96 @@ test('已登录的普通账号直接访问 /admin/banks 会重定向到首页', 
   assert.equal(home.status(), 200);
   assert.equal(new URL(page.url()).pathname, '/');
   await page.getByRole('region', { name: '今日进度' }).waitFor();
+});
+
+test('手机端五题保存、关页后，另一浏览器到期进入原成绩并只重练本场三道错题', async t => {
+  const account = fixture.createUser();
+  const { page, api } = await learner(t, account);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const { exam, questions: paper } = await api('/api/exams', { subjectId: 'english4' });
+  await api('/api/attempts', { questionId: 'en-grammar-001', answer: [wrongKey(questions.get('en-grammar-001'))] });
+  await page.goto('/exam');
+  for (const [index, q] of paper.slice(0, 5).entries()) {
+    await clickAnswer(page, q, index < 3 ? wrongKey(q) : questions.get(q.id).answer[0]);
+    if (index < 4) await page.getByRole('button', { name: '下一题 →' }).click();
+  }
+  await page.getByText('已保存', { exact: true }).waitFor();
+  assert.equal(Object.keys((await api('/api/exams/' + exam.id)).savedAnswers).length, 5);
+  await page.close();
+
+  const db = new Database(fixture.dbPath);
+  try {
+    db.prepare('UPDATE exams SET expires_at = ? WHERE id = ?').run(new Date().toISOString(), exam.id);
+  } finally {
+    db.close();
+  }
+  const desktop = await learner(t, account);
+  await desktop.page.goto('/exam');
+  await desktop.page.waitForURL(url => url.searchParams.get('exam') === exam.id);
+  await desktop.page.getByText('错题（3）', { exact: true }).waitFor();
+  await desktop.page.getByText(/未答 35 题/).waitFor();
+  await desktop.page.getByRole('button', { name: '重练错题' }).click();
+  await desktop.page.waitForURL(url => url.pathname === '/practice');
+  const group = await desktop.api('/api/practice/groups/' + new URL(desktop.page.url()).searchParams.get('group'));
+  assert.deepEqual(group.questions.map(q => q.id), paper.slice(0, 3).map(q => q.id));
+});
+
+test('草稿断网显示仅存本机，刷新重试后显示已保存，旧回执不能盖掉刚改的选项', async t => {
+  const { page, api } = await learner(t);
+  const { exam, questions: [first] } = await api('/api/exams', { subjectId: 'english4' });
+  const path = '/api/exams/' + exam.id;
+  const endpoint = '**' + path + '/answers';
+  await page.route(endpoint, route => route.abort());
+  await page.goto('/exam');
+  await clickAnswer(page, first, 'A');
+  await page.getByText('仅存本机', { exact: true }).waitFor();
+  page.once('dialog', dialog => dialog.accept());
+  await page.reload();
+  await page.getByText('仅存本机', { exact: true }).waitFor();
+  let release;
+  const waitForRelease = new Promise(resolve => { release = resolve; });
+  let received;
+  const firstResponse = new Promise(resolve => { received = resolve; });
+  await page.unroute(endpoint);
+  await page.route(endpoint, async route => {
+    const response = await route.fetch();
+    if (route.request().postDataJSON().changes[first.id].value[0] === 'A') {
+      received();
+      await waitForRelease;
+    }
+    await route.fulfill({ response });
+  });
+  try {
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await firstResponse;
+    await clickAnswer(page, first, 'B');
+  } finally {
+    release();
+  }
+  await page.getByText('已保存', { exact: true }).waitFor();
+  assert.deepEqual((await api(path)).savedAnswers[first.id], ['B']);
+  const selected = page.getByRole('group', { name: '选项' }).getByRole('button', {
+    name: first.options.find(option => option.key === 'B').text, exact: true,
+  });
+  assert.equal(await selected.getAttribute('aria-pressed'), 'true');
+});
+
+test('在错题本和收藏筛英语语法后，开始按钮沿用该页筛选', async t => {
+  const { page, api } = await learner(t);
+  const ids = ['en-grammar-001', 'en-grammar-002', 'en-translation-001', 'ac-single-001'];
+  for (const id of ids) {
+    await api('/api/attempts', { questionId: id, answer: [wrongKey(questions.get(id))] });
+    await api('/api/favorites', { questionId: id });
+  }
+  await api('/api/wrong/master', { questionId: ids[1] });
+  for (const tab of ['wrong', 'favorite']) {
+    await page.goto('/wrong?tab=' + tab);
+    await page.getByRole('button', { name: '大学英语（4）', exact: true }).click();
+    await page.getByRole('button', { name: '语法', exact: true }).click();
+    if (tab === 'wrong') await page.getByRole('group', { name: '按状态筛选' }).getByRole('button', { name: '已掌握' }).click();
+    await page.getByRole('button', { name: tab === 'wrong' ? /开始重练/ : '开始练习' }).click();
+    await page.waitForURL(url => url.pathname === '/practice');
+    const group = await api('/api/practice/groups/' + new URL(page.url()).searchParams.get('group'));
+    assert.deepEqual(new Set(group.questions.map(q => q.id)), new Set(tab === 'wrong' ? [ids[1]] : ids.slice(0, 2)));
+  }
 });

@@ -11,7 +11,7 @@ export const STORAGE_KEYS = {
   groupOrder: (groupId: string): string => `${PREFIX}:order:${groupId}`,
   /** 考试标记题：string[] */
   examMarks: (examId: string): string => `${PREFIX}:exam:marks:${examId}`,
-  /** 考试作答草稿：Record<qid,string[]>（超时/断网也能救回） */
+  /** 逐题暂存选项和版本号，兼容旧版选项数组。 */
   examAnswers: (examId: string): string => `${PREFIX}:exam:answers:${examId}`,
   examFirstAnswer: (examId: string): string => `${PREFIX}:exam:first-answer:${examId}`,
   /** 首页科目卡进度条动画只播一次 */
@@ -39,13 +39,14 @@ export function readJson<T>(key: string, fallback: T): T {
   }
 }
 
-export function writeJson(key: string, value: unknown): void {
+export function writeJson(key: string, value: unknown): boolean {
   const store = getStore();
-  if (!store) return;
+  if (!store) return false;
   try {
     store.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    // 配额满 / 隐私模式：静默失败（进度仍以服务端为准）
+    return false;
   }
 }
 

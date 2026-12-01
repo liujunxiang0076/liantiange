@@ -73,42 +73,31 @@ function WrongList({
   busy,
 }: {
   items: ResultReviewItem[];
-  onReview?: (id: string) => void;
+  onReview: (id: string) => void;
   busy: boolean;
 }): JSX.Element {
   if (items.length === 0) {
     // 空状态左对齐（不悬在页面中间）；调用方负责同时隐藏「点错题重看」提示
-    return <p className="py-3 text-left text-aux text-ink-2">本组没有错题</p>;
+    return <p className="py-3 text-left text-aux text-ink-2">本次没有错题</p>;
   }
   return (
     <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
-      {items.map((item) => {
-        const content = (
-          <>
+      {items.map((item) => (
+        <li key={item.questionId}>
+          <button
+            type="button" disabled={busy} onClick={() => onReview(item.questionId)}
+            className="block w-full text-left min-h-[48px] px-4 py-2 transition-colors duration-tap active:bg-surface-2"
+          >
             <p className="truncate text-aux text-ink">{summary(item.stem, 48)}</p>
             <p className="mt-1 text-tiny text-ink-2">
               我的答案 <span className="text-wrong">{answerText(item.userAnswer)}</span>
               <span className="mx-1">·</span>
               正确 <span className="text-correct">{answerText(item.answer)}</span>
             </p>
-          </>
-        );
-        return (
-          <li key={item.questionId}>
-            {onReview ? (
-              <button
-                type="button" disabled={busy} onClick={() => onReview(item.questionId)}
-                className="block w-full text-left min-h-[48px] px-4 py-2 transition-colors duration-tap active:bg-surface-2"
-              >
-                {content}
-              </button>
-            ) : (
-              <div className="px-4 py-2">{content}</div>
-            )}
-            <ExplanationPanel questionId={item.questionId} explanation={item.explanation} aiGenerated={item.aiGenerated} />
-          </li>
-        );
-      })}
+          </button>
+          <ExplanationPanel questionId={item.questionId} explanation={item.explanation} aiGenerated={item.aiGenerated} />
+        </li>
+      ))}
     </ul>
   );
 }
@@ -148,14 +137,14 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
   }, [kind, id, reloadKey]);
 
   const startGroup = useCallback(async (options: NonNullable<GroupResult['nextPractice']> | {
-    mode: 'wrong'; questionId?: string; limit: number;
+    mode: 'wrong'; questionId?: string;
   }) => {
     if (!data) return;
     setStarting(options.mode === 'wrong' ? 'wrong' : 'next');
     setRetryError(null);
     try {
       const payload = await apiPost<{ group: { id: string } }>('/api/practice/groups', {
-        subjectId: data.subjectId,
+        ...(options.mode === 'wrong' ? { scope: { kind: data.kind, id: data.id } } : { subjectId: data.subjectId }),
         ...options,
       });
       window.location.assign(`/practice?group=${payload.group.id}`);
@@ -164,7 +153,7 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
       setStarting(null);
     }
   }, [data]);
-  const retryWrong = (questionId?: string) => startGroup({ mode: 'wrong', questionId, limit: 20 });
+  const retryWrong = (questionId?: string) => startGroup({ mode: 'wrong', questionId });
 
   if (loading) {
     return (
@@ -194,12 +183,11 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
   const total = isExam ? data.correct + data.wrongCount + data.unanswered : data.total;
   const correct = data.correct;
   const accuracy = total > 0 ? correct / total : 0;
-  const preset = EXAM_PRESETS[data.subjectId];
-  const passRatio = isExam ? data.passLine / data.total : preset.passLine / preset.totalScore;
+  const preset = data.subjectId && EXAM_PRESETS[data.subjectId];
+  const passRatio = isExam ? data.passLine / data.total : preset ? preset.passLine / preset.totalScore : 0.6;
   const scoreColor = isExam ? (data.passed ? 'text-correct' : 'text-wrong') : accuracyColor(accuracy, passRatio);
   const duration = data.usedSec === null ? '用时未记录' : `用时 ${humanDuration(data.usedSec)}`;
   const completion = isExam ? `未答 ${data.unanswered} 题` : data.skippedCount ? `跳过 ${data.skippedCount} 题` : '全部作答';
-  const groupId = data.kind === 'group' ? data.id : null;
   const praise = praiseFor(accuracy);
 
   return (
@@ -244,9 +232,9 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
           <h2 className="text-aux font-medium text-ink">
             错题（{data.wrongItems.length}）
           </h2>
-          <WrongList items={data.wrongItems} onReview={groupId ? retryWrong : undefined} busy={retrying} />
-          {groupId && data.wrongItems.length > 0 ? (
-            <p className="text-tiny text-ink-2">点任意错题可单独重答，原练习结果保留</p>
+          <WrongList items={data.wrongItems} onReview={retryWrong} busy={retrying} />
+          {data.wrongItems.length > 0 ? (
+            <p className="text-tiny text-ink-2">点任意错题可单独重答，原作答结果保留</p>
           ) : null}
         </section>
 

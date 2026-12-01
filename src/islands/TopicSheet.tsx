@@ -24,7 +24,8 @@ export function TopicSheet({ subject, groups, compact, currentGroup, disabled }:
   const [starting, setStarting] = useState<string | null>(null);
   const [failure, setFailure] = useState<{ key: string; message: string } | null>(null);
   const busy = starting !== null || disabled;
-  const resumable = groups.filter((group) => group.subjectId === subject.id && group.id !== currentGroup?.id);
+  const resumable = groups.filter((group) =>
+    (group.subjectId === null || group.subjectId === subject.id) && group.id !== currentGroup?.id);
   const passagesByType = new Map<QuestionType, PassageSummary[]>();
   for (const passage of subject.passages) {
     const list = passagesByType.get(passage.type as QuestionType) ?? [];
@@ -75,7 +76,7 @@ export function TopicSheet({ subject, groups, compact, currentGroup, disabled }:
                 href={`/practice?group=${group.id}`}
                 className="flex min-h-[44px] flex-wrap items-center justify-between gap-x-2 rounded-control px-2 text-aux text-brand hover:bg-brand-soft"
               >
-                <span>{label} · 已答 {group.answered}/{group.total}</span>
+                <span>{group.subjectId === null && '全部科目 · '}{label} · 已答 {group.answered}/{group.total}</span>
                 <time dateTime={group.updatedAt} className="text-tiny text-ink-2">{dateTime(group.updatedAt)}</time>
               </a>
             );

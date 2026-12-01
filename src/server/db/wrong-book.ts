@@ -6,9 +6,10 @@
  * 普通练习答对 → 不动 wrong_book
  */
 import { db } from './index.ts';
-import { MASTER_CONSECUTIVE_CORRECT } from '../../shared/constants.ts';
+import { expandTypeFilter, MASTER_CONSECUTIVE_CORRECT } from '../../shared/constants.ts';
 import type {
   QuestionType,
+  QuestionTypeFilter,
   SubjectId,
   WrongBookState,
   WrongItem,
@@ -99,7 +100,8 @@ export interface WrongFilter {
   userId: string;
   status: WrongStatus | 'all';
   subjectId?: SubjectId;
-  type?: QuestionType;
+  type?: QuestionTypeFilter;
+  questionId?: string;
   limit: number;
   offset: number;
 }
@@ -121,7 +123,7 @@ interface WrongItemRow {
   mastered_at: string | null;
 }
 
-export function list(filter: WrongFilter): { items: WrongItem[]; total: number } {
+function selection(filter: Omit<WrongFilter, 'limit' | 'offset'>) {
   const where: string[] = ['w.user_id = ?'];
   const params: unknown[] = [filter.userId];
   if (filter.status === 'pending') where.push('w.mastered_at IS NULL');
@@ -130,16 +132,24 @@ export function list(filter: WrongFilter): { items: WrongItem[]; total: number }
     where.push('q.subject_id = ?');
     params.push(filter.subjectId);
   }
-  if (filter.type) {
-    where.push('q.type = ?');
-    params.push(filter.type);
+  const types = expandTypeFilter(filter.type);
+  if (types.length) {
+    where.push(`q.type IN (${types.map(() => '?').join(', ')})`);
+    params.push(...types);
   }
-  const whereSql = where.join(' AND ');
+  if (filter.questionId) {
+    where.push('w.question_id = ?');
+    params.push(filter.questionId);
+  }
+  return { from: `FROM wrong_book w JOIN questions q ON q.id = w.question_id WHERE ${where.join(' AND ')}`, params };
+}
 
+const order = 'ORDER BY w.last_wrong_at DESC, w.question_id';
+
+export function list(filter: WrongFilter): { items: WrongItem[]; total: number } {
+  const { from, params } = selection(filter);
   const totalRow = db
-    .prepare(
-      `SELECT COUNT(*) AS c FROM wrong_book w JOIN questions q ON q.id = w.question_id WHERE ${whereSql}`,
-    )
+    .prepare(`SELECT COUNT(*) AS c ${from}`)
     .get(...params) as { c: number } | undefined;
 
   const rows = db
@@ -153,10 +163,7 @@ export function list(filter: WrongFilter): { items: WrongItem[]; total: number }
               q.stem AS stem, q.passage_id AS passage_id, w.wrong_count AS wrong_count,
               w.consecutive_correct AS consecutive_correct, w.last_wrong_at AS last_wrong_at,
               w.mastered_at AS mastered_at
-         FROM wrong_book w JOIN questions q ON q.id = w.question_id
-        WHERE ${whereSql}
-        ORDER BY w.last_wrong_at DESC, w.question_id
-        LIMIT ? OFFSET ?`,
+        ${from} ${order} LIMIT ? OFFSET ?`,
     )
     .all(...params, filter.limit, filter.offset) as WrongItemRow[];
 
@@ -193,17 +200,7 @@ export function summary(userId: string): { pendingCount: number; masteredCount: 
   return { pendingCount: row?.pending ?? 0, masteredCount: row?.mastered ?? 0 };
 }
 
-/** 待复习题 id（错题重练组用），按最近做错倒序 */
-export function listPendingIds(userId: string, limit: number, subjectId?: SubjectId): string[] {
-  const params: unknown[] = [userId];
-  let sql = `SELECT w.question_id AS id FROM wrong_book w JOIN questions q ON q.id = w.question_id
-              WHERE w.user_id = ? AND w.mastered_at IS NULL`;
-  if (subjectId) {
-    sql += ' AND q.subject_id = ?';
-    params.push(subjectId);
-  }
-  sql += ' ORDER BY w.last_wrong_at DESC LIMIT ?';
-  params.push(limit);
-  const rows = db.prepare(sql).all(...params) as Array<{ id: string }>;
-  return rows.map((row) => row.id);
+export function listIds(filter: Omit<WrongFilter, 'offset'>): string[] {
+  const { from, params } = selection(filter);
+  return db.prepare(`SELECT w.question_id ${from} ${order} LIMIT ?`).pluck().all(...params, filter.limit) as string[];
 }

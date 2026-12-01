@@ -4,7 +4,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MASTER_CONSECUTIVE_CORRECT, QUESTION_TYPES, TYPE_META } from '../shared/constants.ts';
-import type { FavoriteItem, SubjectId, WrongListData, WrongItem } from '../shared/types.ts';
+import type { FavoriteItem, WrongListData, WrongItem } from '../shared/types.ts';
 import { apiGet, apiPost, errorMessage } from '../lib/api.ts';
 import { normalizeQuestionText, relativeTime, summary } from '../lib/format.ts';
 import { ActionBar } from './ui/ActionBar.tsx';
@@ -121,13 +121,12 @@ export function WrongBoard({ initialTab, initialCount, aiEnabled }: WrongBoardPr
     if (items.length === 0 || busy) return;
     setBusy(true);
     setError(null);
-    const first = items[0];
-    const subjectForGroup: SubjectId =
-      subject !== 'all' ? (subject as SubjectId) : ((first?.subjectId as SubjectId) ?? 'autocontrol');
     try {
       const payload = await apiPost<{ group: { id: string } }>('/api/practice/groups', {
-        subjectId: subjectForGroup,
-        mode: tab === 'wrong' ? 'wrong' : 'favorite',
+        subjectId: subject === 'all' ? undefined : subject,
+        type: type === 'all' ? undefined : type,
+        status: tab === 'wrong' ? status : undefined,
+        mode: tab,
         limit: 20,
       });
       window.location.assign(`/practice?group=${payload.group.id}`);
@@ -135,7 +134,7 @@ export function WrongBoard({ initialTab, initialCount, aiEnabled }: WrongBoardPr
       setError(errorMessage(caught));
       setBusy(false);
     }
-  }, [items, busy, subject, tab]);
+  }, [items, busy, subject, type, status, tab]);
 
   const unfavorite = useCallback(async (questionId: string) => {
     try {

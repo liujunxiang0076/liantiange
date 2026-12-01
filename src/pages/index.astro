@@ -47,7 +47,7 @@ const resume = resumeRow
       total: resumeRow.total,
       answered: resumeRow.answered,
       label:
-        subjects.find((subject) => subject.id === resumeRow.subject_id)?.name ?? '练习',
+        subjects.find((subject) => subject.id === resumeRow.subject_id)?.name ?? '全部科目',
     }
   : null;
 // 焦点科目：有断点练习就是那一科，否则取已练最多的那一科（一屏只留 1 处大面积主色）

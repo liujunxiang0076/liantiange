@@ -92,7 +92,7 @@ function collectReviewItems(outcomes: PerQuestionOutcome[]) {
 
 export interface GroupResultInput {
   groupId: string;
-  subjectId: SubjectId;
+  subjectId: SubjectId | null;
   subjectName: string;
   total: number;
   usedSec: number;

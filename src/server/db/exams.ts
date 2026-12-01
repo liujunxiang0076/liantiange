@@ -2,9 +2,10 @@
  * exams 表访问层（卷面 / 答案草稿 / 交卷结果）。
  */
 import { db } from './index.ts';
-import type { ExamDTO, ExamPaper, ExamSection, SubjectId } from '../../shared/types.ts';
+import type { ExamAnswerChanges, ExamDraft, ExamDTO, ExamPaper, ExamSection, SubjectId } from '../../shared/types.ts';
 import { newExamId } from '../lib/id.ts';
 import { nowIso } from '../lib/time.ts';
+import { AppError } from '../middleware/error.ts';
 
 export interface ExamRow {
   id: string;
@@ -13,6 +14,7 @@ export interface ExamRow {
   paper: string;
   question_ids: string;
   answers: string;
+  answer_versions: string;
   score: number | null;
   total: number;
   passed: number | null;
@@ -27,7 +29,7 @@ export interface ExamRow {
 }
 
 const COLUMNS =
-  'id, user_id, subject_id, paper, question_ids, answers, score, total, passed, pass_line, duration_sec, started_at, first_answered_at, expires_at, submitted_at, auto_submitted, created_at';
+  'id, user_id, subject_id, paper, question_ids, answers, answer_versions, score, total, passed, pass_line, duration_sec, started_at, first_answered_at, expires_at, submitted_at, auto_submitted, created_at';
 
 function parseJsonArray(raw: string): string[] {
   try {
@@ -112,6 +114,7 @@ export function create(input: CreateExamInput): ExamRow {
     paper: JSON.stringify(input.paper),
     question_ids: JSON.stringify(input.questionIds),
     answers: '{}',
+    answer_versions: '{}',
     score: null,
     total: input.total,
     passed: null,
@@ -168,8 +171,29 @@ export function findActive(userId: string): ExamRow | null {
   return row ?? null;
 }
 
-export function saveAnswers(id: string, answers: Record<string, string[]>): void {
-  db.prepare('UPDATE exams SET answers = ? WHERE id = ?').run(JSON.stringify(answers), id);
+export function readDraft(exam: ExamRow): ExamDraft {
+  return { savedAnswers: parseAnswers(exam), answerVersions: JSON.parse(exam.answer_versions) };
+}
+
+/** 调用方在写事务内确认归属与截止时间。同一版本重传时，以首次确认的选择为准。 */
+export function saveAnswers(exam: ExamRow, changes: ExamAnswerChanges, firstAnsweredAt: string | null): ExamDraft {
+  const draft = readDraft(exam);
+  const onPaper = new Set(parseQuestionIds(exam));
+  let changed = false;
+  for (const [id, { version, value }] of Object.entries(changes)) {
+    if (!onPaper.has(id)) throw new AppError('INVALID_INPUT', '草稿中含有本场以外的题目');
+    if (version <= (draft.answerVersions[id] ?? 0)) continue;
+    draft.savedAnswers[id] = value;
+    draft.answerVersions[id] = version;
+    changed = true;
+  }
+  if (changed || (firstAnsweredAt && !exam.first_answered_at)) {
+    db.prepare(
+      `UPDATE exams SET answers = ?, answer_versions = ?, first_answered_at = COALESCE(first_answered_at, ?)
+        WHERE id = ?`,
+    ).run(JSON.stringify(draft.savedAnswers), JSON.stringify(draft.answerVersions), firstAnsweredAt, exam.id);
+  }
+  return draft;
 }
 
 export function recordFirstAnswer(id: string, userId: string, at: string): void {
@@ -185,24 +209,19 @@ export interface SubmitInput {
   score: number;
   passed: boolean;
   submittedAt: string;
-  firstAnsweredAt: string | null;
   autoSubmitted: boolean;
-  answers: Record<string, string[]>;
 }
 
 export function markSubmitted(input: SubmitInput): void {
   db.prepare(
     `UPDATE exams
-        SET score = ?, passed = ?, submitted_at = ?, auto_submitted = ?, answers = ?,
-            first_answered_at = COALESCE(first_answered_at, ?)
+        SET score = ?, passed = ?, submitted_at = ?, auto_submitted = ?
       WHERE id = ?`,
   ).run(
     input.score,
     input.passed ? 1 : 0,
     input.submittedAt,
     input.autoSubmitted ? 1 : 0,
-    JSON.stringify(input.answers),
-    input.firstAnsweredAt,
     input.id,
   );
 }
