@@ -6,10 +6,10 @@
     "cloze": 70,
     "reading_judge": 35,
     "reading_choice": 35,
-    "total": 276,
+    "total": 280,
     "grammar": 75,
     "translation": 60,
-    "category": 1
+    "category": 5
   },
   "warnings": [],
   "passages": [
@@ -7246,6 +7246,130 @@
       "explanation": null,
       "source": "english4.docx",
       "sortOrder": 559
+    },
+    {
+      "id": "en-category-002",
+      "type": "category",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "找出不同类别的词语",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bicycle"
+        },
+        {
+          "key": "B",
+          "text": "train"
+        },
+        {
+          "key": "C",
+          "text": "pencil"
+        },
+        {
+          "key": "D",
+          "text": "car"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 560
+    },
+    {
+      "id": "en-category-003",
+      "type": "category",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "找出不同类别的词语",
+      "options": [
+        {
+          "key": "A",
+          "text": "Guitar"
+        },
+        {
+          "key": "B",
+          "text": "river"
+        },
+        {
+          "key": "C",
+          "text": "forest"
+        },
+        {
+          "key": "D",
+          "text": "mountain"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 561
+    },
+    {
+      "id": "en-category-004",
+      "type": "category",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "找出不同类别的词语",
+      "options": [
+        {
+          "key": "A",
+          "text": "Breakfast"
+        },
+        {
+          "key": "B",
+          "text": "sofa"
+        },
+        {
+          "key": "C",
+          "text": "dinner"
+        },
+        {
+          "key": "D",
+          "text": "lunch"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 562
+    },
+    {
+      "id": "en-category-005",
+      "type": "category",
+      "subjectId": "english4",
+      "passageId": null,
+      "stem": "找出不同类别的词语",
+      "options": [
+        {
+          "key": "A",
+          "text": "Piano"
+        },
+        {
+          "key": "B",
+          "text": "giraffe"
+        },
+        {
+          "key": "C",
+          "text": "lion"
+        },
+        {
+          "key": "D",
+          "text": "elephant"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": null,
+      "source": "english4.docx",
+      "sortOrder": 563
     }
   ]
 }

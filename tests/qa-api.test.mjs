@@ -1043,7 +1043,7 @@ test('QA-R2-5 / OBS-3 口径一致：答错 2 题 + 白卷 38 题 → wrongCount
 // 五、数据完整性 / 泄答案红线
 // ============================================================================
 
-test('QA-16h /api/banks：9 行全部 ok=true，合计 559，待补充 4', async (t) => {
+test('QA-16h /api/banks：9 行全部 ok=true，合计 563，待补充 0', async (t) => {
   const banks = await call('/api/banks');
   assert.equal(banks.status, 200);
   const data = banks.payload.data;
@@ -1061,7 +1061,7 @@ test('QA-16h /api/banks：9 行全部 ok=true，合计 559，待补充 4', async
     'english4/reading_choice': 35,
     'english4/grammar': 75,
     'english4/translation': 60,
-    'english4/category': 1,
+    'english4/category': 5,
   };
   for (const [key, expected] of Object.entries(expectRows)) {
     const [subjectId, type] = key.split('/');
@@ -1069,11 +1069,10 @@ test('QA-16h /api/banks：9 行全部 ok=true，合计 559，待补充 4', async
     assert.ok(row, `缺少对账行 ${key}`);
     assert.equal(row.imported, expected, `${key} 题量不符`);
   }
-  assert.equal(data.summary.imported, 559);
+  assert.equal(data.summary.imported, 563);
   assert.equal(data.summary.ok, true);
-  assert.equal(data.pending.count, 4);
-  const pendingMap = Object.fromEntries((data.pending.items ?? []).map((item) => [item.group, item.count]));
-  assert.deepEqual(pendingMap, { '找出不同类别的词语': 4 });
+  assert.equal(data.pending.count, 0);
+  assert.deepEqual(data.pending.items, []);
 });
 
 test('QA-18 未作答题面（取题、建组、收藏）不得含答案或解析', async () => {

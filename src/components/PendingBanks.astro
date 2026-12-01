@@ -33,7 +33,7 @@ const { file, count, items } = Astro.props;
     }
   </ul>
 
-  <p class="mt-2 text-tiny text-ink-2">
-    原件中尚未找到这些题的答案标记，确认后可加入练习。
-  </p>
+  {count > 0 && (
+    <p class="mt-2 text-tiny text-ink-2">待补题目在确认答案后可加入练习。</p>
+  )}
 </section>

@@ -3,7 +3,7 @@
  *
  * 覆盖：
  *   · 题库 JSON 的题量 / 答案域 / 选项域 / 主键唯一（PRD 附录 A）
- *   · 原件有标记的新增题及其余 4 道待补充题
+ *   · 原件有标记的新增题及按词义核定的 4 道分类题
  *   · 模拟考卷面分值算式（PRD 8.1：英语 40 题 100 分、自控 50 题 100 分）
  *
  * 运行：node --test tests/qa-data.test.mjs
@@ -21,34 +21,40 @@ const allQuestions = [...ac.questions, ...en.questions];
 const countByType = (list, type) => list.filter((item) => item.type === type).length;
 
 // ---------------------------------------------------------------- 题量
-test('QA-16 九类正式题逐项对账（559 = 283 + 276）', () => {
+test('QA-16 九类正式题逐项对账（563 = 283 + 280）', () => {
   assert.equal(ac.questions.length, 283);
   assert.equal(countByType(ac.questions, 'judge'), 139);
   assert.equal(countByType(ac.questions, 'single'), 100);
   assert.equal(countByType(ac.questions, 'multiple'), 44);
   assert.equal(139 + 100 + 44, 283);
 
-  assert.equal(en.questions.length, 276);
+  assert.equal(en.questions.length, 280);
   assert.equal(countByType(en.questions, 'cloze'), 70);
   assert.equal(countByType(en.questions, 'reading_judge'), 35);
   assert.equal(countByType(en.questions, 'reading_choice'), 35);
   assert.equal(countByType(en.questions, 'grammar'), 75);
   assert.equal(countByType(en.questions, 'translation'), 60);
-  assert.equal(countByType(en.questions, 'category'), 1);
-  assert.equal(allQuestions.length, 559);
+  assert.equal(countByType(en.questions, 'category'), 5);
+  assert.equal(allQuestions.length, 563);
 });
 
-test('QA-16b 找不同第 2–5 题待补，第 1 题示例进入正式题库', () => {
-  assert.equal(pending.counts.total, 4);
-  assert.equal(pending.groups.length, 1);
-  const [group] = pending.groups;
-  assert.equal(group.group, '找出不同类别的词语');
-  assert.equal(group.count, 4);
-  assert.deepEqual(group.items.map((item) => item.sourceNumber), [2, 3, 4, 5]);
-  const [example] = en.questions.filter((item) => item.type === 'category');
+test('QA-16b 找不同保留原件示例，第 2–5 题的答案与核查词义一致', () => {
+  assert.equal(pending.counts.total, 0);
+  assert.deepEqual(pending.groups, []);
+  const [example, ...reviewed] = en.questions.filter((item) => item.type === 'category');
   assert.deepEqual(example.options.map((option) => option.text), ['noisy', 'dirty', 'beautiful', 'crowded']);
   assert.deepEqual(example.answer, ['C']);
-  for (const item of group.items) assert.notDeepEqual(item.options, example.options);
+  assert.deepEqual(reviewed.map(({ id, answer, options }) => [
+    id, answer, options.find(option => option.key === answer[0])?.text,
+  ]), [
+    ['en-category-002', ['C'], 'pencil'],
+    ['en-category-003', ['A'], 'Guitar'],
+    ['en-category-004', ['B'], 'sofa'],
+    ['en-category-005', ['A'], 'Piano'],
+  ]);
+  const { items } = readJson('data/source/english4-category-review.json');
+  assert.equal(items.length, reviewed.length);
+  for (const item of items) assert.ok(item.basis.includes(item.answerWord), item.answerWord);
 });
 
 test('QA-17 新增语法与翻译题按题号匹配原件可见标记', () => {

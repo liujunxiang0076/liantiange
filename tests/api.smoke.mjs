@@ -172,6 +172,6 @@ test('对账接口覆盖全部 9 种题型', async (t) => {
   const data = banks.payload.data;
   assert.equal(data.audit.length, 9);
   assert.ok(data.audit.every((row) => row.ok), '各题型的实际题数应与清单一致');
-  assert.equal(data.summary.imported, 559);
-  assert.equal(data.pending.count, 4);
+  assert.equal(data.summary.imported, 563);
+  assert.equal(data.pending.count, 0);
 });

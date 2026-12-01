@@ -1,0 +1,26 @@
+{
+  "source": "english4.docx",
+  "note": "找不同第 2–5 题在原件中仅列出词语。以下按常见词义核定，每题有三个词属于同一类别。",
+  "items": [
+    {
+      "words": ["Bicycle", "train", "pencil", "car"],
+      "answerWord": "pencil",
+      "basis": "Bicycle、train 和 car 都是交通工具，pencil 是文具。"
+    },
+    {
+      "words": ["Guitar", "river", "forest", "mountain"],
+      "answerWord": "Guitar",
+      "basis": "river、forest 和 mountain 都是自然景观，Guitar 是乐器。"
+    },
+    {
+      "words": ["Breakfast", "sofa", "dinner", "lunch"],
+      "answerWord": "sofa",
+      "basis": "Breakfast、dinner 和 lunch 都是一日三餐的名称，sofa 是家具。"
+    },
+    {
+      "words": ["Piano", "giraffe", "lion", "elephant"],
+      "answerWord": "Piano",
+      "basis": "giraffe、lion 和 elephant 都是动物，Piano 是乐器。"
+    }
+  ]
+}

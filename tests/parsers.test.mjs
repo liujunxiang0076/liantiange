@@ -73,17 +73,17 @@ test('题库 JSON 题量对账（硬断言）', () => {
   assert.equal(count(ac.questions, 'judge'), 139);
   assert.equal(count(ac.questions, 'single'), 100);
   assert.equal(count(ac.questions, 'multiple'), 44);
-  assert.equal(en.questions.length, 276, '英语 276');
+  assert.equal(en.questions.length, 280, '英语 280');
   assert.equal(count(en.questions, 'cloze'), 70);
   assert.equal(count(en.questions, 'reading_judge'), 35);
   assert.equal(count(en.questions, 'reading_choice'), 35);
   assert.equal(en.passages.length, 21, '21 篇');
-  assert.equal(pending.counts.total, 4, '待补充 4');
+  assert.equal(pending.counts.total, 0, '待补充 0');
 
   assert.equal(count(en.questions, 'grammar'), 75);
   assert.equal(count(en.questions, 'translation'), 60);
-  assert.equal(count(en.questions, 'category'), 1);
-  assert.deepEqual(pending.groups[0].items.map(q => q.sourceNumber), [2, 3, 4, 5]);
+  assert.equal(count(en.questions, 'category'), 5);
+  assert.deepEqual(pending.groups, []);
   const grammar64 = en.questions.find(q => q.id === 'en-grammar-064');
   assert.deepEqual(grammar64.answer, ['B']);
   assert.equal(grammar64.options[1].text, 'first two small oil');

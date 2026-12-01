@@ -4,8 +4,8 @@
  *
  * 硬断言（对不上就非 0 退出，绝不静默放过）：
  *   自控 283 = 判断 139（对 64 / 错 75）+ 单选 100（A/B/C/D 各 25）+ 多选 44
- *   英语 276 = 篇章题 140 + 语法 75 + 翻译 60 + 分类示例 1
- *   待补充 4 = 找不同类别第 2–5 题
+ *   英语 280 = 篇章题 140 + 语法 75 + 翻译 60 + 找不同 5（含示例 1）
+ *   待补充 0
  */
 import path from 'node:path';
 import { readJsonFile, projectRoot } from './lib/io.mjs';
@@ -187,7 +187,7 @@ async function main() {
     : `单选 ${acSingle}（A ${singleCounts[0]} / B ${singleCounts[1]} / C ${singleCounts[2]} / D ${singleCounts[3]}）`;
   const report = [
     `自控 ${acTotal} = 判断 ${acJudge}（对 ${judgeAnswers.T ?? 0} / 错 ${judgeAnswers.F ?? 0}）+ ${singleLine}+ 多选 ${acMultiple}`,
-    `英语 ${enTotal} = 完型 ${enPassageByType.cloze ?? 0} 篇×10 + 阅读判断 ${enPassageByType.reading_judge ?? 0} 篇×5 + 阅读选择 ${enPassageByType.reading_choice ?? 0} 篇×5 + 语法 ${enByType.grammar} + 翻译 ${enByType.translation} + 找不同教学示例 ${enByType.category}`,
+    `英语 ${enTotal} = 完型 ${enPassageByType.cloze ?? 0} 篇×10 + 阅读判断 ${enPassageByType.reading_judge ?? 0} 篇×5 + 阅读选择 ${enPassageByType.reading_choice ?? 0} 篇×5 + 语法 ${enByType.grammar} + 翻译 ${enByType.translation} + 找不同类别 ${enByType.category}`,
     `待补充 ${pendingTotal} = 语法 ${pendingByGroup['语法'] ?? 0} + 翻译 ${pendingByGroup['句子翻译选择'] ?? 0} + 找不同类别 ${pendingByGroup['找出不同类别的词语'] ?? 0}`,
   ];
 
