@@ -107,7 +107,7 @@ test('只有管理员可读写和测试配置，留空保留 Key，测试表单�
     assert.equal((await call(url, student, body)).status, 404);
   }
   assert.deepEqual((await call(adminApi, admin)).data, {
-    baseUrl: 'https://api.qnaigc.com/v1', model: 'qiniu/conatus-free', keyConfigured: false, todayCalls: 0, missing: 320,
+    baseUrl: 'https://api.qnaigc.com/v1', model: 'qiniu/conatus-free', keyConfigured: false, todayCalls: 0, missing: 324,
   });
   assert.equal((await call(adminApi + '/test', admin, {})).status, 409);
   assert.equal((await call(adminApi, admin, { ...config, baseUrl: 'file:///invalid' })).status, 400);
@@ -283,13 +283,13 @@ test('后台每次处理一题，与用户共用生成，写入竞争时保留�
   db.prepare('UPDATE questions SET explanation = ? WHERE id = ?').run('管理员已复核', id);
   gate.resolve();
   assert.deepEqual((await learner).data, { explanation: '管理员已复核', aiGenerated: false });
-  assert.deepEqual((await batch).data, { questionId: id, processed: 1, succeeded: 1, failed: 0, remaining: 319, error: null });
+  assert.deepEqual((await batch).data, { questionId: id, processed: 1, succeeded: 1, failed: 0, remaining: 323, error: null });
   reply = () => new Response('invalid_api_key', { status: 401 });
   const failed = (await call(adminApi + '/batch?after=' + id, admin, {})).data;
   assert.equal(failed.failed, 1);
-  assert.equal(failed.remaining, 319);
+  assert.equal(failed.remaining, 323);
   reply = () => completion();
   const next = (await call(adminApi + '/batch?after=' + failed.questionId, admin, {})).data;
   assert.notEqual(next.questionId, failed.questionId);
-  assert.equal(next.remaining, 318);
+  assert.equal(next.remaining, 322);
 });
