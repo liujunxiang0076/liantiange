@@ -10,12 +10,15 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { dev } from 'astro';
 import Database from 'better-sqlite3';
+import explanationSeeds from '../data/explanations.json' with { type: 'json' };
 import { createQaDatabase } from './qa-fixture.mjs';
 
 const require = createRequire(process.env.LT_PW_DIR ? path.resolve(process.env.LT_PW_DIR, 'package.json') : import.meta.url);
 const { chromium } = require('playwright-core');
 const questions = new Map(['autocontrol', 'english4'].flatMap(subject =>
-  JSON.parse(readFileSync(`data/banks/${subject}.json`, 'utf8')).questions.map(q => [q.id, q]),
+  JSON.parse(readFileSync(`data/banks/${subject}.json`, 'utf8')).questions.map(q => [
+    q.id, { ...q, explanation: q.explanation || explanationSeeds[q.id] || null },
+  ]),
 ));
 const green = 'rgb(22, 163, 74)';
 const red = 'rgb(220, 38, 38)';
@@ -181,7 +184,8 @@ test('错题筛选按科目、题型和状态组合生效，可展开详情并�
   await details.locator('summary').click();
   await details.getByText(`我的答案：${wrong}`, { exact: true }).waitFor();
   await details.getByText(`正确答案：${pending.answer.join('、')}`, { exact: true }).waitFor();
-  await details.getByText(`解析：${pending.explanation || '暂无解析'}`, { exact: true }).waitFor();
+  await details.getByRole('heading', { name: '解析', exact: true }).waitFor();
+  await details.getByText(pending.explanation || '暂无解析', { exact: true }).waitFor();
   for (const option of pending.options) {
     await details.getByText(`${option.key}. ${option.text}`, { exact: true }).waitFor();
   }
@@ -408,23 +412,23 @@ test('手机端五题保存、关页后，另一浏览器到期进入原成绩�
   assert.deepEqual(group.questions.map(q => q.id), paper.slice(0, 3).map(q => q.id));
 });
 
-test('草稿断网显示仅存本机，刷新重试后显示已保存，旧回执不能盖掉刚改的选项', async t => {
-  const { page, api } = await learner(t);
+test('断网草稿在新页仍显示仅存本机，联网重试后显示已保存，旧回执不能盖掉刚改的选项', async t => {
+  const { page: originalPage, api, context } = await learner(t);
   const { exam, questions: [first] } = await api('/api/exams', { subjectId: 'english4' });
   const path = '/api/exams/' + exam.id;
   const endpoint = '**' + path + '/answers';
-  await page.route(endpoint, route => route.abort());
+  await context.route(endpoint, route => route.abort());
+  await originalPage.goto('/exam');
+  await clickAnswer(originalPage, first, 'A');
+  await originalPage.getByText('仅存本机', { exact: true }).waitFor();
+  // 保留原页，避免 pagehide 的 keepalive 保存绕过拦截。新页共享本地草稿。
+  const page = await context.newPage();
   await page.goto('/exam');
-  await clickAnswer(page, first, 'A');
-  await page.getByText('仅存本机', { exact: true }).waitFor();
-  page.once('dialog', dialog => dialog.accept());
-  await page.reload();
   await page.getByText('仅存本机', { exact: true }).waitFor();
   let release;
   const waitForRelease = new Promise(resolve => { release = resolve; });
   let received;
   const firstResponse = new Promise(resolve => { received = resolve; });
-  await page.unroute(endpoint);
   await page.route(endpoint, async route => {
     const response = await route.fetch();
     if (route.request().postDataJSON().changes[first.id].value[0] === 'A') {
