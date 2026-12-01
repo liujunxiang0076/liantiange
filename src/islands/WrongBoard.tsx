@@ -164,8 +164,8 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
             />
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="relative min-w-0 flex-1">
+          <div className="flex items-center gap-2 md:flex-col md:items-start">
+            <div className="relative min-w-0 flex-1 md:w-full md:[&>[role=group]]:flex-wrap">
               <ChipRow
                 ariaLabel="按题型筛选"
                 options={TYPE_OPTIONS}
@@ -174,14 +174,14 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
                 bleed={false}
               />
               <div
-                className="pointer-events-none absolute inset-y-0 right-0 w-[56px] bg-gradient-to-l from-white via-white to-transparent"
+                className="pointer-events-none absolute inset-y-0 right-0 w-[56px] md:hidden bg-gradient-to-l from-white via-white to-transparent"
                 aria-hidden="true"
               />
             </div>
 
             {tab === 'wrong' ? (
               <>
-                <span className="h-[20px] w-px shrink-0 bg-line" aria-hidden="true" />
+                <span className="h-[20px] w-px shrink-0 bg-line md:hidden" aria-hidden="true" />
                 <div className="flex shrink-0 gap-2" role="group" aria-label="按状态筛选">
                   {STATUS_OPTIONS.map((option) => {
                     const selected = status === option.value;
