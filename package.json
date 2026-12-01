@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "start": "node ./dist/server/entry.mjs",
+    "smoke:live": "node scripts/smoke-live.mjs",
     "migrate": "node scripts/migrate.mjs",
     "parse:banks": "node scripts/parse-autocontrol.mjs && node scripts/parse-english4.mjs",
     "verify:banks": "node scripts/verify-banks.mjs",
