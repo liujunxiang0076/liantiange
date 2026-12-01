@@ -200,7 +200,7 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
             {tab === 'wrong' ? (
               <>
                 <span className="h-[20px] w-px shrink-0 bg-line md:hidden" aria-hidden="true" />
-                <div className="flex shrink-0 gap-2" role="group" aria-label="按状态筛选">
+                <div className="flex shrink-0 gap-2 md:w-full md:flex-wrap" role="group" aria-label="按状态筛选">
                   {STATUS_OPTIONS.map((option) => {
                     const selected = status === option.value;
                     return (
@@ -211,7 +211,7 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
                         onClick={() =>
                           setStatus(option.value === 'mastered' ? 'mastered' : 'pending')
                         }
-                        className={`flex h-[36px] items-center justify-center whitespace-nowrap rounded-full border px-3 text-aux transition-colors duration-tap ${
+                        className={`flex h-[36px] items-center justify-center whitespace-nowrap rounded-full border px-3 md:min-w-max md:shrink-0 md:px-4 text-aux transition-colors duration-tap ${
                           selected
                             ? 'border-brand bg-brand-soft text-brand'
                             : 'border-line bg-white text-ink-2'
