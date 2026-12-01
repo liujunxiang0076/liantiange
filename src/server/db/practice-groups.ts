@@ -15,7 +15,7 @@ import { nowIso } from '../lib/time.ts';
 export interface PracticeGroupRow {
   id: string;
   user_id: string;
-  subject_id: SubjectId;
+  subject_id: SubjectId | null;
   type: QuestionType | null;
   mode: PracticeMode;
   passage_id: string | null;
@@ -67,7 +67,7 @@ export function toDTO(row: PracticeGroupRow): PracticeGroupDTO {
 
 export interface CreateGroupInput {
   userId: string;
-  subjectId: SubjectId;
+  subjectId: SubjectId | null;
   type: QuestionType | null;
   mode: PracticeMode;
   passageId: string | null;

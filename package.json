@@ -20,7 +20,7 @@
     "create-user": "node scripts/create-user.mjs",
     "reset-password": "node scripts/reset-password.mjs",
     "setup": "pnpm migrate && pnpm parse:banks && pnpm verify:banks && pnpm import:banks",
-    "test": "node --test tests/grading.test.mjs tests/parsers.test.mjs tests/qa-grading.test.mjs tests/qa-data.test.mjs tests/api.smoke.mjs tests/ai-explanations.test.mjs tests/admin-rename.test.mjs tests/practice-progress.test.mjs",
+    "test": "node --test tests/grading.test.mjs tests/parsers.test.mjs tests/qa-grading.test.mjs tests/qa-data.test.mjs tests/api.smoke.mjs tests/ai-explanations.test.mjs tests/admin-rename.test.mjs tests/practice-progress.test.mjs tests/exam-drafts-and-review.test.mjs",
     "test:qa": "node --test tests/qa-grading.test.mjs tests/qa-data.test.mjs",
     "test:qa:api": "node --test tests/qa-api.test.mjs",
     "test:qa:e2e": "node tests/qa-e2e.mjs",

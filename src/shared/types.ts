@@ -131,7 +131,7 @@ export interface WrongBookEntry {
 
 export interface PracticeGroupDTO {
   id: string;
-  subjectId: SubjectId;
+  subjectId: SubjectId | null;
   type: QuestionType | null;
   mode: PracticeMode;
   origin: AttemptMode;
@@ -263,7 +263,7 @@ export interface GroupResult {
   correct: number;
   accuracy: number;
   usedSec: number;
-  subjectId: SubjectId;
+  subjectId: SubjectId | null;
   subjectName: string;
   byType: ResultByTypeRow[];
   wrongItems: ResultReviewItem[];
@@ -362,13 +362,19 @@ export interface ExamDTO {
   questionCount: number;
 }
 
-export interface ExamDetail {
+export type ExamAnswerChanges = Record<string, { version: number; value: string[] }>;
+
+export interface ExamDraft {
+  savedAnswers: Record<string, string[]>;
+  answerVersions: Record<string, number>;
+}
+
+export interface ExamDetail extends ExamDraft {
   exam: ExamDTO;
   structure: ExamSection[];
   passages: PassageDTO[];
   questions: QuestionDTO[];
-  savedAnswers: Record<string, string[]>;
-  remainingSec: number;
+  remainingSec?: number;
 }
 
 export interface ExamSubmitResult {

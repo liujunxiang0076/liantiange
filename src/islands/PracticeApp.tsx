@@ -626,7 +626,7 @@ function PracticeTopics({
   compact: boolean;
   disabled: boolean;
 }): JSX.Element {
-  const [subjectId, setSubjectId] = useState<string>(currentGroup.subjectId);
+  const [subjectId, setSubjectId] = useState<string>(currentGroup.subjectId ?? subjects[0]?.id ?? '');
   const subject = subjects.find((item) => item.id === subjectId);
   return (
     <div className="flex flex-col gap-2">

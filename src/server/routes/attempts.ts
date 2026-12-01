@@ -41,6 +41,8 @@ attemptRoutes.post('/', async (c) => {
   const group = body.groupId ? practiceGroupsDb.get(body.groupId, userId) : null;
   if (body.groupId && !group) throw new AppError('NOT_FOUND', '题组不存在');
   if (group && group.finished_at) throw new AppError('CONFLICT', '该练习组已结组');
+  const groupIndex = group ? practiceGroupsDb.parseQuestionIds(group).indexOf(question.id) : -1;
+  if (group && groupIndex < 0) throw new AppError('INVALID_INPUT', '该题不在本组中');
 
   const userAnswer = normalizeAnswer(body.answer, question.type);
   const correct = grade(question, userAnswer);
@@ -75,9 +77,7 @@ attemptRoutes.post('/', async (c) => {
 
     let groupState: AttemptResult['group'] = null;
     if (group) {
-      const questionIds = practiceGroupsDb.parseQuestionIds(group);
-      const index = questionIds.indexOf(question.id);
-      const nextCursor = index >= 0 ? Math.max(group.cursor, index + 1) : group.cursor;
+      const nextCursor = Math.max(group.cursor, groupIndex + 1);
       const answered = group.answered + 1;
       const correctCount = group.correct + (correct ? 1 : 0);
       practiceGroupsDb.touchCursor({

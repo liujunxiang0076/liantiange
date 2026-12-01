@@ -9,23 +9,24 @@ export interface ExamTimerProps {
   expiresAt: string;
   answered: number;
   total: number;
+  saveStatus?: string | null;
   onExpire: () => void;
 }
 
 const WARN_SECONDS = 5 * 60;
 
-export function ExamTimer({ expiresAt, answered, total, onExpire }: ExamTimerProps): JSX.Element {
+export function ExamTimer({ expiresAt, answered, total, saveStatus, onExpire }: ExamTimerProps): JSX.Element {
   const [remaining, setRemaining] = useState(() =>
-    Math.max(0, Math.round((Date.parse(expiresAt) - Date.now()) / 1000)),
+    Math.max(0, Math.ceil((Date.parse(expiresAt) - Date.now()) / 1000)),
   );
-  const firedRef = useRef(false);
+  const firedDeadline = useRef<string | null>(null);
 
   useEffect(() => {
     const tick = (): void => {
-      const next = Math.max(0, Math.round((Date.parse(expiresAt) - Date.now()) / 1000));
+      const next = Math.max(0, Math.ceil((Date.parse(expiresAt) - Date.now()) / 1000));
       setRemaining(next);
-      if (next <= 0 && !firedRef.current) {
-        firedRef.current = true;
+      if (next <= 0 && firedDeadline.current !== expiresAt) {
+        firedDeadline.current = expiresAt;
         onExpire();
       }
     };
@@ -43,6 +44,7 @@ export function ExamTimer({ expiresAt, answered, total, onExpire }: ExamTimerPro
     >
       <p className="text-aux text-ink-2">
         已答 <span className="tabular-nums text-ink">{answered}</span> / {total}
+        <span role="status" className="ml-2 text-tiny">{saveStatus}</span>
         <span className="ml-2 text-tiny">离开页面后仍会计时</span>
       </p>
       <p

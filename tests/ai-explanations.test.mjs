@@ -137,6 +137,7 @@ test('只有管理员可读写和测试配置，留空保留 Key，测试表单�
 test('同时生成只发一次，提交、续练、结果和错题本都读回同一份解析', async () => {
   const id = 'en-rchoice-01-q01';
   await configure();
+  assert.equal((await answer(id)).data.correct, false);
   const group = (await call('/api/practice/groups', student, { subjectId: 'english4', mode: 'wrong', questionId: id })).data;
   assert.ok(!('explanation' in group.questions[0]));
   assert.equal((await answer(id, { groupId: group.group.id })).data.explanation, null);

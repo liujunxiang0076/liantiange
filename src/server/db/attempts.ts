@@ -94,6 +94,17 @@ export function answerOf(row: AttemptRow): string[] {
   return parseAnswer(row.user_answer);
 }
 
+/** 结果页和结果重练共用。旧记录若同题有多条流水，取最后一次，空答计为跳过。 */
+export function resultAnswers(rows: AttemptRow[]) {
+  const byQuestion = new Map<string, { userAnswer: string[]; isCorrect: boolean }>();
+  for (const row of rows) {
+    const userAnswer = answerOf(row);
+    if (userAnswer.length) byQuestion.set(row.question_id, { userAnswer, isCorrect: row.is_correct === 1 });
+    else byQuestion.delete(row.question_id);
+  }
+  return byQuestion;
+}
+
 /** 最近作答过的题 id（随机练习排除用） */
 export function recentQuestionIds(userId: string, limit: number): string[] {
   const rows = db

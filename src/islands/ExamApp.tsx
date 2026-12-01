@@ -3,22 +3,20 @@
  *
  * 红线：
  *  1) 考试中不判分、不下发/不展示答案与解析（复用 QuestionCard 时 result 恒为 null）
- *  2) 每选一题立刻写本地草稿 localStorage['lt:exam:answers:<examId>']，
- *     进入考试时与 savedAnswers 合并（本地优先），超时/断网也能救回
+ *  2) 选项先存本机，再逐题按版本同步；超时以服务端已确认的选项判分
  *  3) 倒计时以服务端 expiresAt 为唯一基准；到点自动交卷；409 EXAM_EXPIRED 时读 details.resultUrl 直接跳
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EXAM_PRESETS } from '../shared/constants.ts';
 import type {
+  ExamDetail,
   ExamDTO,
-  ExamSection,
   ExamSubmitResult,
-  PassageDTO,
-  QuestionDTO,
   SubjectId,
 } from '../shared/types.ts';
 import { ApiError, apiGet, apiPost, errorMessage } from '../lib/api.ts';
 import { STORAGE_KEYS, readJson, removeKey, writeJson } from '../lib/storage.ts';
+import { useExamDraft } from '../lib/useExamDraft.ts';
 import { BottomSheet } from './ui/BottomSheet.tsx';
 import { ActionBar, BarButton } from './ui/ActionBar.tsx';
 import { ErrorLine } from './ui/ErrorLine.tsx';
@@ -32,28 +30,24 @@ import { QuestionCard } from './practice/QuestionCard.tsx';
 
 type Phase = 'loading' | 'intro' | 'taking' | 'error';
 
-interface ExamPayload {
-  exam: ExamDTO;
-  structure: ExamSection[];
-  passages: PassageDTO[];
-  questions: QuestionDTO[];
-  savedAnswers: Record<string, string[]>;
-  remainingSec?: number;
-}
-
 interface ActiveResponse {
   exam: ExamDTO | null;
   remainingSec: number;
   autoSubmitted?: boolean;
 }
 
+// 服务端返回的剩余时长可用于本机倒计时，即使两台设备的系统时钟有偏差。
+function localDeadline(detail: ExamDetail): number {
+  return Date.now() + Math.max(1, detail.remainingSec ?? detail.exam.durationSec) * 1000;
+}
+
 export function ExamApp(): JSX.Element {
   const [phase, setPhase] = useState<Phase>('loading');
   const [subjectId, setSubjectId] = useState<SubjectId>('english4');
   const [durationMin, setDurationMin] = useState<number>(EXAM_PRESETS.english4.defaultDurationMin);
-  const [payload, setPayload] = useState<ExamPayload | null>(null);
+  const [payload, setPayload] = useState<ExamDetail | null>(null);
+  const [deadline, setDeadline] = useState(0);
   const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [marks, setMarks] = useState<Set<string>>(new Set());
   const [sheetOpen, setSheetOpen] = useState(false);
   const [passageOpen, setPassageOpen] = useState(false);
@@ -64,30 +58,29 @@ export function ExamApp(): JSX.Element {
   const [autoNotice, setAutoNotice] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const submittedRef = useRef(false);
-  const firstAnsweredAt = useRef<string | null>(null);
+  const goToResult = useCallback((id: string, url: string) => {
+    submittedRef.current = true;
+    removeKey(STORAGE_KEYS.examAnswers(id));
+    removeKey(STORAGE_KEYS.examMarks(id));
+    removeKey(STORAGE_KEYS.examFirstAnswer(id));
+    window.location.assign(url);
+  }, []);
+  const { restore, choose, answers, status: saveStatus, pending, firstAnsweredAt } = useExamDraft(submitting, goToResult);
 
   const questions = payload?.questions ?? [];
   const total = questions.length;
   const current = questions[index] ?? null;
   const exam = payload?.exam ?? null;
 
-  const hydrate = useCallback((detail: ExamPayload) => {
+  const hydrate = useCallback((detail: ExamDetail) => {
     setPayload(detail);
-    firstAnsweredAt.current = readJson<string | null>(STORAGE_KEYS.examFirstAnswer(detail.exam.id), null);
-    const stored = readJson<Record<string, string[]>>(
-      STORAGE_KEYS.examAnswers(detail.exam.id),
-      {},
-    );
-    const merged: Record<string, string[]> = { ...detail.savedAnswers };
-    for (const [questionId, value] of Object.entries(stored)) {
-      if (Array.isArray(value)) merged[questionId] = value;
-    }
-    setAnswers(merged);
+    setDeadline(localDeadline(detail));
+    restore(detail);
     const storedMarks = readJson<string[]>(STORAGE_KEYS.examMarks(detail.exam.id), []);
     setMarks(new Set(Array.isArray(storedMarks) ? storedMarks : []));
     setIndex(0);
     setPhase('taking');
-  }, []);
+  }, [restore]);
 
   // ---------- 启动：有未交卷考试直接续考 ----------
   useEffect(() => {
@@ -99,16 +92,16 @@ export function ExamApp(): JSX.Element {
         if (!active) return;
         if (currentExam.exam) {
           if (currentExam.exam.submittedAt) {
-            window.location.assign(`/result?exam=${currentExam.exam.id}`);
+            goToResult(currentExam.exam.id, `/result?exam=${currentExam.exam.id}`);
             return;
           }
-          const detail = await apiGet<ExamPayload>(
+          const detail = await apiGet<ExamDetail>(
             `/api/exams/${currentExam.exam.id}`,
             controller.signal,
           );
           if (!active) return;
           if (detail.exam.submittedAt) {
-            window.location.assign(`/result?exam=${detail.exam.id}`);
+            goToResult(detail.exam.id, `/result?exam=${detail.exam.id}`);
             return;
           }
           hydrate(detail);
@@ -126,14 +119,14 @@ export function ExamApp(): JSX.Element {
       active = false;
       controller.abort();
     };
-  }, [hydrate, reloadKey]);
+  }, [hydrate, reloadKey, goToResult]);
 
   // ---------- 组卷 ----------
   const start = useCallback(async () => {
     setBusy(true);
     setError(null);
     try {
-      const created = await apiPost<ExamPayload>('/api/exams', { subjectId, durationMin });
+      const created = await apiPost<ExamDetail>('/api/exams', { subjectId, durationMin });
       hydrate(created);
       setBusy(false);
     } catch (caught) {
@@ -143,29 +136,14 @@ export function ExamApp(): JSX.Element {
   }, [subjectId, durationMin, hydrate]);
 
   // ---------- 作答（考试中不判分） ----------
-  const select = useCallback(
-    (key: string) => {
-      if (!current || !exam) return;
-      const previous = answers[current.id] ?? [];
-      const next =
-        current.type === 'multiple'
-          ? previous.includes(key)
-            ? previous.filter((item) => item !== key)
-            : [...previous, key]
-          : [key];
-      const merged = { ...answers, [current.id]: next };
-      if (!firstAnsweredAt.current && next.length && !Object.values(answers).some((value) => value.length > 0)) {
-        firstAnsweredAt.current = new Date().toISOString();
-        writeJson(STORAGE_KEYS.examFirstAnswer(exam.id), firstAnsweredAt.current);
-        void apiPost(`/api/exams/${exam.id}/first-answer`, {}).catch(() => {
-          // 离线时保留首答时间，交卷请求会一并补传。
-        });
-      }
-      setAnswers(merged);
-      writeJson(STORAGE_KEYS.examAnswers(exam.id), merged);
-    },
-    [current, exam, answers],
-  );
+  const select = (key: string) => {
+    if (!current || submittedRef.current || Date.now() >= deadline) return;
+    const previous = answers[current.id] ?? [];
+    const next = current.type === 'multiple'
+      ? previous.includes(key) ? previous.filter(item => item !== key) : [...previous, key]
+      : [key];
+    choose(current.id, next);
+  };
 
   const toggleMark = useCallback(() => {
     if (!current || !exam) return;
@@ -189,25 +167,31 @@ export function ExamApp(): JSX.Element {
       if (!exam || submittedRef.current) return;
       submittedRef.current = true;
       setSubmitting(true);
+      setError(null);
       setConfirmOpen(false);
       if (auto) setAutoNotice(true);
       try {
+        if (auto) {
+          // 读考试详情让服务端核实截止时间。手机时钟提前也不会误触手动交卷。
+          const detail = await apiGet<ExamDetail>(`/api/exams/${exam.id}`);
+          if (detail.exam.submittedAt) {
+            goToResult(exam.id, `/result?exam=${exam.id}`);
+          } else {
+            setDeadline(localDeadline(detail));
+            submittedRef.current = false;
+            setSubmitting(false);
+            setAutoNotice(false);
+          }
+          return;
+        }
         const result = await apiPost<ExamSubmitResult>(`/api/exams/${exam.id}/submit`, {
-          answers,
-          clientSubmittedAt: new Date().toISOString(),
-          firstAnsweredAt: firstAnsweredAt.current ?? undefined,
+          changes: pending, firstAnsweredAt,
         });
-        removeKey(STORAGE_KEYS.examAnswers(exam.id));
-        removeKey(STORAGE_KEYS.examMarks(exam.id));
-        removeKey(STORAGE_KEYS.examFirstAnswer(exam.id));
-        window.location.assign(result.resultUrl);
+        goToResult(exam.id, result.resultUrl);
       } catch (caught) {
         if (caught instanceof ApiError && caught.code === 'EXAM_EXPIRED') {
           const details = caught.details as { resultUrl?: string } | null;
-          removeKey(STORAGE_KEYS.examAnswers(exam.id));
-          removeKey(STORAGE_KEYS.examMarks(exam.id));
-          removeKey(STORAGE_KEYS.examFirstAnswer(exam.id));
-          window.location.assign(details?.resultUrl ?? `/result?exam=${exam.id}`);
+          goToResult(exam.id, details?.resultUrl ?? `/result?exam=${exam.id}`);
           return;
         }
         submittedRef.current = false;
@@ -215,12 +199,18 @@ export function ExamApp(): JSX.Element {
         setError(errorMessage(caught));
       }
     },
-    [exam, answers],
+    [exam, pending, firstAnsweredAt, goToResult],
   );
 
   const onExpire = useCallback(() => {
     void submit(true);
   }, [submit]);
+
+  useEffect(() => {
+    if (!autoNotice || submitting) return;
+    window.addEventListener('online', onExpire);
+    return () => window.removeEventListener('online', onExpire);
+  }, [autoNotice, submitting, onExpire]);
 
   useEffect(() => {
     if (phase !== 'taking') return;
@@ -313,15 +303,16 @@ export function ExamApp(): JSX.Element {
 
         <div className="min-w-0 flex-1">
           <ExamTimer
-            expiresAt={exam.expiresAt}
+            expiresAt={new Date(deadline).toISOString()}
             answered={answeredCount}
             total={total}
+            saveStatus={saveStatus}
             onExpire={onExpire}
           />
 
           {autoNotice ? (
             <p className="mt-2 rounded-control border border-wrong-line bg-wrong-soft px-4 py-2 text-aux text-wrong">
-              时间到，已自动交卷
+              考试时间已到，正在获取成绩
             </p>
           ) : null}
 
@@ -358,7 +349,7 @@ export function ExamApp(): JSX.Element {
             </div>
 
             {answered ? null : <p className="mt-2 text-tiny text-ink-2">本题未作答，可以直接跳过</p>}
-            {error ? <ErrorLine message={error} /> : null}
+            {error ? <ErrorLine message={error} onRetry={autoNotice ? onExpire : undefined} /> : null}
           </div>
         </div>
 

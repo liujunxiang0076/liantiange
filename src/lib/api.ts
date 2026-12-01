@@ -25,6 +25,7 @@ export interface ApiOptions {
   method?: 'GET' | 'POST' | 'DELETE';
   json?: unknown;
   signal?: AbortSignal;
+  keepalive?: boolean;
 }
 
 function redirectToLogin(): void {
@@ -42,6 +43,7 @@ export async function api<T>(path: string, opts: ApiOptions = {}): Promise<T> {
     credentials: 'same-origin',
     headers,
     signal: opts.signal,
+    keepalive: opts.keepalive,
   };
   if (opts.json !== undefined) {
     headers['content-type'] = 'application/json';
