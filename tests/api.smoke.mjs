@@ -1,41 +1,21 @@
 /**
- * 端到端冒烟（需要 `pnpm dev` 已启动；未启动则整体 skip）：
- * 登录 → 取题（无 answer）→ 建组 → 判分 → 错题本 → 考试交卷 → 统计。
- *
- * 环境变量：LT_BASE（默认 http://localhost:4321）/ LT_EMAIL / LT_PASSWORD
+ * 登录 → 取题 → 建组 → 判分 → 错题本 → 考试交卷 → 统计。
+ * 默认使用临时库与临时账号。显式指定 LT_BASE 时使用该 QA 服务，
+ * 线上式 HTTP 写路径仍需 LT_ALLOW_MUTATION=1。
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import seeds from '../data/explanations.json' with { type: 'json' };
 
-const BASE = process.env.LT_BASE ?? 'http://localhost:4321';
-const EMAIL = process.env.LT_EMAIL ?? 'admin@liantiange.local';
-const PASSWORD = process.env.LT_PASSWORD ?? 'liantiange2026';
+import { qaApiTarget } from './qa-fixture.mjs';
 
-/**
- * 写库开关。默认关闭：本脚本的「判分」与「组卷交卷」会真实写 attempts / exams /
- * wrong_book。若直接打默认的 4321（真实开发库），每跑一次就留下 50 条空作答
- * attempts 和 1 场 0 分考试，污染统计与错题本。
- * 想跑写路径请指向隔离库，例如：
- *   DB_PATH=data/qa.db PORT=4399 pnpm dev
- *   LT_BASE=http://127.0.0.1:4399 LT_ALLOW_MUTATION=1 pnpm test
- */
-const ALLOW_MUTATION = process.env.LT_ALLOW_MUTATION === '1';
-
+const target = await qaApiTarget();
+const { base: BASE, email: EMAIL, password: PASSWORD, mutate: ALLOW_MUTATION, request } = target;
 let cookie = '';
-let reachable = false;
-
-async function probe() {
-  try {
-    const response = await fetch(`${BASE}/api/health`, { signal: AbortSignal.timeout(2000) });
-    return response.ok;
-  } catch {
-    return false;
-  }
-}
+test.after(() => target.close?.());
 
 async function call(path, options = {}) {
-  const response = await fetch(`${BASE}${path}`, {
+  const response = await request(`${BASE}${path}`, {
     ...options,
     headers: {
       accept: 'application/json',
@@ -55,9 +35,7 @@ async function call(path, options = {}) {
 }
 
 test.before(async () => {
-  reachable = await probe();
-  if (!reachable) return;
-  const response = await fetch(`${BASE}/api/auth/login`, {
+  const response = await request(`${BASE}/api/auth/login`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ email: EMAIL, password: PASSWORD }),
@@ -68,18 +46,16 @@ test.before(async () => {
 });
 
 test('健康检查与未登录 401', async (t) => {
-  if (!reachable) return t.skip('服务未启动');
   const health = await call('/api/health');
   assert.equal(health.status, 200);
   assert.equal(health.payload.error, null);
   assert.equal(health.payload.data.ok, true);
 
-  const unauthorized = await fetch(`${BASE}/api/wrong`);
+  const unauthorized = await request(`${BASE}/api/wrong`);
   assert.equal(unauthorized.status, 401);
 });
 
 test('取题接口物理上不含答案', async (t) => {
-  if (!reachable) return t.skip('服务未启动');
   const result = await call('/api/questions?subject=autocontrol&type=judge&limit=5');
   assert.equal(result.status, 200);
   assert.equal(result.text.includes('"answer"'), false, '响应体不能含 answer');
@@ -88,7 +64,6 @@ test('取题接口物理上不含答案', async (t) => {
 });
 
 test('建组 → 判分 → 错题本 → 结果页', async (t) => {
-  if (!reachable) return t.skip('服务未启动');
   if (!ALLOW_MUTATION) return t.skip('写库用例需 LT_ALLOW_MUTATION=1（防止污染真实库）');
 
   const created = await call('/api/practice/groups', {
@@ -146,7 +121,6 @@ test('建组 → 判分 → 错题本 → 结果页', async (t) => {
 });
 
 test('组卷 → 交卷（幂等）→ 统计', async (t) => {
-  if (!reachable) return t.skip('服务未启动');
   if (!ALLOW_MUTATION) return t.skip('写库用例需 LT_ALLOW_MUTATION=1（防止污染真实库）');
 
   const active = await call('/api/exams/active');
@@ -189,7 +163,6 @@ test('组卷 → 交卷（幂等）→ 统计', async (t) => {
 });
 
 test('对账接口覆盖全部 9 种题型', async (t) => {
-  if (!reachable) return t.skip('服务未启动');
   const banks = await call('/api/banks');
   if (EMAIL !== 'admin@liantiange.local') {
     assert.equal(banks.status, 404);

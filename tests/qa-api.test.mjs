@@ -1,21 +1,7 @@
 /**
- * QA 独立 API 回归（需要 dev server 已启动）。
- *
- * 设计原则：
- *   1. 只读用例默认执行（鉴权/对账/泄答案/卷面结构），任何环境都能安全跑。
- *   2. 会改库的用例（判分、错题本、考试、改密码、超时）必须显式开启：
- *        LT_ALLOW_MUTATION=1 LT_BASE=http://127.0.0.1:4399 LT_DB=data/qa.db \
- *        node --test tests/qa-api.test.mjs
- *      为了不污染真实使用库，建议用「复制库 + 独立端口」启动服务。
- *   3. 期望值一律来自 PRD / ARCHITECTURE 与题库真源（data/banks/*.json），
- *      不复用开发自写用例的断言。
- *
- * 环境变量：
- *   LT_BASE            默认 http://127.0.0.1:4321
- *   LT_EMAIL           默认 admin@liantiange.local
- *   LT_PASSWORD        默认 liantiange2026
- *   LT_DB              默认 data/liantiange.db（仅 mutation 用例需要直连）
- *   LT_ALLOW_MUTATION  默认 0；为 1 才跑写库用例
+ * QA 接口回归。默认在临时 SQLite 库中导入题库、创建临时账号，通过应用的
+ * Hono 请求入口运行全部检查。也可用 LT_BASE 指定已启动的 QA 服务，
+ * 此时写库用例需要 LT_ALLOW_MUTATION=1、LT_DB 以及对应的登录凭据。
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,11 +9,11 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 
-const BASE = process.env.LT_BASE ?? 'http://127.0.0.1:4321';
-const EMAIL = process.env.LT_EMAIL ?? 'admin@liantiange.local';
-const PASSWORD = process.env.LT_PASSWORD ?? 'liantiange2026';
-const DB_FILE = process.env.LT_DB ?? 'data/liantiange.db';
-const MUTATE = process.env.LT_ALLOW_MUTATION === '1';
+import { qaApiTarget } from './qa-fixture.mjs';
+
+const target = await qaApiTarget();
+const { base: BASE, email: EMAIL, password: PASSWORD, dbPath: DB_FILE, mutate: MUTATE, request } = target;
+if (MUTATE && !DB_FILE) throw new Error('HTTP 写库回归需要 LT_DB 指向隔离库');
 const SESSION_SECRET =
   process.env.SESSION_SECRET ??
   (/^SESSION_SECRET=(.+)$/m.exec(fs.existsSync('.env') ? fs.readFileSync('.env', 'utf8') : '')?.[1] ?? '');
@@ -55,20 +41,11 @@ const wrongAnswerFor = (questionId) => {
 /** 每次运行换一个 IP，避免限流用例在「连跑同一个库」时互相影响 */
 const randomIp = (prefix) => `${prefix}.${Math.floor(Math.random() * 250) + 1}`;
 
-let reachable = false;
 let cookie = '';
 let userId = '';
 let db = null;
 
-const skipIfNoServer = (t) => {
-  if (!reachable) {
-    t.skip(`服务未启动（${BASE}）`);
-    return true;
-  }
-  return false;
-};
 const skipIfNoMutation = (t) => {
-  if (skipIfNoServer(t)) return true;
   if (!MUTATE) {
     t.skip('写库用例默认关闭：设 LT_ALLOW_MUTATION=1 并指向隔离库');
     return true;
@@ -81,7 +58,7 @@ async function call(path, options = {}) {
   const sessionCookie = options.cookie === undefined ? cookie : options.cookie;
   if (sessionCookie) headers.cookie = sessionCookie;
   if (options.body !== undefined) headers['content-type'] = 'application/json';
-  const response = await fetch(`${BASE}${path}`, {
+  const response = await request(`${BASE}${path}`, {
     method: options.method ?? 'GET',
     headers,
     ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
@@ -97,7 +74,7 @@ async function call(path, options = {}) {
 }
 
 async function login(password = PASSWORD, options = {}) {
-  const response = await fetch(`${BASE}/api/auth/login`, {
+  const response = await request(`${BASE}/api/auth/login`, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
@@ -111,7 +88,7 @@ async function login(password = PASSWORD, options = {}) {
 
 function openDb() {
   if (db) return db;
-  if (!fs.existsSync(DB_FILE)) return null;
+  if (!MUTATE || !DB_FILE || !fs.existsSync(DB_FILE)) return null;
   // 同步 require，避免顶层 await 影响 node:test 结构
   const require = createRequire(import.meta.url);
   const Database = require('better-sqlite3');
@@ -142,13 +119,8 @@ const finishActiveExam = async () => {
 };
 
 test.before(async () => {
-  try {
-    const health = await fetch(`${BASE}/api/health`, { signal: AbortSignal.timeout(2500) });
-    reachable = health.ok;
-  } catch {
-    reachable = false;
-  }
-  if (!reachable) return;
+  const health = await request(`${BASE}/api/health`, { signal: AbortSignal.timeout(2500) });
+  assert.equal(health.status, 200, 'QA 接口应可用');
   const session = await login();
   if (session.status !== 200) throw new Error(`登录失败（${session.status}），请检查账号密码/限流`);
   cookie = session.cookie;
@@ -186,7 +158,6 @@ const PROTECTED_ENDPOINTS = [
 ];
 
 test('QA-13a 未登录访问 23 个受保护端点全部 401 UNAUTHORIZED', async (t) => {
-  if (skipIfNoServer(t)) return;
   const failures = [];
   for (const [method, path] of PROTECTED_ENDPOINTS) {
     const result = await call(path, { method, cookie: '' });
@@ -198,7 +169,6 @@ test('QA-13a 未登录访问 23 个受保护端点全部 401 UNAUTHORIZED', asyn
 });
 
 test('QA-13b 公开端点：health 无需登录、login 无需登录', async (t) => {
-  if (skipIfNoServer(t)) return;
   const health = await call('/api/health', { cookie: '' });
   assert.equal(health.status, 200);
   assert.equal(health.payload.data.ok, true);
@@ -207,7 +177,6 @@ test('QA-13b 公开端点：health 无需登录、login 无需登录', async (t)
 });
 
 test('QA-13c 伪造 token → 401，且不泄露账号信息', async (t) => {
-  if (skipIfNoServer(t)) return;
   const forged = await call('/api/auth/me', { cookie: 'lt_session=deadbeefdeadbeefdeadbeefdeadbeef' });
   assert.equal(forged.status, 401);
   assert.equal(forged.payload.error.code, 'UNAUTHORIZED');
@@ -377,90 +346,75 @@ test('QA-5 答错：wrong_count+1、consecutive_correct=0、重新进待复习',
   );
 });
 
-test('QA-6 错题重练连对 2 次 → mastered_at 落库并移出待复习', async (t) => {
-  if (skipIfNoMutation(t)) return;
+async function submitAnswer(questionId, answer, groupId) {
+  const result = await call('/api/attempts', { method: 'POST', body: { questionId, answer, groupId } });
+  assert.equal(result.status, 200, JSON.stringify(result.payload?.error));
+  return result.payload.data;
+}
+
+async function reviewOnce(questionId, answer) {
   const group = await call('/api/practice/groups', {
-    method: 'POST',
-    body: { subjectId: 'autocontrol', mode: 'wrong', limit: 20 },
+    method: 'POST', body: { subjectId: 'autocontrol', mode: 'wrong', questionId },
   });
-  assert.equal(group.status, 201, JSON.stringify(group.payload?.error ?? null));
-  const groupId = group.payload.data.group.id;
-  const target = group.payload.data.questions[0].id; // 最近做错的那道，必然在待复习中
+  assert.equal(group.status, 201, JSON.stringify(group.payload?.error));
+  assert.deepEqual(group.payload.data.questions.map(q => q.id), [questionId]);
+  return submitAnswer(questionId, answer, group.payload.data.group.id);
+}
+
+test('QA-6 跨两次错题重练连对 2 次 → 已掌握并移出待复习', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  const target = 'ac-judge-101';
   const answer = answerOf(target);
+  await submitAnswer(target, wrongAnswerFor(target));
   const pendingBefore = await pendingCount();
 
-  const first = await call('/api/attempts', { method: 'POST', body: { questionId: target, answer, groupId } });
-  assert.equal(first.payload.data.correct, true);
-  assert.equal(first.payload.data.wrongBook.consecutiveCorrect, 1, '第 1 次答对：连对 1');
-  assert.equal(first.payload.data.wrongBook.masteredAt, null, '连对 1 次还不能销号');
+  const first = await reviewOnce(target, answer);
+  assert.equal(first.correct, true);
+  assert.equal(first.wrongBook.consecutiveCorrect, 1);
+  assert.equal(first.wrongBook.masteredAt, null);
 
-  const second = await call('/api/attempts', { method: 'POST', body: { questionId: target, answer, groupId } });
-  assert.equal(second.payload.data.wrongBook.consecutiveCorrect, 2, '第 2 次答对：连对 2');
-  assert.ok(second.payload.data.wrongBook.masteredAt, '连对 2 次必须写 mastered_at');
-
+  const second = await reviewOnce(target, answer);
+  assert.equal(second.wrongBook.consecutiveCorrect, 2);
+  assert.ok(second.wrongBook.masteredAt);
   const row = wrongRow(target);
-  assert.ok(row.mastered_at, 'mastered_at 必须真的落库');
+  assert.equal(row.mastered_at, second.wrongBook.masteredAt);
   assert.ok(row.wrong_count >= 1, '历史 wrong_count 不清零');
-
-  const pendingAfter = await pendingCount();
-  assert.equal(pendingAfter, pendingBefore - 1, '已掌握题必须移出待复习（待复习数 -1）');
+  assert.equal(await pendingCount(), pendingBefore - 1);
 });
 
-test('QA-6b 连对计数：1 → 答错 → 必须归 0（不是保持 1）；再连对 2 次才销号', async (t) => {
+test('QA-6b 各次重练的连对计数依次为 1 → 答错清零 → 1 → 2 才掌握', async (t) => {
   if (skipIfNoMutation(t)) return;
-  const group = await call('/api/practice/groups', {
-    method: 'POST',
-    body: { subjectId: 'autocontrol', mode: 'wrong', limit: 20 },
-  });
-  const groupId = group.payload.data.group.id;
-  const target = group.payload.data.questions[1]?.id ?? group.payload.data.questions[0].id;
-  const answer = answerOf(target);
+  const target = 'ac-judge-102';
+  const right = answerOf(target);
+  const wrong = wrongAnswerFor(target);
+  await submitAnswer(target, wrong);
 
-  const ok1 = await call('/api/attempts', { method: 'POST', body: { questionId: target, answer, groupId } });
-  assert.equal(ok1.payload.data.wrongBook.consecutiveCorrect, 1);
-
-  const bad = await call('/api/attempts', {
-    method: 'POST',
-    body: { questionId: target, answer: wrongAnswerFor(target), groupId },
-  });
-  assert.equal(bad.payload.data.correct, false);
-  assert.equal(bad.payload.data.wrongBook.consecutiveCorrect, 0, '中途答错必须清零连对（1 → 0）');
-  assert.equal(bad.payload.data.wrongBook.masteredAt, null);
-
-  const ok2 = await call('/api/attempts', { method: 'POST', body: { questionId: target, answer, groupId } });
-  assert.equal(ok2.payload.data.wrongBook.consecutiveCorrect, 1, '清零后重新从 1 开始');
-  assert.equal(ok2.payload.data.wrongBook.masteredAt, null, '只有连对 1 次，不应销号');
-
-  const ok3 = await call('/api/attempts', { method: 'POST', body: { questionId: target, answer, groupId } });
-  assert.equal(ok3.payload.data.wrongBook.consecutiveCorrect, 2);
-  assert.ok(ok3.payload.data.wrongBook.masteredAt, '清零后连对 2 次才销号');
+  for (const [answer, correct, streak] of [
+    [right, true, 1], [wrong, false, 0], [right, true, 1], [right, true, 2],
+  ]) {
+    const result = await reviewOnce(target, answer);
+    assert.equal(result.correct, correct);
+    assert.equal(result.wrongBook.consecutiveCorrect, streak);
+    if (streak === 2) assert.ok(result.wrongBook.masteredAt);
+    else assert.equal(result.wrongBook.masteredAt, null);
+  }
 });
 
-test('QA-7 已掌握的题再答错 → 重新进待复习（mastered_at 清空、连对归零）', async (t) => {
+test('QA-7 已掌握的题再答错 → 重新进待复习（清空掌握时间和连对数）', async (t) => {
   if (skipIfNoMutation(t)) return;
-  const group = await call('/api/practice/groups', {
-    method: 'POST',
-    body: { subjectId: 'autocontrol', mode: 'wrong', limit: 20 },
-  });
-  const groupId = group.payload.data.group.id;
-  const target = group.payload.data.questions[2]?.id ?? group.payload.data.questions[0].id;
+  const target = 'ac-judge-103';
   const answer = answerOf(target);
-
-  // 先连对 2 次 → 已掌握
-  await call('/api/attempts', { method: 'POST', body: { questionId: target, answer, groupId } });
-  const mastered = await call('/api/attempts', { method: 'POST', body: { questionId: target, answer, groupId } });
-  assert.ok(mastered.payload.data.wrongBook.masteredAt, '前置：应已掌握');
+  await submitAnswer(target, wrongAnswerFor(target));
+  await reviewOnce(target, answer);
+  const mastered = await reviewOnce(target, answer);
+  assert.ok(mastered.wrongBook.masteredAt, '前置：应已掌握');
   const pendingAfterMaster = await pendingCount();
 
-  // 再答错 → 必须回归待复习
-  const relapsed = await call('/api/attempts', {
-    method: 'POST',
-    body: { questionId: target, answer: wrongAnswerFor(target), groupId },
-  });
-  assert.equal(relapsed.payload.data.correct, false);
-  assert.equal(relapsed.payload.data.wrongBook.masteredAt, null, '已掌握题答错必须清空 mastered_at');
-  assert.equal(relapsed.payload.data.wrongBook.consecutiveCorrect, 0);
-  assert.equal(await pendingCount(), pendingAfterMaster + 1, '回归待复习后待复习数 +1');
+  const relapsed = await reviewOnce(target, wrongAnswerFor(target));
+  assert.equal(relapsed.correct, false);
+  assert.equal(relapsed.wrongBook.masteredAt, null);
+  assert.equal(relapsed.wrongBook.consecutiveCorrect, 0);
+  assert.equal(await pendingCount(), pendingAfterMaster + 1);
 });
 
 test('QA-7b 手动标记已掌握 → 立刻移出待复习；再答错又回到待复习', async (t) => {
@@ -503,6 +457,116 @@ test('QA-FAV 收藏：加收藏 → 列表可见 → 取消收藏 → 列表消�
     false,
     '取消收藏后列表不应再出现该题',
   );
+});
+
+test('断点续做只恢复已交题的原答案和反馈，同组重复提交返回 409 且不改记录', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  const created = await call('/api/practice/groups', {
+    method: 'POST', body: { subjectId: 'autocontrol', type: 'single', mode: 'special', limit: 2 },
+  });
+  assert.equal(created.status, 201);
+  const { group, questions: [first, next] } = created.payload.data;
+  const wrong = wrongAnswerFor(first.id);
+  const judged = await submitAnswer(first.id, wrong, group.id);
+  const resume = await call('/api/practice/resume');
+  assert.equal(resume.payload.data.group.id, group.id);
+  assert.equal(resume.payload.data.group.cursor, 1);
+
+  const detailUrl = `/api/practice/groups/${group.id}`;
+  const saved = (await call(detailUrl)).payload.data;
+  assert.deepEqual(saved.answeredQuestionIds, [first.id]);
+  assert.deepEqual(saved.results, {
+    [first.id]: { userAnswer: wrong, answer: answerOf(first.id), correct: false,
+      explanation: judged.explanation, source: judged.source },
+  });
+  assert.equal(saved.questions[1].id, next.id);
+  assert.equal(Object.hasOwn(saved.questions[1], 'answer'), false);
+  assert.equal(Object.hasOwn(saved.questions[1], 'explanation'), false);
+  const before = (await call('/api/stats')).payload.data.totals.attempted;
+  const duplicate = await call('/api/attempts', {
+    method: 'POST', body: { groupId: group.id, questionId: first.id, answer: answerOf(first.id) },
+  });
+  assert.equal(duplicate.status, 409);
+  assert.equal(duplicate.payload.error.code, 'CONFLICT');
+  assert.deepEqual((await call(detailUrl)).payload.data, saved);
+  assert.equal((await call('/api/stats')).payload.data.totals.attempted, before);
+  assert.equal(wrongRow(first.id).wrong_count, judged.wrongBook.wrongCount);
+});
+
+test('结果中的某道错题只生成该题的独立重练组，重练答对后原成绩和错题不变', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  const created = await call('/api/practice/groups', {
+    method: 'POST', body: { subjectId: 'autocontrol', type: 'single', mode: 'special', limit: 3 },
+  });
+  assert.equal(created.status, 201);
+  const { group, questions: [right, firstWrong, secondWrong] } = created.payload.data;
+  await submitAnswer(right.id, answerOf(right.id), group.id);
+  await submitAnswer(firstWrong.id, wrongAnswerFor(firstWrong.id), group.id);
+  await submitAnswer(secondWrong.id, wrongAnswerFor(secondWrong.id), group.id);
+  const finish = await call(`/api/practice/groups/${group.id}/finish`, { method: 'POST' });
+  assert.equal(finish.payload.data.resultUrl, `/result?group=${group.id}`);
+  const resultUrl = `/api/practice/groups/${group.id}/result`;
+  const original = (await call(resultUrl)).payload.data;
+  assert.equal(original.correct, 1);
+  assert.equal(original.total, 3);
+  assert.deepEqual(original.wrongItems.map(q => q.questionId).sort(), [firstWrong.id, secondWrong.id].sort());
+
+  const retry = await reviewOnce(secondWrong.id, answerOf(secondWrong.id));
+  assert.equal(retry.correct, true);
+  assert.notEqual(retry.group.id, group.id);
+  assert.equal(retry.group.total, 1);
+  assert.deepEqual((await call(resultUrl)).payload.data, original);
+});
+
+test('错题本按科目、题型和状态筛选，重练后仍能查到上次错答、正确答案与解析', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  const id = 'ac-single-081';
+  const source = bank.find(q => q.id === id);
+  const wrong = wrongAnswerFor(id);
+  await submitAnswer(id, wrong);
+  await reviewOnce(id, answerOf(id));
+
+  async function list(filter) {
+    const result = await call(`/api/wrong?limit=100&${filter}`);
+    assert.equal(result.status, 200);
+    return result.payload.data.items;
+  }
+  const filter = 'subjectId=autocontrol&type=single';
+  const pending = await list(`${filter}&status=pending`);
+  assert.ok(pending.every(row => row.subjectId === 'autocontrol' && row.type === 'single' && row.masteredAt === null));
+  const detail = pending.find(row => row.questionId === id);
+  assert.ok(detail);
+  assert.deepEqual(detail.userAnswer, wrong);
+  assert.deepEqual(detail.answer, source.answer);
+  assert.deepEqual(detail.options, source.options);
+  assert.equal(detail.explanation, source.explanation);
+  assert.equal(detail.consecutiveCorrect, 1);
+  for (const other of ['subjectId=english4', 'type=judge', 'status=mastered']) {
+    assert.ok((await list(other)).every(row => row.questionId !== id));
+  }
+  await reviewOnce(id, source.answer);
+  assert.ok((await list(`${filter}&status=pending`)).every(row => row.questionId !== id));
+  const mastered = (await list(`${filter}&status=mastered`)).find(row => row.questionId === id);
+  assert.ok(mastered?.masteredAt);
+  assert.equal(mastered.consecutiveCorrect, 2);
+});
+
+test('首页科目与我的按作答次数统计，同一道题答两次两边都增加 2', async (t) => {
+  if (skipIfNoMutation(t)) return;
+  async function counts() {
+    const subjects = (await call('/api/subjects')).payload.data.items;
+    const stats = (await call('/api/stats')).payload.data;
+    return [
+      subjects.find(subject => subject.id === 'autocontrol').attemptTotal,
+      stats.bySubject.find(subject => subject.subjectId === 'autocontrol').attempted,
+    ];
+  }
+  const before = await counts();
+  assert.equal(before[0], before[1]);
+  const id = 'ac-single-082';
+  await submitAnswer(id, wrongAnswerFor(id));
+  await submitAnswer(id, answerOf(id));
+  assert.deepEqual(await counts(), [before[0] + 2, before[1] + 2]);
 });
 
 // ============================================================================
@@ -980,7 +1044,6 @@ test('QA-R2-5 / OBS-3 口径一致：答错 2 题 + 白卷 38 题 → wrongCount
 // ============================================================================
 
 test('QA-16h /api/banks：9 行全部 ok=true，合计 559，待补充 4', async (t) => {
-  if (skipIfNoServer(t)) return;
   const banks = await call('/api/banks');
   assert.equal(banks.status, 200);
   const data = banks.payload.data;
@@ -1013,18 +1076,16 @@ test('QA-16h /api/banks：9 行全部 ok=true，合计 559，待补充 4', async
   assert.deepEqual(pendingMap, { '找出不同类别的词语': 4 });
 });
 
-test('QA-18 泄答案红线：取题/建组/组卷/续考响应体不得含 answer / explanation', async (t) => {
-  if (skipIfNoServer(t)) return;
+test('QA-18 未作答题面（取题、建组、收藏）不得含答案或解析', async () => {
   const requests = [
     ['GET', '/api/questions?subject=autocontrol&type=judge&limit=20'],
     ['GET', '/api/questions?subject=autocontrol&type=single&limit=20'],
     ['GET', '/api/questions?subject=autocontrol&type=multiple&limit=20'],
     ['GET', '/api/questions?subject=english4&type=cloze&limit=10'],
     ['GET', '/api/questions?subject=english4&type=reading&limit=10'],
-    ['GET', '/api/wrong?limit=20'],
     ['GET', '/api/favorites?limit=20'],
-    ['POST', '/api/practice/groups'],
   ];
+  if (MUTATE) requests.push(['POST', '/api/practice/groups']);
   const bodies = {
     'POST /api/practice/groups': { subjectId: 'english4', type: 'reading', mode: 'special', limit: 10 },
   };
@@ -1081,7 +1142,8 @@ test('QA-14a 登录失败提示不区分「邮箱不存在」与「密码错误�
     wrongPassword.payload.error.message,
     '两种失败必须返回同一文案（不得泄露邮箱是否存在）',
   );
-  assert.equal(wrongPassword.payload.error.message, '邮箱或密码不正确');
+  assert.equal(wrongPassword.payload.error.message, '账号或密码不正确');
+  assert.equal(wrongPassword.payload.error.code, 'UNAUTHORIZED');
   assert.equal(unknownEmail.payload.error.code, 'UNAUTHORIZED');
 });
 
@@ -1108,7 +1170,7 @@ test('QA-14b 同一 IP 失败 5 次后第 6 次 → 429 RATE_LIMITED，且限流
   if (conn) conn.prepare('DELETE FROM login_attempts WHERE ip = ?').run(ip);
 });
 
-test('QA-15 改密码：其他 session 立即失效、新密码可登录、旧密码不可登录（测后复原）', async (t) => {
+test('QA-15 改为 1 位密码可登录，空密码被拒；其他会话和旧密码失效（测后复原）', async (t) => {
   if (skipIfNoMutation(t)) return;
   const ip = `10.90.3.${Math.floor(Math.random() * 200) + 1}`;
   const sessionA = await login(PASSWORD, { ip });
@@ -1117,16 +1179,16 @@ test('QA-15 改密码：其他 session 立即失效、新密码可登录、旧�
   assert.equal(sessionB.status, 200);
   assert.notEqual(sessionA.cookie, sessionB.cookie, '两次登录应是不同 session');
 
-  const newPassword = `qa-pass-${Date.now()}`;
+  const newPassword = PASSWORD === 'x' ? 'y' : 'x';
+  let passwordChanged = false;
   try {
-    // 新密码太短 → 400
-    const tooShort = await call('/api/auth/change-password', {
+    const empty = await call('/api/auth/change-password', {
       method: 'POST',
       cookie: sessionA.cookie,
-      body: { oldPassword: PASSWORD, newPassword: 'short' },
+      body: { oldPassword: PASSWORD, newPassword: '' },
     });
-    assert.equal(tooShort.status, 400);
-    assert.equal(tooShort.payload.error.code, 'INVALID_INPUT');
+    assert.equal(empty.status, 400, '空密码仍须拒绝');
+    assert.equal(empty.payload.error.code, 'INVALID_INPUT');
 
     // 旧密码错 → 400
     const wrongOld = await call('/api/auth/change-password', {
@@ -1142,6 +1204,7 @@ test('QA-15 改密码：其他 session 立即失效、新密码可登录、旧�
       body: { oldPassword: PASSWORD, newPassword },
     });
     assert.equal(changed.status, 200, JSON.stringify(changed.payload?.error ?? null));
+    passwordChanged = true;
     assert.ok(changed.payload.data.otherSessionsRevoked >= 1, '应至少踢掉 1 个其他 session');
 
     // 其他设备（B）立刻失效
@@ -1157,20 +1220,17 @@ test('QA-15 改密码：其他 session 立即失效、新密码可登录、旧�
     const newLogin = await login(newPassword, { ip });
     assert.equal(newLogin.status, 200, '新密码必须可登录');
   } finally {
-    // 复原密码（用当前仍有效的 session A；若已失效则用新密码登录后再改回）
-    let restoreSession = sessionA.cookie;
-    const probe = await call('/api/auth/me', { cookie: restoreSession });
-    if (probe.status !== 200) {
-      const relogin = await login(newPassword, { ip });
-      restoreSession = relogin.cookie;
+    if (passwordChanged) {
+      const restored = await call('/api/auth/change-password', {
+        method: 'POST',
+        cookie: (await login(newPassword, { ip })).cookie,
+        body: { oldPassword: newPassword, newPassword: PASSWORD },
+      });
+      assert.equal(restored.status, 200, '未能恢复 QA 账号密码');
+      const original = await login(PASSWORD, { ip });
+      assert.equal(original.status, 200);
+      cookie = original.cookie;
     }
-    const restored = await call('/api/auth/change-password', {
-      method: 'POST',
-      cookie: restoreSession,
-      body: { oldPassword: newPassword, newPassword: PASSWORD },
-    });
-    assert.equal(restored.status, 200, '密码复原失败：请手动执行 pnpm reset-password');
-    cookie = (await login(PASSWORD, { ip })).cookie; // 后续用例继续用原密码
     const conn = openDb();
     if (conn) conn.prepare('DELETE FROM login_attempts WHERE ip = ?').run(ip);
   }
@@ -1179,5 +1239,10 @@ test('QA-15 改密码：其他 session 立即失效、新密码可登录、旧�
 test.after(() => {
   // 收尾：清掉本套用例产生的登录失败记录，别把隔离库越跑越脏
   const conn = openDb();
-  if (conn) conn.prepare("DELETE FROM login_attempts WHERE ip LIKE '10.90.%'").run();
+  try {
+    if (conn) conn.prepare("DELETE FROM login_attempts WHERE ip LIKE '10.90.%'").run();
+  } finally {
+    db?.close();
+    target.close?.();
+  }
 });
