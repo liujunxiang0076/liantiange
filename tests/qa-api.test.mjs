@@ -477,7 +477,7 @@ test('断点续做只恢复已交题的原答案和反馈，同组重复提交�
   assert.deepEqual(saved.answeredQuestionIds, [first.id]);
   assert.deepEqual(saved.results, {
     [first.id]: { userAnswer: wrong, answer: answerOf(first.id), correct: false,
-      explanation: judged.explanation, source: judged.source },
+      explanation: judged.explanation, aiGenerated: judged.aiGenerated, source: judged.source },
   });
   assert.equal(saved.questions[1].id, next.id);
   assert.equal(Object.hasOwn(saved.questions[1], 'answer'), false);
@@ -523,7 +523,7 @@ test('错题本按科目、题型和状态筛选，重练后仍能查到上次�
   const id = 'ac-single-081';
   const source = bank.find(q => q.id === id);
   const wrong = wrongAnswerFor(id);
-  await submitAnswer(id, wrong);
+  const judged = await submitAnswer(id, wrong);
   await reviewOnce(id, answerOf(id));
 
   async function list(filter) {
@@ -539,7 +539,7 @@ test('错题本按科目、题型和状态筛选，重练后仍能查到上次�
   assert.deepEqual(detail.userAnswer, wrong);
   assert.deepEqual(detail.answer, source.answer);
   assert.deepEqual(detail.options, source.options);
-  assert.equal(detail.explanation, source.explanation);
+  assert.equal(detail.explanation, judged.explanation);
   assert.equal(detail.consecutiveCorrect, 1);
   for (const other of ['subjectId=english4', 'type=judge', 'status=mastered']) {
     assert.ok((await list(other)).every(row => row.questionId !== id));
