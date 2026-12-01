@@ -18,6 +18,7 @@ const baseUrl = 'http://127.0.0.1:3100/v1';
 const fakeKey = randomUUID();
 const config = { baseUrl, model: 'mock-model', apiKey: fakeKey };
 const generated = '文中直接给出了这个时间，其他选项与原文不符。';
+const reviewFixture = { id: 'qa-review-judge', answer: ['F'], issue: '测试用复核意见' };
 const completion = (content = generated) => Response.json({ choices: [{ message: { content }, finish_reason: 'stop' }] });
 const read = (db, id) => db.prepare('SELECT explanation, ai_generated FROM questions WHERE id = ?').get(id);
 let directory, db, app, admin, student, requests, reply;
@@ -56,6 +57,15 @@ function onlyMissing(...ids) {
   db.prepare("UPDATE questions SET explanation = '夹具已有解析' WHERE explanation IS NULL").run();
   const clear = db.prepare('UPDATE questions SET explanation = NULL, ai_generated = 0 WHERE id = ?');
   for (const id of ids) assert.equal(clear.run(id).changes, 1);
+}
+
+function addReviewFixture(t) {
+  db.prepare(`INSERT INTO questions (id, subject_id, type, stem, answer, created_at)
+    VALUES (?, 'autocontrol', 'judge', '测试判断题', ?, CURRENT_TIMESTAMP)`)
+    .run(reviewFixture.id, JSON.stringify(reviewFixture.answer));
+  review.push(reviewFixture);
+  t.after(() => review.pop());
+  return reviewFixture;
 }
 
 test.before(async () => {
@@ -99,7 +109,7 @@ test('新库和既有库自动填种子，保留原注、人工解析及按需�
   assert.equal(Object.keys(seeds).length, 238);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM questions WHERE ai_generated = 1').get().n, 238);
   for (const [id, explanation] of Object.entries(seeds)) assert.deepEqual(read(db, id), { explanation, ai_generated: 1 });
-  assert.deepEqual(read(db, review[0].id), { explanation: null, ai_generated: 0 });
+  for (const { id } of review) assert.deepEqual(read(db, id), { explanation: null, ai_generated: 0 });
   assert.equal(read(db, 'en-grammar-039').ai_generated, 0);
 
   const otherPath = path.join(directory, 'upgrade.db');
@@ -119,6 +129,16 @@ test('新库和既有库自动填种子，保留原注、人工解析及按需�
     assert.deepEqual(read(other, 'en-grammar-039'), { explanation: generated, ai_generated: 1 });
     assert.match(other.prepare("SELECT manual_note FROM questions WHERE id = 'en-grammar-039'").pluck().get(), /would bought.*待复核/);
   } finally { other.close(); }
+});
+
+test('ac-judge-137 保留答案 F 和空解析，退出后台待复核列表', async () => {
+  const { getWithAnswer, listExplanationAnnotations } = await import('../src/server/db/questions.ts');
+  const id = 'ac-judge-137';
+  const question = getWithAnswer(id);
+  assert.deepEqual(question.answer, ['F']);
+  assert.equal(question.explanation, null);
+  assert.equal(question.aiGenerated, false);
+  assert.ok(!listExplanationAnnotations().some(entry => entry.id === id));
 });
 
 test('只有管理员可读写和测试配置，留空保留 Key，测试表单可用，清除后已缓存解析仍可读', async () => {
@@ -430,7 +450,7 @@ test('独立服务进程重启后续接中断的题，跳过已成功和仍在�
 test('渲染生成中的等待提示、生成后的独立复核意见和管理页逐题结果', async t => {
   const vite = await createTestVite(t);
   const { ExplanationPanel, ExplanationContext } = await vite.ssrLoadModule('/src/islands/practice/ExplanationPanel.tsx');
-  const id = review[0].id;
+  const { id, issue } = reviewFixture;
   function panel(state, displayedId = id, notes) {
     const value = { enabled: true, byQuestion: { [id]: state } };
     return renderToStaticMarkup(createElement(ExplanationContext.Provider, { value },
@@ -438,8 +458,8 @@ test('渲染生成中的等待提示、生成后的独立复核意见和管理�
   }
   assert.match(panel({ busy: true }), /半分钟，可以先做下一题/);
   assert.doesNotMatch(panel({ busy: true }, 'another-question'), /半分钟/);
-  const done = panel({ result: { explanation: generated, aiGenerated: true, notes: { review: review[0].issue } } });
-  for (const content of [generated, 'AI 生成解析，仅供参考', '待复核', review[0].issue]) assert.ok(done.includes(content));
+  const done = panel({ result: { explanation: generated, aiGenerated: true, notes: { review: issue } } });
+  for (const content of [generated, 'AI 生成解析，仅供参考', '待复核', issue]) assert.ok(done.includes(content));
   assert.doesNotMatch(done, /半分钟/);
   const originalNote = read(db, 'en-grammar-039').explanation;
   assert.ok(panel({ result: { explanation: generated, aiGenerated: true } }, id, { manual: originalNote }).includes(originalNote));
@@ -488,12 +508,12 @@ for (const { force, exhausted } of [
 ]) {
   const action = force ? '重新解析' : '普通生成';
   test(action + (exhausted ? '连续限流最多三次，失败保留原值' : '两种限流均等待完整 20 秒，第三次成功入库'), async (t) => {
-    const id = review[0].id;
+    const { id, issue } = addReviewFixture(t);
     await configure();
     await answer(id, { answer: ['T'] });
     if (force) db.prepare('UPDATE questions SET explanation = ?, ai_generated = 1 WHERE id = ?').run('旧解析', id);
     const original = read(db, id);
-    const revised = '标准答案标为 F，题干对零阶保持器的描述存在疑点，待复核。';
+    const revised = '模拟解析，题干表述待复核。';
     reply = () => {
       if (requests.length === 1) return new Response('free_campaign_global_limit', { status: 503 });
       if (exhausted || requests.length === 2) return Response.json({ error: { message: '请求限流' } }, { status: 429 });
@@ -512,7 +532,7 @@ for (const { force, exhausted } of [
     assert.equal((await call(adminApi, admin)).data.todayCalls, 3);
     assert.equal(requests.length, 3);
     assert.deepEqual(read(db, id), exhausted ? original : { explanation: revised, ai_generated: 1 });
-    assert.equal(JSON.parse(requests[0].body.messages[1].content).已知复核意见, review[0].issue);
+    assert.equal(JSON.parse(requests[0].body.messages[1].content).已知复核意见, issue);
   });
 }
 
@@ -538,9 +558,9 @@ test('无效 Key、未知模型、额度耗尽及无效响应直接报错，失�
   assert.equal((await explain(id)).data.explanation, generated);
 });
 
-test('重复启动共用一个串行任务，按需生成与批量合并，暂停只收尾当前题，继续后保留结果', async () => {
+test('重复启动共用一个串行任务，按需生成与批量合并，暂停只收尾当前题，继续后保留结果', async t => {
   await configure();
-  const id = review[0].id;
+  const { id, issue } = addReviewFixture(t);
   const second = 'en-grammar-001';
   onlyMissing(id, second);
   await answer(id, { answer: ['T'] });
@@ -553,7 +573,7 @@ test('重复启动共用一个串行任务，按需生成与批量合并，暂�
   assert.equal((await control('pause')).state, 'paused');
   db.prepare('UPDATE questions SET explanation = ? WHERE id = ?').run('管理员已复核', id);
   gate.resolve();
-  assert.deepEqual((await learner).data, { explanation: '管理员已复核', aiGenerated: false, notes: { review: review[0].issue } });
+  assert.deepEqual((await learner).data, { explanation: '管理员已复核', aiGenerated: false, notes: { review: issue } });
   await setImmediate();
   assert.equal((await status()).batch.succeeded, 1);
   assert.equal(requests.length, 1);
