@@ -5,12 +5,14 @@
  * answer / explanation 只能通过 getWithAnswer(id) 单题取出（判分用）。
  */
 import { db } from './index.ts';
+import { explanationReview } from './explanation-seeds.ts';
 import {
   PASSAGE_TYPES,
   RANDOM_EXCLUDE_RECENT,
   isPassageType,
 } from '../../shared/constants.ts';
 import type {
+  ExplanationData,
   Option,
   PassageType,
   QuestionDTO,
@@ -28,12 +30,13 @@ export interface QuestionRow {
   answer: string;
   explanation: string | null;
   ai_generated: number;
+  manual_note: string | null;
   source: string | null;
   sort_order: number;
 }
 
 const COLUMNS =
-  'id, subject_id, passage_id, type, stem, options, answer, explanation, ai_generated, source, sort_order';
+  'id, subject_id, passage_id, type, stem, options, answer, explanation, ai_generated, manual_note, source, sort_order';
 
 function parseOptions(raw: string): Option[] {
   try {
@@ -78,7 +81,17 @@ export function getRow(id: string): QuestionRow | null {
   return row ?? null;
 }
 
-export interface QuestionWithAnswer {
+export function toExplanation(row: Pick<QuestionRow, 'id' | 'explanation' | 'ai_generated' | 'manual_note'>): ExplanationData {
+  const manual = row.manual_note?.trim() || undefined;
+  const review = explanationReview.find((entry) => entry.id === row.id)?.issue;
+  return {
+    explanation: row.explanation?.trim() || null,
+    aiGenerated: row.ai_generated === 1,
+    ...(manual || review ? { notes: { manual, review } } : {}),
+  };
+}
+
+export interface QuestionWithAnswer extends ExplanationData {
   id: string;
   type: QuestionType;
   subjectId: SubjectId;
@@ -86,8 +99,6 @@ export interface QuestionWithAnswer {
   stem: string;
   options: Option[];
   answer: string[];
-  explanation: string | null;
-  aiGenerated: boolean;
   source: string | null;
 }
 
@@ -103,8 +114,7 @@ export function getWithAnswer(id: string): QuestionWithAnswer | null {
     stem: row.stem,
     options: parseOptions(row.options),
     answer: parseAnswer(row.answer),
-    explanation: row.explanation?.trim() || null,
-    aiGenerated: row.ai_generated === 1,
+    ...toExplanation(row),
     source: row.source,
   };
 }
@@ -118,6 +128,15 @@ export function rowsByIds(ids: string[]): QuestionRow[] {
     .all(...ids) as QuestionRow[];
   const byId = new Map(rows.map((row) => [row.id, row]));
   return ids.map((id) => byId.get(id)).filter((row): row is QuestionRow => Boolean(row));
+}
+
+export function listExplanationAnnotations() {
+  const manualIds = db.prepare("SELECT id FROM questions WHERE NULLIF(TRIM(manual_note), '') IS NOT NULL ORDER BY id")
+    .pluck().all() as string[];
+  const ids = new Set([...explanationReview.map((entry) => entry.id), ...manualIds]);
+  return rowsByIds([...ids]).map((row) => ({
+    id: row.id, stem: row.stem, answer: parseAnswer(row.answer), notes: toExplanation(row).notes,
+  }));
 }
 
 export function toDTOs(ids: string[], startIndex = 0): QuestionDTO[] {
@@ -382,8 +401,8 @@ export interface UpsertQuestionInput {
 }
 
 const INSERT_SQL = `INSERT INTO questions
-  (id, subject_id, passage_id, type, stem, options, answer, explanation, source, sort_order, created_at)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  (id, subject_id, passage_id, type, stem, options, answer, explanation, manual_note, source, sort_order, created_at)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   ON CONFLICT(id) DO UPDATE SET
     subject_id  = excluded.subject_id,
     passage_id  = excluded.passage_id,
@@ -391,8 +410,9 @@ const INSERT_SQL = `INSERT INTO questions
     stem        = excluded.stem,
     options     = excluded.options,
     answer      = excluded.answer,
-    explanation = COALESCE(NULLIF(TRIM(excluded.explanation), ''), questions.explanation),
-    ai_generated = CASE WHEN NULLIF(TRIM(excluded.explanation), '') IS NULL THEN questions.ai_generated ELSE 0 END,
+    manual_note = COALESCE(NULLIF(TRIM(excluded.manual_note), ''), questions.manual_note),
+    explanation = CASE WHEN questions.ai_generated = 1 THEN questions.explanation
+      ELSE COALESCE(NULLIF(TRIM(excluded.explanation), ''), questions.explanation) END,
     source      = excluded.source,
     sort_order  = excluded.sort_order`;
 
@@ -407,6 +427,7 @@ export function upsertMany(items: UpsertQuestionInput[], createdAt: string): num
       item.stem,
       JSON.stringify(item.options),
       JSON.stringify(item.answer),
+      item.explanation,
       item.explanation,
       item.source,
       item.sortOrder,

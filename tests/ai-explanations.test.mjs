@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 import Database from 'better-sqlite3';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createQaDatabase } from './qa-fixture.mjs';
+import { createTestVite } from './qa-rendered-pages.mjs';
 import seeds from '../data/explanations.json' with { type: 'json' };
 import review from '../data/explanations-review.json' with { type: 'json' };
 
@@ -39,6 +43,19 @@ const explain = (id, body) => call(`/api/questions/${id}/explain`, student, body
 const answer = (questionId, extra) => call('/api/attempts', student, { questionId, answer: ['B'], ...extra });
 async function configure() {
   assert.equal((await call(adminApi, admin, config)).status, 200);
+}
+
+const status = async () => (await call(adminApi, admin)).data;
+const control = async (action) => {
+  const response = await call(adminApi + '/batch', admin, { action });
+  assert.equal(response.status, 200);
+  return response.data.batch;
+};
+
+function onlyMissing(...ids) {
+  db.prepare("UPDATE questions SET explanation = '夹具已有解析' WHERE explanation IS NULL").run();
+  const clear = db.prepare('UPDATE questions SET explanation = NULL, ai_generated = 0 WHERE id = ?');
+  for (const id of ids) assert.equal(clear.run(id).changes, 1);
 }
 
 test.before(async () => {
@@ -93,11 +110,14 @@ test('新库和既有库自动填种子，保留原注、人工解析及按需�
     other.prepare('UPDATE questions SET explanation = ?, ai_generated = 0 WHERE id = ?').run('人工注解', manual);
     other.prepare('UPDATE questions SET explanation = NULL, ai_generated = 0 WHERE id = ?').run(empty);
     other.prepare('UPDATE questions SET explanation = ?, ai_generated = 1 WHERE id = ?').run(generated, 'en-grammar-001');
+    other.prepare('UPDATE questions SET explanation = ?, ai_generated = 1 WHERE id = ?').run(generated, 'en-grammar-039');
     runScript('migrate', otherPath);
     runScript('import-banks', otherPath);
     assert.deepEqual(read(other, manual), { explanation: '人工注解', ai_generated: 0 });
     assert.deepEqual(read(other, empty), { explanation: seeds[empty], ai_generated: 1 });
     assert.deepEqual(read(other, 'en-grammar-001'), { explanation: generated, ai_generated: 1 });
+    assert.deepEqual(read(other, 'en-grammar-039'), { explanation: generated, ai_generated: 1 });
+    assert.match(other.prepare("SELECT manual_note FROM questions WHERE id = 'en-grammar-039'").pluck().get(), /would bought.*待复核/);
   } finally { other.close(); }
 });
 
@@ -108,7 +128,10 @@ test('只有管理员可读写和测试配置，留空保留 Key，测试表单�
   }
   assert.deepEqual((await call(adminApi, admin)).data, {
     baseUrl: 'https://api.qnaigc.com/v1', model: 'qiniu/conatus-free', keyConfigured: false, todayCalls: 0, missing: 324,
+    dailyLimit: 300, batch: { state: 'idle', succeeded: 0, failed: 0, nextRunAt: null, nextRetryAt: null, results: [] },
   });
+  assert.equal((await call(adminApi + '/batch', admin, {})).status, 409);
+  assert.equal((await call(adminApi, admin, { ...config, dailyLimit: 0 })).status, 400);
   assert.equal((await call(adminApi + '/test', admin, {})).status, 409);
   assert.equal((await call(adminApi, admin, { ...config, baseUrl: 'file:///invalid' })).status, 400);
   await configure();
@@ -166,14 +189,17 @@ test('同时生成只发一次，提交、续练、结果和错题本都读回�
   assert.equal(requests.length, 1);
 });
 
-test('重新解析只对已作答的用户开放，失败保留人工解析，重试成功覆盖并标记 AI', async () => {
+test('重新解析需要先作答，成功后练习、结果和错题本仍保留原件疑点', async () => {
   const id = 'en-grammar-039';
   const original = read(db, id);
   assert.ok(original.explanation);
   assert.equal(original.ai_generated, 0);
   await configure();
   assert.equal((await explain(id, { force: true })).status, 404);
-  await answer(id);
+  await answer(id, { answer: ['A'] });
+  const group = (await call('/api/practice/groups', student, { mode: 'wrong', questionId: id })).data;
+  assert.ok(!('notes' in group.questions[0]));
+  await answer(id, { groupId: group.group.id, answer: ['A'] });
   assert.equal((await call(`/api/questions/${id}/explain`, admin, { force: true })).status, 404);
   assert.equal((await explain(id, { force: 'true' })).status, 400);
   assert.equal(requests.length, 0);
@@ -185,11 +211,248 @@ test('重新解析只对已作答的用户开放，失败保留人工解析，�
   assert.deepEqual(read(db, id), original);
 
   reply = () => completion();
-  const updated = { explanation: generated, aiGenerated: true };
+  const updated = { explanation: generated, aiGenerated: true, notes: { manual: original.explanation } };
   assert.deepEqual((await explain(id, { force: true })).data, updated);
   assert.deepEqual(read(db, id), { explanation: generated, ai_generated: 1 });
   assert.deepEqual((await explain(id)).data, updated);
+  const { listExplanationAnnotations } = await import('../src/server/db/questions.ts');
+  assert.equal(listExplanationAnnotations().find((entry) => entry.id === id).notes.manual, original.explanation);
+  const groupUrl = '/api/practice/groups/' + group.group.id;
+  for (const item of [
+    (await answer(id)).data, (await call(groupUrl, student)).data.results[id],
+    (await call(groupUrl + '/result', student)).data.wrongItems[0], (await call('/api/wrong', student)).data.items[0],
+  ]) {
+    assert.deepEqual(item.notes, updated.notes);
+    assert.equal(item.explanation, generated);
+  }
   assert.equal(requests.length, 2);
+});
+
+for (const exhausted of [false, true]) {
+  test('连接探针间隔 20 秒重试，' + (exhausted ? '三次限流提示稍后复测' : '第三次成功') + '，保留已保存配置', async t => {
+    await configure();
+    reply = () => {
+      if (requests.length === 1) return new Response('free_campaign_global_limit', { status: 503 });
+      return requests.length === 3 && !exhausted ? completion() : new Response(null, { status: 429 });
+    };
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const pending = call(adminApi + '/test', admin, { baseUrl: baseUrl + '/probe', model: '未保存', apiKey: 'mock-probe' });
+    for (const n of [1, 2]) {
+      await setImmediate();
+      t.mock.timers.tick(19_999);
+      await setImmediate();
+      assert.equal(requests.length, n);
+      t.mock.timers.tick(1);
+    }
+    const response = await pending;
+    assert.equal(response.status, exhausted ? 429 : 200);
+    if (exhausted) assert.match(response.error.message, /3 次.*稍后复测/);
+    assert.equal((await status()).todayCalls, 3);
+    assert.deepEqual(db.prepare('SELECT base_url AS baseUrl, model, api_key AS apiKey FROM ai_explanation_config').get(), config);
+  });
+}
+
+test('近期错题优先于收藏和普通题，单次启动越过十题，失败跳过并到点自动重试', async t => {
+  const [newest, broken, older, favorite] = ['en-grammar-060', 'en-grammar-059', 'en-grammar-058', 'en-grammar-050'];
+  const others = Array.from({ length: 10 }, (_, n) => 'en-grammar-' + String(1 + n).padStart(3, '0'));
+  const order = [newest, broken, older, favorite, ...others];
+  onlyMissing(...order);
+  await configure();
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: Date.now() });
+  for (const id of [older, broken, newest]) {
+    const key = JSON.parse(db.prepare('SELECT answer FROM questions WHERE id = ?').pluck().get(id))[0];
+    assert.equal((await answer(id, { answer: [key === 'A' ? 'B' : 'A'] })).data.correct, false);
+    t.mock.timers.tick(1);
+  }
+  for (const id of [older, favorite]) assert.equal((await call('/api/favorites', student, { questionId: id })).status, 201);
+  db.prepare("UPDATE questions SET answer = '[]' WHERE id = ?").run(broken);
+  await control('resume');
+  await setImmediate();
+  const { batch, missing, todayCalls } = await status();
+  assert.deepEqual(batch.results.map(row => row.questionId), order);
+  const stem = db.prepare('SELECT stem FROM questions WHERE id = ?').pluck();
+  assert.deepEqual(requests.map(req => JSON.parse(req.body.messages[1].content).题干),
+    order.filter(id => id !== broken).map(id => stem.get(id)));
+  assert.equal(batch.state, 'waiting_retry');
+  assert.equal(missing, 1);
+  assert.equal(batch.succeeded, order.length - 1);
+  assert.equal(batch.failed, 1);
+  assert.equal(todayCalls, order.length - 1);
+  const failure = batch.results.find(row => row.questionId === broken);
+  assert.match(failure.error, /缺少标准答案/);
+  assert.equal(failure.retryAt, batch.nextRetryAt);
+  assert.equal(batch.nextRunAt, failure.retryAt);
+  db.prepare(`UPDATE questions SET answer = '["A"]' WHERE id = ?`).run(broken);
+  const wait = Date.parse(failure.retryAt) - Date.now();
+  assert.ok(wait > 0);
+  t.mock.timers.tick(wait - 1);
+  await setImmediate();
+  assert.equal(requests.length, order.length - 1);
+  t.mock.timers.tick(1);
+  await setImmediate();
+  const done = await status();
+  assert.equal(done.missing, 0);
+  assert.equal(done.batch.state, 'completed');
+  assert.equal(done.batch.succeeded, order.length);
+  assert.equal(done.batch.failed, 0);
+  assert.equal(done.batch.nextRetryAt, null);
+  assert.equal(requests.length, order.length);
+  assert.deepEqual(done.batch.results.find(row => row.questionId === broken), { questionId: broken, error: null, retryAt: null });
+});
+
+test('同一额度覆盖探针、按需和批量重试，达到上限等待北京时间零点并自动续跑', async t => {
+  const first = 'en-grammar-001', second = 'en-grammar-002';
+  onlyMissing(first, second);
+  await answer(first);
+  const day = new Date().toISOString().slice(0, 10);
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: Date.parse(day + 'T15:59:20Z') });
+  assert.equal((await call(adminApi, admin, { ...config, dailyLimit: 2 })).data.dailyLimit, 2);
+  await call(adminApi + '/test', admin, {});
+  reply = () => requests.length === 2 ? new Response('free_campaign_global_limit', { status: 429 }) : completion();
+  await control('resume');
+  await setImmediate();
+  t.mock.timers.tick(20_000);
+  await setImmediate();
+  const capped = await status();
+  assert.equal(capped.todayCalls, 2);
+  assert.equal(capped.missing, 2);
+  assert.equal(capped.batch.state, 'daily_limit');
+  assert.equal(capped.batch.nextRunAt, day + 'T16:00:00.000Z');
+  assert.equal(capped.batch.failed, 0);
+  assert.equal((await explain(first)).error.code, 'AI_DAILY_LIMIT');
+  assert.equal((await call(adminApi + '/test', admin, {})).error.code, 'AI_DAILY_LIMIT');
+  t.mock.timers.tick(19_999);
+  await setImmediate();
+  assert.equal(requests.length, 2);
+  t.mock.timers.tick(1);
+  await setImmediate();
+  const done = await status();
+  assert.equal(done.todayCalls, 2);
+  assert.equal(done.missing, 0);
+  assert.equal(done.batch.state, 'completed');
+  assert.equal(requests.length, 4);
+});
+
+test('调高每日上限能立即续跑，保留原 Key，旧表单保存也保留上限', async () => {
+  onlyMissing('en-grammar-001', 'en-grammar-002');
+  await call(adminApi, admin, { ...config, dailyLimit: 1 });
+  await control('resume');
+  await setImmediate();
+  assert.equal((await status()).batch.state, 'daily_limit');
+  assert.equal(requests.length, 1);
+  await call(adminApi, admin, { baseUrl, model: config.model, dailyLimit: 2 });
+  await setImmediate();
+  await configure();
+  const done = await status();
+  assert.equal(done.batch.state, 'completed');
+  assert.equal(done.batch.succeeded, 2);
+  assert.equal(done.dailyLimit, 2);
+  assert.deepEqual(requests.map(req => req.authorized), [true, true]);
+});
+
+test('迁移找回被旧版 AI 覆盖的原件说明，也保留已有的人工说明', () => {
+  const old = new Database(':memory:');
+  try {
+    const migrate = name => old.exec(readFileSync('migrations/' + name, 'utf8'));
+    migrate('001_init.sql');
+    migrate('005_ai_explanations.sql');
+    const insert = old.prepare(`INSERT INTO questions
+      (id, subject_id, type, stem, answer, explanation, ai_generated, created_at)
+      VALUES (?, 'english4', 'single', '测试', '["B"]', ?, ?, ?)`);
+    insert.run('en-grammar-039', generated, 1, new Date().toISOString());
+    insert.run('manual', '人工说明', 0, new Date().toISOString());
+    migrate('009_explanation_batch.sql');
+    const row = old.prepare('SELECT explanation, manual_note FROM questions WHERE id = ?');
+    assert.match(row.get('en-grammar-039').manual_note, /would bought.*待复核/);
+    assert.equal(row.get('en-grammar-039').explanation, generated);
+    assert.equal(row.get('manual').manual_note, '人工说明');
+  } finally { old.close(); }
+});
+
+test('独立服务进程重启后续接中断的题，跳过已成功和仍在冷却的题，暂停也跨重启保留', t => {
+  const fixture = createQaDatabase();
+  t.after(fixture.remove);
+  const file = new Database(fixture.dbPath);
+  try {
+    file.exec(`UPDATE questions SET explanation = '已有解析' WHERE explanation IS NULL;
+      UPDATE questions SET explanation = NULL WHERE id IN ('en-grammar-001','en-grammar-002','en-grammar-003')`);
+    file.prepare('UPDATE ai_explanation_config SET base_url = ?, model = ?, api_key = ?').run(baseUrl, config.model, fakeKey);
+  } finally { file.close(); }
+  function boot(stage) {
+    const report = fixture.dbPath + '.result.json';
+    const script = `
+      import { writeFileSync } from 'node:fs';
+      import { setImmediate } from 'node:timers/promises';
+      import { wakeExplanationBatch } from './src/server/lib/explanation-batch.ts';
+      import { getAiStatus, setBatchAction } from './src/server/db/explanation-batch.ts';
+      let calls = 0;
+      globalThis.fetch = async () => {
+        calls++;
+        if (process.env.QA_STAGE === 'start') {
+          if (calls === 1) return new Response('invalid_api_key', { status: 401 });
+          if (calls === 3) return new Promise(() => {});
+        }
+        return Response.json({ choices: [{ message: { content: '模拟解析' } }] });
+      };
+      if (process.env.QA_STAGE === 'start') setBatchAction('resume');
+      if (process.env.QA_STAGE === 'pause') setBatchAction('pause');
+      wakeExplanationBatch();
+      await setImmediate();
+      writeFileSync(process.env.QA_RESULT, JSON.stringify({ batch: getAiStatus().batch, calls }));
+    `;
+    execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+      env: { ...process.env, DB_PATH: fixture.dbPath, QA_STAGE: stage, QA_RESULT: report }, stdio: ['ignore', 'ignore', 'inherit'],
+    });
+    return JSON.parse(readFileSync(report, 'utf8'));
+  }
+  const interrupted = boot('start');
+  assert.equal(interrupted.calls, 3);
+  assert.equal(interrupted.batch.state, 'running');
+  assert.deepEqual(interrupted.batch.results.map(row => row.questionId), ['en-grammar-001', 'en-grammar-002']);
+  const recovered = boot('restart');
+  assert.equal(recovered.calls, 1);
+  assert.equal(recovered.batch.state, 'waiting_retry');
+  assert.equal(recovered.batch.succeeded, 2);
+  assert.equal(recovered.batch.failed, 1);
+  assert.deepEqual(recovered.batch.results[0], interrupted.batch.results[0]);
+  assert.match(recovered.batch.results[0].error, /Key 无效/);
+  assert.equal(recovered.batch.nextRunAt, interrupted.batch.nextRetryAt);
+  assert.equal(boot('pause').batch.state, 'paused');
+  const paused = boot('restart');
+  assert.equal(paused.calls, 0);
+  assert.equal(paused.batch.state, 'paused');
+});
+
+test('渲染生成中的等待提示、生成后的独立复核意见和管理页逐题结果', async t => {
+  const vite = await createTestVite(t);
+  const { ExplanationPanel, ExplanationContext } = await vite.ssrLoadModule('/src/islands/practice/ExplanationPanel.tsx');
+  const id = review[0].id;
+  function panel(state, displayedId = id, notes) {
+    const value = { enabled: true, byQuestion: { [id]: state } };
+    return renderToStaticMarkup(createElement(ExplanationContext.Provider, { value },
+      createElement(ExplanationPanel, { questionId: displayedId, explanation: null, aiGenerated: false, notes })));
+  }
+  assert.match(panel({ busy: true }), /半分钟，可以先做下一题/);
+  assert.doesNotMatch(panel({ busy: true }, 'another-question'), /半分钟/);
+  const done = panel({ result: { explanation: generated, aiGenerated: true, notes: { review: review[0].issue } } });
+  for (const content of [generated, 'AI 生成解析，仅供参考', '待复核', review[0].issue]) assert.ok(done.includes(content));
+  assert.doesNotMatch(done, /半分钟/);
+  const originalNote = read(db, 'en-grammar-039').explanation;
+  assert.ok(panel({ result: { explanation: generated, aiGenerated: true } }, id, { manual: originalNote }).includes(originalNote));
+
+  const { default: Settings } = await vite.ssrLoadModule('/src/islands/AiExplanationSettings.tsx');
+  onlyMissing('en-grammar-001', 'en-grammar-002');
+  db.prepare("UPDATE questions SET answer = '[]' WHERE id = 'en-grammar-001'").run();
+  await configure();
+  await control('resume');
+  await setImmediate();
+  const waiting = renderToStaticMarkup(createElement(Settings, { initial: await status() }));
+  for (const content of ['等待失败题重试', '已补 1 道，剩余 1 道，其中失败 1 道', '失败题下次重试',
+    'en-grammar-001 · 失败 · 缺少标准答案', 'en-grammar-002 · 成功', '暂停任务']) assert.ok(waiting.includes(content), content);
+  await control('pause');
+  const paused = renderToStaticMarkup(createElement(Settings, { initial: await status() }));
+  assert.match(paused, /已暂停/);
+  assert.match(paused, /继续任务/);
 });
 
 test('同题普通生成与重新解析各调一次模型，各自合并并发请求', async () => {
@@ -271,26 +534,33 @@ test('无效 Key、未知模型、额度耗尽及无效响应直接报错，失�
   assert.equal((await explain(id)).data.explanation, generated);
 });
 
-test('后台每次处理一题，与用户共用生成，写入竞争时保留已有解析', async () => {
+test('重复启动共用一个串行任务，按需生成与批量合并，暂停只收尾当前题，继续后保留结果', async () => {
   await configure();
   const id = review[0].id;
+  const second = 'en-grammar-001';
+  onlyMissing(id, second);
   await answer(id, { answer: ['T'] });
   const gate = Promise.withResolvers();
   reply = async () => { await gate.promise; return completion(); };
-  const batch = call(adminApi + '/batch', admin, {});
+  await Promise.all([control('resume'), control('resume')]);
   const learner = explain(id);
   await setImmediate();
   assert.equal(requests.length, 1);
+  assert.equal((await control('pause')).state, 'paused');
   db.prepare('UPDATE questions SET explanation = ? WHERE id = ?').run('管理员已复核', id);
   gate.resolve();
-  assert.deepEqual((await learner).data, { explanation: '管理员已复核', aiGenerated: false });
-  assert.deepEqual((await batch).data, { questionId: id, processed: 1, succeeded: 1, failed: 0, remaining: 323, error: null });
-  reply = () => new Response('invalid_api_key', { status: 401 });
-  const failed = (await call(adminApi + '/batch?after=' + id, admin, {})).data;
-  assert.equal(failed.failed, 1);
-  assert.equal(failed.remaining, 323);
+  assert.deepEqual((await learner).data, { explanation: '管理员已复核', aiGenerated: false, notes: { review: review[0].issue } });
+  await setImmediate();
+  assert.equal((await status()).batch.succeeded, 1);
+  assert.equal(requests.length, 1);
   reply = () => completion();
-  const next = (await call(adminApi + '/batch?after=' + failed.questionId, admin, {})).data;
-  assert.notEqual(next.questionId, failed.questionId);
-  assert.equal(next.remaining, 322);
+  await control('resume');
+  await setImmediate();
+  const done = await status();
+  assert.equal(done.missing, 0);
+  assert.equal(done.batch.state, 'completed');
+  assert.deepEqual(done.batch.results, [id, second].map(questionId => ({ questionId, error: null, retryAt: null })));
+  await control('resume');
+  assert.equal((await status()).batch.succeeded, 2);
+  assert.equal(requests.length, 2);
 });

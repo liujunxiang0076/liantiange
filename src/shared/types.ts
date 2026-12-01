@@ -30,6 +30,7 @@ export type ErrorCode =
   | 'NOT_FOUND'
   | 'CONFLICT'
   | 'RATE_LIMITED'
+  | 'AI_DAILY_LIMIT'
   | 'AI_PROVIDER_ERROR'
   | 'EXAM_EXPIRED'
   | 'INTERNAL';
@@ -151,7 +152,7 @@ export interface PracticePayload {
   questions: QuestionDTO[];
 }
 
-export type SavedPracticeResult = Pick<AttemptResult, 'correct' | 'answer' | 'explanation' | 'aiGenerated' | 'source'> & {
+export type SavedPracticeResult = ExplanationData & Pick<AttemptResult, 'correct' | 'answer' | 'source'> & {
   userAnswer: string[];
 };
 
@@ -202,6 +203,7 @@ export interface WrongBookState {
 export interface ExplanationData {
   explanation: string | null;
   aiGenerated: boolean;
+  notes?: { manual?: string; review?: string };
 }
 
 export interface AiExplanationStatus {
@@ -209,16 +211,22 @@ export interface AiExplanationStatus {
   model: string;
   keyConfigured: boolean;
   todayCalls: number;
+  dailyLimit: number;
   missing: number;
+  batch: {
+    state: 'idle' | 'running' | 'paused' | 'waiting_retry' | 'daily_limit' | 'completed';
+    succeeded: number;
+    failed: number;
+    nextRunAt: string | null;
+    nextRetryAt: string | null;
+    results: ExplanationBatchResult[];
+  };
 }
 
 export interface ExplanationBatchResult {
-  questionId: string | null;
-  processed: number;
-  succeeded: number;
-  failed: number;
-  remaining: number;
+  questionId: string;
   error: string | null;
+  retryAt: string | null;
 }
 
 export interface AttemptResult extends ExplanationData {

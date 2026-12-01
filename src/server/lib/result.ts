@@ -83,6 +83,7 @@ function collectReviewItems(outcomes: PerQuestionOutcome[]) {
       answer: question.answer,
       explanation: question.explanation,
       aiGenerated: question.aiGenerated,
+      notes: question.notes,
     };
     if (attempt.isCorrect) correctItems.push({ ...item, options: question.options });
     else wrongItems.push(item);

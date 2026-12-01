@@ -1,14 +1,14 @@
 import type { ExplanationData } from '../../shared/types.ts';
-import { countProviderCall, getModelConfig, saveGeneratedExplanation } from '../db/ai-explanations.ts';
+import { getModelConfig, reserveProviderCall, saveGeneratedExplanation } from '../db/ai-explanations.ts';
 import type { ModelConfig } from '../db/ai-explanations.ts';
-import { explanationReview } from '../db/explanation-seeds.ts';
 import * as passages from '../db/passages.ts';
 import { getWithAnswer, type QuestionWithAnswer } from '../db/questions.ts';
 import { AppError } from '../middleware/error.ts';
 
 const MAX_ATTEMPTS = 3;
 const RATE_LIMIT_WAIT_MS = 20_000;
-const inFlight = new Map<string, Promise<ExplanationData>>();
+const runtime = globalThis as typeof globalThis & { __lt_explanations__?: Map<string, Promise<ExplanationData>> };
+const inFlight = runtime.__lt_explanations__ ??= new Map();
 
 interface Message {
   role: 'system' | 'user';
@@ -22,7 +22,6 @@ interface Completion {
 
 function messagesFor(question: QuestionWithAnswer): Message[] {
   const passage = question.passageId ? passages.getRow(question.passageId) : null;
-  const review = explanationReview.find((entry) => entry.id === question.id);
   const isJudge = question.type === 'judge' || question.type === 'reading_judge';
   return [
     {
@@ -37,15 +36,18 @@ function messagesFor(question: QuestionWithAnswer): Message[] {
         题干: question.stem,
         选项: isJudge ? [{ key: 'T', text: '正确' }, { key: 'F', text: '错误' }] : question.options,
         标准答案: question.answer,
-        已知复核意见: review?.issue,
+        人工说明: question.notes?.manual,
+        已知复核意见: question.notes?.review,
       }),
     },
   ];
 }
 
 function isRateLimit(status: number, text: string): boolean {
-  return /free_campaign_global_limit/i.test(text) ||
-    (status === 429 && /rate[\s_-]*limit|too[\s_-]*many[\s_-]*requests|throttl|限流|频率|频繁|限速|请求过多/i.test(text));
+  if (/free_campaign_global_limit/i.test(text)) return true;
+  if (status !== 429) return false;
+  return /rate[\s_-]*limit|too[\s_-]*many[\s_-]*requests|throttl|限流|频率|频繁|限速|请求过多/i.test(text)
+    || !/quota|insufficient[\s_-]*balance|余额不足|额度不足|额度耗尽/i.test(text);
 }
 
 /** 上游正文可能包含认证信息，只用它辨别原因，错误响应使用本站文案。 */
@@ -65,9 +67,8 @@ async function requestCompletion(config: ModelConfig, messages: Message[], probe
   if (!config.apiKey) throw new AppError('CONFLICT', '尚未配置 API Key');
   const url = `${config.baseUrl.replace(/\/+$/, '')}/chat/completions`;
   const body = JSON.stringify({ model: config.model, messages, ...(probe ? { max_tokens: 8 } : {}) });
-  const attempts = probe ? 1 : MAX_ATTEMPTS;
-  for (let attempt = 1; attempt <= attempts; attempt++) {
-    countProviderCall();
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    reserveProviderCall();
     let response: Response;
     let raw: string;
     try {
@@ -90,8 +91,8 @@ async function requestCompletion(config: ModelConfig, messages: Message[], probe
         if (response.ok && !data?.error) throw new AppError('AI_PROVIDER_ERROR', '模型服务返回了无效的响应，请检查 Base URL');
         throw providerError(response.status, raw);
       }
-      if (attempt === attempts) {
-        throw new AppError('RATE_LIMITED', `模型服务限流，已尝试 ${attempt} 次，请稍后重试`);
+      if (attempt === MAX_ATTEMPTS) {
+        throw new AppError('RATE_LIMITED', `模型服务限流，已尝试 ${attempt} 次，请${probe ? '稍后复测' : '稍后重试'}`);
       }
       await new Promise<void>((resolve) => setTimeout(resolve, RATE_LIMIT_WAIT_MS));
       continue;
@@ -113,6 +114,7 @@ export async function testConnection(config: ModelConfig): Promise<void> {
 }
 
 async function generate(question: QuestionWithAnswer, force: boolean): Promise<ExplanationData> {
+  if (!question.answer.some((key) => key.trim())) throw new AppError('INVALID_INPUT', '缺少标准答案，无法生成解析');
   const text = await requestCompletion(getModelConfig(), messagesFor(question));
   return saveGeneratedExplanation(question.id, text, force);
 }
@@ -121,7 +123,9 @@ async function generate(question: QuestionWithAnswer, force: boolean): Promise<E
 export async function explainQuestion(id: string, force = false): Promise<ExplanationData> {
   const question = getWithAnswer(id);
   if (!question) throw new AppError('NOT_FOUND', '题目不存在');
-  if (!force && question.explanation) return { explanation: question.explanation, aiGenerated: question.aiGenerated };
+  if (!force && question.explanation) {
+    return { explanation: question.explanation, aiGenerated: question.aiGenerated, notes: question.notes };
+  }
   const requestKey = `${id}:${force}`;
   const pending = inFlight.get(requestKey);
   if (pending) return pending;
