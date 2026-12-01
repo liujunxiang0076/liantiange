@@ -10,7 +10,7 @@ import {
   QUESTION_TYPES,
   expandTypeFilter,
 } from '../../shared/constants.ts';
-import type { AttemptMode, QuestionType } from '../../shared/types.ts';
+import type { AttemptMode, QuestionType, SavedPracticeResult } from '../../shared/types.ts';
 import { readJsonBody, requireUserId } from '../context.ts';
 import type { AppEnv } from '../context.ts';
 import * as attemptsDb from '../db/attempts.ts';
@@ -114,11 +114,24 @@ practiceRoutes.get('/groups/:id', (c) => {
 
   const questionIds = practiceGroupsDb.parseQuestionIds(group);
   const payload = buildQuestionsPayload(questionIds);
+  const results: Record<string, SavedPracticeResult> = {};
+  for (const attempt of attemptsDb.listByGroup(group.id, userId)) {
+    const question = questionsDb.getWithAnswer(attempt.question_id);
+    if (!question) continue;
+    results[question.id] = {
+      userAnswer: attemptsDb.answerOf(attempt),
+      correct: attempt.is_correct === 1,
+      answer: question.answer,
+      explanation: question.explanation,
+      source: question.source,
+    };
+  }
   return ok(c, {
+    results,
     group: practiceGroupsDb.toDTO(group),
     passages: payload.passages,
     questions: payload.questions,
-    answeredQuestionIds: practiceGroupsDb.answeredQuestionIds(group.id, userId),
+    answeredQuestionIds: Object.keys(results),
   });
 });
 

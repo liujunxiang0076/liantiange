@@ -47,6 +47,9 @@ attemptRoutes.post('/', async (c) => {
   const at = nowIso();
 
   const result = tx((): AttemptResult => {
+    if (group && practiceGroupsDb.answeredQuestionIds(group.id, userId).includes(question.id)) {
+      throw new AppError('CONFLICT', '本题已提交，请刷新查看原作答');
+    }
     attemptsDb.insert({
       userId,
       questionId: question.id,

@@ -150,7 +150,12 @@ export interface PracticePayload {
   questions: QuestionDTO[];
 }
 
+export type SavedPracticeResult = Pick<AttemptResult, 'correct' | 'answer' | 'explanation' | 'source'> & {
+  userAnswer: string[];
+};
+
 export interface PracticeGroupDetail extends PracticePayload {
+  results: Record<string, SavedPracticeResult>;
   answeredQuestionIds: string[];
 }
 

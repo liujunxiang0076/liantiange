@@ -2,7 +2,7 @@
  * 答题页状态机宿主（PRD 5.3 / ARCHITECTURE 7.3）—— 全站最高优先级页面。
  *
  * 红线：
- *  1) 绝不预取答案：只有 POST /api/attempts 返回后才拿到 answer / explanation
+ *  1) 绝不预取答案：只显示已提交题目的答案和解析
  *  2) 判分后锁定本题（不可改答案、不可重复提交）
  *  3) 跳过（未作答直接下一题）不写 attempts，「下一题」始终可用
  *  4) 本地暂存未提交进度（lt:progress:<groupId>），服务端 answeredQuestionIds 优先
@@ -36,7 +36,6 @@ import { PassagePanel } from './practice/PassagePanel.tsx';
 import { PracticeBar } from './practice/PracticeBar.tsx';
 import { ProgressHeader } from './practice/ProgressHeader.tsx';
 import { QuestionCard } from './practice/QuestionCard.tsx';
-import type { JudgeResultView } from './practice/QuestionCard.tsx';
 
 export interface PracticeAppProps {
   groupId: string | null;
@@ -62,7 +61,6 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
   const [detail, setDetail] = useState<PracticeGroupDetail | null>(null);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string[]>([]);
-  const [results, setResults] = useState<Record<string, JudgeResultView>>({});
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [favoriteBusy, setFavoriteBusy] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -76,7 +74,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
   const questions: QuestionDTO[] = detail?.questions ?? [];
   const total = questions.length;
   const current = questions[index] ?? null;
-  const currentResult = current ? (results[current.id] ?? null) : null;
+  const currentResult = current ? (detail?.results[current.id] ?? null) : null;
 
   // ---------- 载入练习组 ----------
   useEffect(() => {
@@ -149,7 +147,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
   // ---------- 判分 ----------
   const submit = useCallback(
     async (answer: string[]) => {
-      if (!detail || !current || submitting) return;
+      if (!detail || !current || currentResult || submitting) return;
       setSubmitting(true);
       setSubmitError(null);
       try {
@@ -159,19 +157,20 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
           groupId: detail.group.id,
           elapsedMs: Date.now() - startedAtRef.current,
         });
-        setResults((previous) => ({
-          ...previous,
-          [current.id]: {
-            correct: result.correct,
-            answer: result.answer,
-            explanation: result.explanation,
-            source: result.source,
-          },
-        }));
         setDetail((previous) =>
           previous
             ? {
                 ...previous,
+                results: {
+                  ...previous.results,
+                  [current.id]: {
+                    userAnswer: answer,
+                    correct: result.correct,
+                    answer: result.answer,
+                    explanation: result.explanation,
+                    source: result.source,
+                  },
+                },
                 answeredQuestionIds: previous.answeredQuestionIds.includes(current.id)
                   ? previous.answeredQuestionIds
                   : [...previous.answeredQuestionIds, current.id],
@@ -194,7 +193,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
         setSubmitting(false);
       }
     },
-    [detail, current, submitting, index],
+    [detail, current, currentResult, submitting, index],
   );
 
   // ---------- 选项 ----------
@@ -349,11 +348,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
     return out;
   }, [questions, detail]);
 
-  const answeredIds = useMemo(() => {
-    const set = new Set(detail?.answeredQuestionIds ?? []);
-    for (const key of Object.keys(results)) set.add(key);
-    return set;
-  }, [detail, results]);
+  const answeredIds = useMemo(() => new Set(detail?.answeredQuestionIds ?? []), [detail]);
 
   const currentPassage = useMemo(() => {
     if (!current?.passageId || !detail) return null;
@@ -497,7 +492,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
             <div className="flex min-h-[46dvh] flex-col justify-center pt-4 lg:min-h-0 lg:justify-start">
               <QuestionCard
                 question={current}
-                selected={selected}
+                selected={currentResult?.userAnswer ?? selected}
                 result={currentResult}
                 onSelect={onSelect}
               />
@@ -507,7 +502,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
                   <FeedbackPanel
                     correct={currentResult.correct}
                     rightAnswer={currentResult.answer}
-                    userAnswer={selected}
+                    userAnswer={currentResult.userAnswer}
                   />
                   <ExplanationPanel
                     explanation={currentResult.explanation}
