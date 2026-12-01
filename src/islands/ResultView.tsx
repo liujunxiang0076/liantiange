@@ -3,9 +3,10 @@
  * 分数（count-up 淡入）→ 按题型小结（已按错误数降序）→ 错题对照 → 重练错题 / 返回首页。
  */
 import { useCallback, useEffect, useState } from 'react';
-import type { ExamResult, GroupResult, ResultByTypeRow, ResultWrongItem } from '../shared/types.ts';
+import { EXAM_PRESETS } from '../shared/constants.ts';
+import type { ExamResult, GroupResult, ResultByTypeRow, ResultReviewItem } from '../shared/types.ts';
 import { apiGet, apiPost, errorMessage } from '../lib/api.ts';
-import { answerText, humanDuration, percent, summary } from '../lib/format.ts';
+import { answerText, humanDuration, normalizeQuestionText, percent, summary } from '../lib/format.ts';
 import { ErrorLine } from './ui/ErrorLine.tsx';
 import { Skeleton } from './ui/Skeleton.tsx';
 
@@ -22,7 +23,15 @@ function praiseFor(accuracy: number): string | null {
   return null;
 }
 
-function TypeTable({ rows, withScore }: { rows: ResultByTypeRow[]; withScore: boolean }): JSX.Element {
+function accuracyColor(accuracy: number, passRatio: number): string {
+  return accuracy >= passRatio ? 'text-correct' : 'text-wrong';
+}
+
+function TypeTable({ rows, withScore, passRatio }: {
+  rows: ResultByTypeRow[];
+  withScore: boolean;
+  passRatio: number;
+}): JSX.Element {
   return (
     <div className="overflow-hidden rounded-card border border-line bg-white">
       <div
@@ -41,7 +50,7 @@ function TypeTable({ rows, withScore }: { rows: ResultByTypeRow[]; withScore: bo
           <span className="text-ink">{row.label}</span>
           <span className="text-right tabular-nums text-ink-2">{row.total}</span>
           <span
-            className={`text-right tabular-nums ${row.wrong > 0 ? 'text-wrong' : 'text-correct'}`}
+            className={`text-right tabular-nums ${accuracyColor(row.accuracy, passRatio)}`}
           >
             {percent(row.accuracy)}
           </span>
@@ -61,7 +70,7 @@ function WrongList({
   onReview,
   busy,
 }: {
-  items: ResultWrongItem[];
+  items: ResultReviewItem[];
   onReview?: (id: string) => void;
   busy: boolean;
 }): JSX.Element {
@@ -176,10 +185,14 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
   }
 
   const isExam = data.kind === 'exam';
-  const total =
-    data.kind === 'exam' ? data.correct + data.wrongCount : data.total;
+  const total = isExam ? data.correct + data.wrongCount + data.unanswered : data.total;
   const correct = data.correct;
   const accuracy = total > 0 ? correct / total : 0;
+  const preset = EXAM_PRESETS[data.subjectId];
+  const passRatio = isExam ? data.passLine / data.total : preset.passLine / preset.totalScore;
+  const scoreColor = isExam ? (data.passed ? 'text-correct' : 'text-wrong') : accuracyColor(accuracy, passRatio);
+  const duration = data.usedSec === null ? '用时未记录' : `用时 ${humanDuration(data.usedSec)}`;
+  const completion = isExam ? `未答 ${data.unanswered} 题` : data.skippedCount ? `跳过 ${data.skippedCount} 题` : '全部作答';
   const groupId = data.kind === 'group' ? data.id : null;
   const praise = praiseFor(accuracy);
 
@@ -188,25 +201,20 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
       <div className="flex flex-col gap-6 py-4 pb-[calc(var(--bar-h)+var(--safe-b)+24px)]">
         <header className="score-in flex flex-col gap-1">
           <p className="text-tiny text-ink-2">{isExam ? '模拟考试' : '本组练习'}</p>
-          <p className="text-numlg font-semibold leading-none tabular-nums text-ink">
-            {isExam ? `${(data as ExamResult).score}` : correct}
+          <p className={`text-numlg font-semibold leading-none tabular-nums ${scoreColor}`}>
+            {isExam ? data.score : correct}
             <span className="text-body text-ink-2">
-              {isExam ? ` / ${(data as ExamResult).total} 分` : ` / ${total} 题`}
+              {isExam ? ` / ${data.total} 分` : ` / ${total} 题`}
             </span>
           </p>
           <p className="text-aux text-ink-2">
-            {isExam
-              ? `正确率 ${percent(accuracy)} · 用时 ${humanDuration((data as ExamResult).usedSec)} · 未答 ${(data as ExamResult).unanswered} 题`
-              : `正确率 ${percent(accuracy)} · 用时 ${humanDuration((data as GroupResult).usedSec)} · ${
-                  (data as GroupResult).skippedCount > 0
-                    ? `跳过 ${(data as GroupResult).skippedCount} 题`
-                    : '全部作答'
-                }`}
+            正确率 <span className={accuracyColor(accuracy, passRatio)}>{percent(accuracy)}</span>
+            {` · ${duration} · ${completion}`}
           </p>
           {isExam ? (
-            <p className={`text-aux font-medium ${(data as ExamResult).passed ? 'text-correct' : 'text-wrong'}`}>
-              {(data as ExamResult).passed ? '及格' : '未及格'}
-              {(data as ExamResult).autoSubmitted ? ' · 已按超时时刻自动交卷' : ''}
+            <p className={`text-aux font-medium ${scoreColor}`}>
+              {data.passed ? '及格' : '未及格'}
+              {data.autoSubmitted ? ' · 已按超时时刻自动交卷' : ''}
             </p>
           ) : null}
           {praise ? <p className="text-aux text-brand">{praise}</p> : null}
@@ -220,7 +228,7 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
 
         <section className="flex flex-col gap-2" aria-label="按题型小结">
           <h2 className="text-aux font-medium text-ink">按题型</h2>
-          <TypeTable rows={data.byType} withScore={isExam} />
+          <TypeTable rows={data.byType} withScore={isExam} passRatio={passRatio} />
           <p className="text-tiny text-ink-2">
             多选题需全部选对才计分；错得最多的题型排在最前。
           </p>
@@ -235,6 +243,31 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
             <p className="text-tiny text-ink-2">点任意错题可单独重答，原练习结果保留</p>
           ) : null}
         </section>
+
+        <details>
+          <summary className="cursor-pointer py-2 text-aux font-medium text-ink">
+            答对题目（{data.correctItems.length}）
+          </summary>
+          {data.correctItems.length === 0 ? (
+            <p className="py-3 text-aux text-ink-2">本次没有答对的题目</p>
+          ) : (
+            <ul className="divide-y divide-line rounded-card border border-line bg-white">
+              {data.correctItems.map((item) => (
+                <li key={item.questionId} className="space-y-1 px-4 py-2 text-aux">
+                  <p className="whitespace-pre-wrap break-words text-ink">{normalizeQuestionText(item.stem)}</p>
+                  {item.options.length > 0 ? (
+                    <ul className="text-ink-2">
+                      {item.options.map(({ key, text }) => <li key={key}>{key}. {normalizeQuestionText(text)}</li>)}
+                    </ul>
+                  ) : null}
+                  <p className="text-tiny text-ink-2">
+                    我的答案 {answerText(item.userAnswer)} · 正确答案 {answerText(item.answer)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
 
         {retryError ? <ErrorLine message={retryError} /> : null}
       </div>

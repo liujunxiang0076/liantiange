@@ -41,6 +41,7 @@ const createSchema = z.object({
 const submitSchema = z.object({
   answers: z.record(z.union([z.array(z.string()), z.string()])).optional(),
   clientSubmittedAt: z.string().optional(),
+  firstAnsweredAt: z.string().datetime().optional().catch(undefined),
 });
 
 function toAnswerMap(raw: Record<string, string[] | string> | undefined): Record<string, string[]> {
@@ -50,6 +51,12 @@ function toAnswerMap(raw: Record<string, string[] | string> | undefined): Record
     out[key] = Array.isArray(value) ? value.map((item) => String(item)) : [String(value)];
   }
   return out;
+}
+
+/** 历史交卷只有统一判分时间，无法据此还原首答时刻。 */
+function answeringSeconds(first: string | null, end: string, hasAnswers: boolean): number | null {
+  if (first) return diffSeconds(first, end);
+  return hasAnswers ? null : 0;
 }
 
 /** 已交卷：直接从 attempts 复算计数，保证幂等返回 */
@@ -69,7 +76,7 @@ function storedResult(exam: ExamRow, userId: string): ExamSubmitResult {
     correct,
     wrongCount,
     unanswered: Math.max(0, rows.length - answered),
-    usedSec: diffSeconds(exam.started_at, exam.submitted_at ?? nowIso()),
+    usedSec: answeringSeconds(exam.first_answered_at, exam.submitted_at ?? nowIso(), answered > 0),
     autoSubmitted: exam.auto_submitted === 1,
     resultUrl: `/result?exam=${exam.id}`,
   };
@@ -80,6 +87,7 @@ interface SubmitOptions {
   userId: string;
   answers: Record<string, string[]>;
   auto: boolean;
+  firstAnsweredAt?: string;
 }
 
 /** 统一判分（幂等）：交卷 / 超时自动交卷共用 */
@@ -91,6 +99,10 @@ function submitExam(options: SubmitOptions): ExamSubmitResult {
   const paper = examsDb.parsePaper(exam);
   const at = nowIso();
   const submittedAt = auto ? exam.expires_at : at;
+  const localFirst = options.firstAnsweredAt;
+  const localTime = Date.parse(localFirst ?? '');
+  const withinExam = localTime >= Date.parse(exam.started_at) && localTime <= Date.parse(submittedAt);
+  const firstAnsweredAt = exam.first_answered_at ?? (withinExam && localFirst ? localFirst : null);
 
   const graded = tx(() => {
     let score = 0;
@@ -129,15 +141,12 @@ function submitExam(options: SubmitOptions): ExamSubmitResult {
       score,
       passed,
       submittedAt,
+      firstAnsweredAt,
       autoSubmitted: auto,
       answers,
     });
     return { score, passed, correctCount, answered, wrongAnswered };
   });
-
-  const usedSec = auto
-    ? diffSeconds(exam.started_at, exam.expires_at)
-    : diffSeconds(exam.started_at, at);
 
   return {
     examId: exam.id,
@@ -148,7 +157,7 @@ function submitExam(options: SubmitOptions): ExamSubmitResult {
     // 口径与结果页 wrongItems 一致：只算「作答了且答错」的，未作答单列在 unanswered
     wrongCount: graded.wrongAnswered,
     unanswered: Math.max(0, questionIds.length - graded.answered),
-    usedSec,
+    usedSec: answeringSeconds(firstAnsweredAt, submittedAt, graded.answered > 0),
     autoSubmitted: auto,
     resultUrl: `/result?exam=${exam.id}`,
   };
@@ -247,18 +256,24 @@ examRoutes.get('/:id', (c) => {
   });
 });
 
+/** 首次选答案即记时，离开页面后由服务端自动交卷也能计算用时。 */
+examRoutes.post('/:id/first-answer', (c) => {
+  examsDb.recordFirstAnswer(c.req.param('id'), requireUserId(c), nowIso());
+  return ok(c, {});
+});
+
 /** 交卷（幂等） */
 examRoutes.post('/:id/submit', async (c) => {
   const userId = requireUserId(c);
+  const body = submitSchema.parse(await readJsonBody(c));
   const exam = examsDb.get(c.req.param('id'), userId);
   if (!exam) throw new AppError('NOT_FOUND', '考试不存在');
 
-  const body = submitSchema.parse(await readJsonBody(c));
   const answers = toAnswerMap(body.answers);
   const now = nowIso();
   const expired = !exam.submitted_at && hasReached(exam.expires_at, now);
 
-  const result = submitExam({ exam, userId, answers, auto: expired });
+  const result = submitExam({ exam, userId, answers, auto: expired, firstAnsweredAt: body.firstAnsweredAt });
 
   if (expired) {
     return fail(c, 'EXAM_EXPIRED', '已按超时时刻判分', {
@@ -293,7 +308,7 @@ examRoutes.get('/:id/result', (c) => {
     if (!question) continue;
     const attempt = attemptByQuestion.get(questionId);
     outcomes.push({
-      question: { id: question.id, type: question.type, stem: question.stem, answer: question.answer },
+      question,
       attempt: attempt && attempt.userAnswer.length > 0 ? attempt : null,
     });
   }
@@ -307,7 +322,7 @@ examRoutes.get('/:id/result', (c) => {
     total: exam.total,
     passed: exam.passed === 1,
     passLine: exam.pass_line,
-    usedSec: diffSeconds(exam.started_at, exam.submitted_at ?? nowIso()),
+    usedSec: answeringSeconds(exam.first_answered_at, exam.submitted_at, outcomes.some((row) => row.attempt !== null)),
     autoSubmitted: exam.auto_submitted === 1,
     submittedAt: exam.submitted_at,
     paper: examsDb.parsePaper(exam),

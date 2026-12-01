@@ -5,8 +5,7 @@
 import { ProgressBar } from '../ui/ProgressBar.tsx';
 
 export interface ProgressHeaderProps {
-  /** 0 基当前下标 */
-  index: number;
+  answered: number;
   total: number;
   /** 主标签：散题为「第 X / N 题」，篇章题为「第 X / N 篇」（避免与「第 k/10 空」重复计数） */
   topLabel: string;
@@ -16,13 +15,12 @@ export interface ProgressHeaderProps {
 }
 
 export function ProgressHeader({
-  index,
+  answered,
   total,
   topLabel,
   sectionLabel,
   onOpenSheet,
 }: ProgressHeaderProps): JSX.Element {
-  const current = Math.min(index + 1, total);
   return (
     <div
       className="sticky z-20 -mx-4 border-b border-line bg-white/95 px-4 pt-2 pb-2 backdrop-blur"
@@ -43,8 +41,8 @@ export function ProgressHeader({
       </div>
       <div className="mt-1">
         <ProgressBar
-          ratio={total > 0 ? current / total : 0}
-          label={`进度 ${total > 0 ? current : 0}/${total}`}
+          ratio={total > 0 ? answered / total : 0}
+          label={`已答 ${answered}/${total}`}
         />
       </div>
     </div>

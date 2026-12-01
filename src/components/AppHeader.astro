@@ -1,8 +1,7 @@
 ---
 /**
  * 顶部导航（PRD 5.0）：
- *   ≤768px：左站名 + 右「我的」（不做汉堡菜单，错题本/模拟考试从首页与「我的」进）
- *   >768px：站名 + 错题本 / 模拟考试 / 我的
+ *   窄屏显示站名、首页和我的，宽屏还显示错题本和模拟考试。
  * 触控目标：所有链接命中区 ≥44px（用 min-h + 负 margin 补足，不撑高导航条）。
  */
 interface Props {
@@ -11,6 +10,7 @@ interface Props {
 const { active = '' } = Astro.props;
 
 const nav = [
+  { href: '/', label: '首页', key: 'home', desktopOnly: false },
   { href: '/wrong', label: '错题本', key: 'wrong', desktopOnly: true },
   { href: '/exam', label: '模拟考试', key: 'exam', desktopOnly: true },
   { href: '/me', label: '我的', key: 'me', desktopOnly: false },
@@ -25,7 +25,6 @@ const nav = [
     <a
       href="/"
       class="flex min-h-[44px] items-center text-body font-semibold tracking-tight text-ink"
-      aria-current={active === 'home' ? 'page' : undefined}
     >
       练题阁
     </a>

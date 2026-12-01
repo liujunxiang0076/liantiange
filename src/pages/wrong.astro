@@ -1,12 +1,13 @@
 ---
 /**
  * 错题本 / 收藏（PRD 5.5）：双 tab 不新增路由（?tab=wrong|favorite）。
- * 「待复习 N 题」由 SSR 先给真实数字，避免首屏出现 — 占位。
+ * SSR 提供初始标签的实际题数。
  */
 import AppLayout from '../layouts/AppLayout.astro';
 import WrongBoard from '../islands/WrongBoard.tsx';
 import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
 import { summary as wrongSummary } from '../server/db/wrong-book.ts';
+import { list as listFavorites } from '../server/db/favorites.ts';
 
 const user = getPageUser(Astro.request);
 if (!user) {
@@ -14,9 +15,11 @@ if (!user) {
 }
 
 const tab = Astro.url.searchParams.get('tab') === 'favorite' ? 'favorite' : 'wrong';
-const { pendingCount } = wrongSummary(user.userId);
+const initialCount = tab === 'favorite'
+  ? listFavorites(user.userId, 0, 0).total
+  : wrongSummary(user.userId).pendingCount;
 ---
 
 <AppLayout title="错题本 · 练题阁" active="wrong">
-  <WrongBoard client:visible initialTab={tab} pendingCount={pendingCount} />
+  <WrongBoard client:visible initialTab={tab} initialCount={initialCount} />
 </AppLayout>

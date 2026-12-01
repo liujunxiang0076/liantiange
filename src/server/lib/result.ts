@@ -6,9 +6,11 @@ import { TYPE_META } from '../../shared/constants.ts';
 import type {
   ExamResult,
   GroupResult,
+  Option,
   QuestionType,
   ResultByTypeRow,
-  ResultWrongItem,
+  ResultCorrectItem,
+  ResultReviewItem,
   SubjectId,
 } from '../../shared/types.ts';
 
@@ -16,6 +18,7 @@ export interface ResultQuestion {
   id: string;
   type: QuestionType;
   stem: string;
+  options: Option[];
   answer: string[];
 }
 
@@ -66,16 +69,22 @@ export function aggregateByType(
   return rows;
 }
 
-export function collectWrongItems(outcomes: PerQuestionOutcome[]): ResultWrongItem[] {
-  return outcomes
-    .filter((outcome) => outcome.attempt !== null && !outcome.attempt.isCorrect)
-    .map((outcome) => ({
-      questionId: outcome.question.id,
-      stem: outcome.question.stem,
-      type: outcome.question.type,
-      userAnswer: outcome.attempt?.userAnswer ?? [],
-      answer: outcome.question.answer,
-    }));
+function collectReviewItems(outcomes: PerQuestionOutcome[]) {
+  const wrongItems: ResultReviewItem[] = [];
+  const correctItems: ResultCorrectItem[] = [];
+  for (const { question, attempt } of outcomes) {
+    if (!attempt) continue;
+    const item = {
+      questionId: question.id,
+      stem: question.stem,
+      type: question.type,
+      userAnswer: attempt.userAnswer,
+      answer: question.answer,
+    };
+    if (attempt.isCorrect) correctItems.push({ ...item, options: question.options });
+    else wrongItems.push(item);
+  }
+  return { wrongItems, correctItems };
 }
 
 export interface GroupResultInput {
@@ -88,8 +97,9 @@ export interface GroupResultInput {
 }
 
 export function buildGroupResult(input: GroupResultInput): GroupResult {
-  const answered = input.outcomes.filter((outcome) => outcome.attempt !== null).length;
-  const correct = input.outcomes.filter((outcome) => outcome.attempt?.isCorrect).length;
+  const { wrongItems, correctItems } = collectReviewItems(input.outcomes);
+  const correct = correctItems.length;
+  const answered = correct + wrongItems.length;
   const byType = aggregateByType(input.outcomes);
   const accuracy = input.total > 0 ? correct / input.total : 0;
 
@@ -119,7 +129,8 @@ export function buildGroupResult(input: GroupResultInput): GroupResult {
     subjectId: input.subjectId,
     subjectName: input.subjectName,
     byType,
-    wrongItems: collectWrongItems(input.outcomes),
+    wrongItems,
+    correctItems,
     skippedCount: Math.max(0, input.total - answered),
     hint,
   };
@@ -133,7 +144,7 @@ export interface ExamResultInput {
   total: number;
   passed: boolean;
   passLine: number;
-  usedSec: number;
+  usedSec: number | null;
   autoSubmitted: boolean;
   submittedAt: string | null;
   paper: { points: Record<string, number> };
@@ -141,12 +152,10 @@ export interface ExamResultInput {
 }
 
 export function buildExamResult(input: ExamResultInput): ExamResult {
-  const answered = input.outcomes.filter((outcome) => outcome.attempt !== null).length;
-  const correct = input.outcomes.filter((outcome) => outcome.attempt?.isCorrect).length;
-  // wrongCount 与 wrongItems 同口径：只算「作答了且答错」，未作答单独由 unanswered 表达
-  const wrongCount = input.outcomes.filter(
-    (outcome) => outcome.attempt !== null && !outcome.attempt.isCorrect,
-  ).length;
+  const { wrongItems, correctItems } = collectReviewItems(input.outcomes);
+  const correct = correctItems.length;
+  const wrongCount = wrongItems.length;
+  const answered = correct + wrongCount;
   const byType = aggregateByType(input.outcomes, input.paper.points);
   return {
     kind: 'exam',
@@ -164,6 +173,7 @@ export function buildExamResult(input: ExamResultInput): ExamResult {
     autoSubmitted: input.autoSubmitted,
     submittedAt: input.submittedAt,
     byType,
-    wrongItems: collectWrongItems(input.outcomes),
+    wrongItems,
+    correctItems,
   };
 }

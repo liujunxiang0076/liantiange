@@ -4,6 +4,7 @@
  * 绝不出现「选项为空」的空白页。
  */
 import type { QuestionDTO } from '../../shared/types.ts';
+import { normalizeQuestionText } from '../../lib/format.ts';
 import { OptionRow } from './OptionRow.tsx';
 import type { OptionState } from './OptionRow.tsx';
 
@@ -49,14 +50,14 @@ export function QuestionCard({
 
   return (
     <div className="rise-in">
-      <p className="whitespace-pre-wrap break-words text-stem leading-[1.7] text-ink">{question.stem}</p>
+      <p className="whitespace-pre-wrap break-words text-stem leading-[1.7] text-ink">{normalizeQuestionText(question.stem)}</p>
 
       <div className="mt-4 flex flex-col gap-2" role="group" aria-label="选项">
         {options.map((option) => (
           <OptionRow
             key={option.key}
             optionKey={option.key}
-            text={option.text || (option.key === 'T' ? '正确' : option.key === 'F' ? '错误' : '')}
+            text={normalizeQuestionText(option.text) || (option.key === 'T' ? '正确' : option.key === 'F' ? '错误' : '')}
             state={stateOf(option.key)}
             disabled={locked}
             onClick={() => onSelect(option.key)}

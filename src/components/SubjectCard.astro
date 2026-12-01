@@ -1,16 +1,17 @@
 ---
 /**
  * 科目卡（首页 SSR，零 JS）：题量 + 进度条 + 主按钮。
- * 主按钮带 data-open-sheet，由 HomeDashboard island 用事件委托打开专项抽屉（不新增路由）。
+ * 有未完成组时直接续答，新开练习由 HomeDashboard 打开专项抽屉。
  * variant：当前科目用实心主色，另一科用描边——一屏大面积主色只留 1 处（PRD 5.0）。
  */
 import type { SubjectWithCounts } from '../shared/types.ts';
 
 interface Props {
   subject: SubjectWithCounts;
+  resumeId?: string;
   variant?: 'solid' | 'outline';
 }
-const { subject, variant = 'outline' } = Astro.props;
+const { subject, resumeId, variant = 'outline' } = Astro.props;
 
 const total = subject.questionCount;
 const attempted = subject.attemptedCount;
@@ -21,6 +22,7 @@ const buttonClass =
   variant === 'solid'
     ? 'bg-brand text-white active:bg-brand-press'
     : 'border border-line bg-white text-ink active:bg-surface-2';
+const actionClass = `mt-4 flex h-[48px] w-full items-center justify-center rounded-control text-body font-medium transition-colors duration-press ${buttonClass}`;
 ---
 
 <article class="rounded-card border border-line bg-white p-4">
@@ -48,14 +50,9 @@ const buttonClass =
     累计作答 {subject.attemptTotal} 次{started ? ` · 正确率 ${accuracy} · 已覆盖 ${attempted}/${total} 题` : ''}
   </p>
 
-  <button
-    type="button"
-    data-open-sheet={subject.id}
-    class:list={[
-      'mt-4 flex h-[48px] w-full items-center justify-center rounded-control text-body font-medium transition-colors duration-press',
-      buttonClass,
-    ]}
-  >
-    {started ? '继续练习' : '开始练习'}
-  </button>
+  {resumeId ? (
+    <a href={`/practice?group=${resumeId}`} class={actionClass}>继续上次练习</a>
+  ) : (
+    <button type="button" data-open-sheet={subject.id} class={actionClass}>开始练习</button>
+  )}
 </article>

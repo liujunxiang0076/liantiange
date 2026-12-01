@@ -99,13 +99,17 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
           controller.signal,
         );
         if (!active) return;
-        if (payload.group.finishedAt) {
+        if (payload.group.finishedAt || (payload.group.total > 0 && payload.group.answered >= payload.group.total)) {
           window.location.assign(`/result?group=${payload.group.id}`);
           return;
         }
         setDetail(payload);
         const local = readProgress(payload.group.id);
-        let start = Math.min(payload.group.cursor, Math.max(0, payload.questions.length - 1));
+        let start = payload.group.cursor;
+        if (!payload.questions[start]) {
+          // 已提交最后一题但前面有跳题时，从第一道未答题继续。
+          start = Math.max(0, payload.questions.findIndex((item) => !payload.results[item.id]));
+        }
         if (questionId) {
           const found = payload.questions.findIndex((item) => item.id === questionId);
           if (found >= 0) start = found;
@@ -382,7 +386,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
       <>
         <div className={`mx-auto w-full ${CONTAINER} py-4`}>
           <ProgressHeader
-            index={0}
+            answered={0}
             total={0}
             topLabel="第 — / — 题"
             sectionLabel={null}
@@ -472,7 +476,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
           {/* 中：题目 */}
           <div className="min-w-0 flex-1 lg:max-w-[720px]">
             <ProgressHeader
-              index={index}
+              answered={answeredIds.size}
               total={total}
               topLabel={topLabel}
               sectionLabel={sectionLabel}

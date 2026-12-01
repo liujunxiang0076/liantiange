@@ -3,6 +3,8 @@
  * 视觉：去掉边框与圆角，浅底 + 左侧 2px 灰竖线（避免看起来像禁用输入框）。
  * 原件无解析 → 只显示「暂无解析」+ 来源文件名，不留空盒、不编造任何内容。
  */
+import { normalizeQuestionText } from '../../lib/format.ts';
+
 export interface ExplanationPanelProps {
   explanation: string | null;
   source: string | null;
@@ -17,7 +19,7 @@ export function ExplanationPanel({ explanation, source }: ExplanationPanelProps)
       <h3 className="text-aux font-medium text-ink-2">解析</h3>
       {explanation ? (
         <p className="mt-1 whitespace-pre-wrap break-words text-body leading-[1.7] text-ink">
-          {explanation}
+          {normalizeQuestionText(explanation)}
         </p>
       ) : (
         <p className="mt-1 text-aux text-ink-2">

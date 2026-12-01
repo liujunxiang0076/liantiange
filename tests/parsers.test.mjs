@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { normalizeQuestionText } from '../src/lib/format.ts';
 import {
   extractKeyLetters,
   sentenceForGap,
@@ -12,6 +13,11 @@ import {
   splitTrailingAnswer,
   stripLeadingNumber,
 } from '../scripts/lib/text.mjs';
+
+test('展示时合并英文缩写，保留所有格和引用后的空格', () => {
+  assert.equal(normalizeQuestionText("we’ ll, haven’ t, don' t, didn’\u00a0t"), "we’ll, haven’t, don't, didn’t");
+  assert.equal(normalizeQuestionText('villagers’ long-felt need; ‘hello’ there'), 'villagers’ long-felt need; ‘hello’ there');
+});
 
 test('extractKeyLetters：容忍多余空白与 Key : 写法', () => {
   assert.equal(extractKeyLetters('Key: ACBAC\t  BBACA'), 'ACBACBBACA');

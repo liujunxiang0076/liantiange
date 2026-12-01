@@ -67,9 +67,14 @@ export function answerText(keys: string[]): string {
   return keys.map((key) => (key === 'T' ? '正确' : key === 'F' ? '错误' : key)).join('、');
 }
 
+/** 修复英文缩写中多余的空白，保留 drivers’ needs 等所有格的词间距。 */
+export function normalizeQuestionText(text: string): string {
+  return text.replace(/([a-z]['’])\s+(?=(?:ll|re|ve|[dmst])\b)/gi, '$1');
+}
+
 /** 题干摘要：压空白 + 截断 */
 export function summary(text: string, max = 60): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
+  const clean = normalizeQuestionText(text).replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
   return `${clean.slice(0, max)}…`;
 }

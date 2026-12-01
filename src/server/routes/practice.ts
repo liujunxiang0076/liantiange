@@ -21,7 +21,7 @@ import * as subjectsDb from '../db/subjects.ts';
 import * as wrongBookDb from '../db/wrong-book.ts';
 import { buildGroupResult } from '../lib/result.ts';
 import type { PerQuestionOutcome } from '../lib/result.ts';
-import { diffSeconds, nowIso } from '../lib/time.ts';
+import { diffSeconds } from '../lib/time.ts';
 import { requireSession } from '../middleware/auth.ts';
 import { AppError } from '../middleware/error.ts';
 import { ok } from '../respond.ts';
@@ -177,18 +177,21 @@ practiceRoutes.get('/groups/:id/result', (c) => {
     const question = questionsDb.getWithAnswer(questionId);
     if (!question) continue;
     outcomes.push({
-      question: { id: question.id, type: question.type, stem: question.stem, answer: question.answer },
+      question,
       attempt: attemptByQuestion.get(questionId) ?? null,
     });
   }
 
   const subject = subjectsDb.getById(group.subject_id);
+  // 未结组的历史记录以最后一次作答为截止，反复看结果不会增加用时。
+  const firstAnswer = attemptRows.find((row) => attemptsDb.answerOf(row).length > 0);
+  const endAt = group.finished_at ?? attemptRows.at(-1)?.created_at;
   const result = buildGroupResult({
     groupId: group.id,
     subjectId: group.subject_id,
     subjectName: subject?.name ?? group.subject_id,
     total: outcomes.length,
-    usedSec: diffSeconds(group.created_at, group.finished_at ?? nowIso()),
+    usedSec: firstAnswer && endAt ? diffSeconds(firstAnswer.created_at, endAt) : 0,
     outcomes,
   });
   return ok(c, result);

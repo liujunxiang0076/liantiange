@@ -19,6 +19,7 @@ export interface ExamRow {
   pass_line: number;
   duration_sec: number;
   started_at: string;
+  first_answered_at: string | null;
   expires_at: string;
   submitted_at: string | null;
   auto_submitted: number;
@@ -26,7 +27,7 @@ export interface ExamRow {
 }
 
 const COLUMNS =
-  'id, user_id, subject_id, paper, question_ids, answers, score, total, passed, pass_line, duration_sec, started_at, expires_at, submitted_at, auto_submitted, created_at';
+  'id, user_id, subject_id, paper, question_ids, answers, score, total, passed, pass_line, duration_sec, started_at, first_answered_at, expires_at, submitted_at, auto_submitted, created_at';
 
 function parseJsonArray(raw: string): string[] {
   try {
@@ -117,6 +118,7 @@ export function create(input: CreateExamInput): ExamRow {
     pass_line: input.passLine,
     duration_sec: input.durationSec,
     started_at: input.startedAt,
+    first_answered_at: null,
     expires_at: input.expiresAt,
     submitted_at: null,
     auto_submitted: 0,
@@ -170,11 +172,20 @@ export function saveAnswers(id: string, answers: Record<string, string[]>): void
   db.prepare('UPDATE exams SET answers = ? WHERE id = ?').run(JSON.stringify(answers), id);
 }
 
+export function recordFirstAnswer(id: string, userId: string, at: string): void {
+  db.prepare(
+    `UPDATE exams SET first_answered_at = ?
+      WHERE id = ? AND user_id = ? AND first_answered_at IS NULL
+        AND submitted_at IS NULL AND expires_at > ?`,
+  ).run(at, id, userId, at);
+}
+
 export interface SubmitInput {
   id: string;
   score: number;
   passed: boolean;
   submittedAt: string;
+  firstAnsweredAt: string | null;
   autoSubmitted: boolean;
   answers: Record<string, string[]>;
 }
@@ -182,7 +193,8 @@ export interface SubmitInput {
 export function markSubmitted(input: SubmitInput): void {
   db.prepare(
     `UPDATE exams
-        SET score = ?, passed = ?, submitted_at = ?, auto_submitted = ?, answers = ?
+        SET score = ?, passed = ?, submitted_at = ?, auto_submitted = ?, answers = ?,
+            first_answered_at = COALESCE(first_answered_at, ?)
       WHERE id = ?`,
   ).run(
     input.score,
@@ -190,6 +202,7 @@ export function markSubmitted(input: SubmitInput): void {
     input.submittedAt,
     input.autoSubmitted ? 1 : 0,
     JSON.stringify(input.answers),
+    input.firstAnsweredAt,
     input.id,
   );
 }

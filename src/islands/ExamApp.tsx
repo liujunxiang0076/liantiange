@@ -64,6 +64,7 @@ export function ExamApp(): JSX.Element {
   const [autoNotice, setAutoNotice] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const submittedRef = useRef(false);
+  const firstAnsweredAt = useRef<string | null>(null);
 
   const questions = payload?.questions ?? [];
   const total = questions.length;
@@ -72,6 +73,7 @@ export function ExamApp(): JSX.Element {
 
   const hydrate = useCallback((detail: ExamPayload) => {
     setPayload(detail);
+    firstAnsweredAt.current = readJson<string | null>(STORAGE_KEYS.examFirstAnswer(detail.exam.id), null);
     const stored = readJson<Record<string, string[]>>(
       STORAGE_KEYS.examAnswers(detail.exam.id),
       {},
@@ -152,6 +154,13 @@ export function ExamApp(): JSX.Element {
             : [...previous, key]
           : [key];
       const merged = { ...answers, [current.id]: next };
+      if (!firstAnsweredAt.current && next.length && !Object.values(answers).some((value) => value.length > 0)) {
+        firstAnsweredAt.current = new Date().toISOString();
+        writeJson(STORAGE_KEYS.examFirstAnswer(exam.id), firstAnsweredAt.current);
+        void apiPost(`/api/exams/${exam.id}/first-answer`, {}).catch(() => {
+          // 离线时保留首答时间，交卷请求会一并补传。
+        });
+      }
       setAnswers(merged);
       writeJson(STORAGE_KEYS.examAnswers(exam.id), merged);
     },
@@ -186,15 +195,18 @@ export function ExamApp(): JSX.Element {
         const result = await apiPost<ExamSubmitResult>(`/api/exams/${exam.id}/submit`, {
           answers,
           clientSubmittedAt: new Date().toISOString(),
+          firstAnsweredAt: firstAnsweredAt.current ?? undefined,
         });
         removeKey(STORAGE_KEYS.examAnswers(exam.id));
         removeKey(STORAGE_KEYS.examMarks(exam.id));
+        removeKey(STORAGE_KEYS.examFirstAnswer(exam.id));
         window.location.assign(result.resultUrl);
       } catch (caught) {
         if (caught instanceof ApiError && caught.code === 'EXAM_EXPIRED') {
           const details = caught.details as { resultUrl?: string } | null;
           removeKey(STORAGE_KEYS.examAnswers(exam.id));
           removeKey(STORAGE_KEYS.examMarks(exam.id));
+          removeKey(STORAGE_KEYS.examFirstAnswer(exam.id));
           window.location.assign(details?.resultUrl ?? `/result?exam=${exam.id}`);
           return;
         }

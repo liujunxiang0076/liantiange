@@ -39,12 +39,17 @@ export function list(
   limit: number,
   offset: number,
   subjectId?: SubjectId,
+  type?: QuestionType,
 ): { items: FavoriteItem[]; total: number } {
   const where: string[] = ['f.user_id = ?'];
   const params: unknown[] = [userId];
   if (subjectId) {
     where.push('q.subject_id = ?');
     params.push(subjectId);
+  }
+  if (type) {
+    where.push('q.type = ?');
+    params.push(type);
   }
   const whereSql = where.join(' AND ');
 

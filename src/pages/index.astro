@@ -8,7 +8,7 @@ import AppLayout from '../layouts/AppLayout.astro';
 import SubjectCard from '../components/SubjectCard.astro';
 import HomeDashboard from '../islands/HomeDashboard.tsx';
 import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
-import { latestUnfinished } from '../server/db/practice-groups.ts';
+import { latestUnfinishedBySubject } from '../server/db/practice-groups.ts';
 import { today } from '../server/db/stats.ts';
 import { listWithCounts } from '../server/db/subjects.ts';
 import type { SubjectWithCounts } from '../shared/types.ts';
@@ -21,7 +21,7 @@ if (!user) {
 // 降级策略（PRD 5.2 错误态）：任一段查库失败都不让整页 500——
 // 统计挂了只把数字显示成「—」+ 一行提示，科目卡与「继续上次练习」照常可用。
 let subjects: SubjectWithCounts[] = [];
-let resumeRow: ReturnType<typeof latestUnfinished> = null;
+let unfinished: ReturnType<typeof latestUnfinishedBySubject> = [];
 let todayStats: ReturnType<typeof today> | null = null;
 
 try {
@@ -30,7 +30,7 @@ try {
   console.error('[page] / 科目统计查询失败', error);
 }
 try {
-  resumeRow = latestUnfinished(user.userId);
+  unfinished = latestUnfinishedBySubject(user.userId);
 } catch (error) {
   console.error('[page] / 断点续练查询失败', error);
 }
@@ -39,11 +39,13 @@ try {
 } catch (error) {
   console.error('[page] / 今日统计查询失败', error);
 }
+const resumeRow = unfinished[0];
 const resume = resumeRow
   ? {
       id: resumeRow.id,
       cursor: resumeRow.cursor,
       total: resumeRow.total,
+      answered: resumeRow.answered,
       label:
         subjects.find((subject) => subject.id === resumeRow.subject_id)?.name ?? '练习',
     }
@@ -66,7 +68,9 @@ const focusSubjectId =
           class="flex min-h-[48px] items-center justify-between gap-2 rounded-card border border-line bg-white px-4 text-aux transition-colors duration-tap active:bg-surface-2"
         >
           <span class="truncate text-ink">
-            继续上次练习 · {resume.label} 第 {Math.min(resume.cursor + 1, resume.total)}/{resume.total} 题
+            继续上次练习 · {resume.label} {resume.cursor < resume.total
+              ? `第 ${resume.cursor + 1}/${resume.total} 题`
+              : `已答 ${resume.answered}/${resume.total} 题`}
           </span>
           <span class="shrink-0 text-ink-2" aria-hidden="true">
             →
@@ -80,6 +84,7 @@ const focusSubjectId =
         subjects.map((subject) => (
           <SubjectCard
             subject={subject}
+            resumeId={unfinished.find((group) => group.subject_id === subject.id)?.id}
             variant={subject.id === focusSubjectId ? 'solid' : 'outline'}
           />
         ))

@@ -13,6 +13,7 @@ export const STORAGE_KEYS = {
   examMarks: (examId: string): string => `${PREFIX}:exam:marks:${examId}`,
   /** 考试作答草稿：Record<qid,string[]>（超时/断网也能救回） */
   examAnswers: (examId: string): string => `${PREFIX}:exam:answers:${examId}`,
+  examFirstAnswer: (examId: string): string => `${PREFIX}:exam:first-answer:${examId}`,
   /** 首页科目卡进度条动画只播一次 */
   seenHome: (): string => `${PREFIX}:seen:home`,
 } as const;

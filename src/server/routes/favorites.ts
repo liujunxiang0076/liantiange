@@ -3,8 +3,8 @@
  */
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { SUBJECT_IDS } from '../../shared/constants.ts';
-import type { SubjectId } from '../../shared/types.ts';
+import { QUESTION_TYPES, SUBJECT_IDS } from '../../shared/constants.ts';
+import type { QuestionType, SubjectId } from '../../shared/types.ts';
 import { parseLimit, parseOffset, queryParam, readJsonBody, requireUserId } from '../context.ts';
 import type { AppEnv } from '../context.ts';
 import * as favoritesDb from '../db/favorites.ts';
@@ -31,7 +31,9 @@ favoriteRoutes.get('/', (c) => {
   const limit = parseLimit(c);
   const offset = parseOffset(c);
   const subjectId = parseSubject(queryParam(c, 'subjectId') ?? queryParam(c, 'subject'));
-  const { items, total } = favoritesDb.list(userId, limit, offset, subjectId);
+  const type = queryParam(c, 'type') as QuestionType | undefined;
+  if (type && !QUESTION_TYPES.includes(type)) throw new AppError('INVALID_INPUT', `type 非法：${type}`);
+  const { items, total } = favoritesDb.list(userId, limit, offset, subjectId, type);
   return ok(c, { items, total, limit, offset });
 });
 

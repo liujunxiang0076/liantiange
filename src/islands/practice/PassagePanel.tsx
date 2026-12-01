@@ -4,6 +4,7 @@
  *   桌面（>768）：左栏常驻、独立滚动、始终可见
  */
 import type { PassageDTO } from '../../shared/types.ts';
+import { normalizeQuestionText } from '../../lib/format.ts';
 
 export interface PassagePanelProps {
   passage: PassageDTO;
@@ -12,6 +13,7 @@ export interface PassagePanelProps {
 }
 
 export function PassagePanel({ passage, mobileOpen, onToggle }: PassagePanelProps): JSX.Element {
+  const content = normalizeQuestionText(passage.content);
   return (
     <>
       {/* 窄屏：折叠 + 展开 */}
@@ -31,7 +33,7 @@ export function PassagePanel({ passage, mobileOpen, onToggle }: PassagePanelProp
           <div className="fade-in mt-2 max-h-[70dvh] overflow-y-auto overscroll-contain rounded-control border border-line bg-white p-4">
             <h2 className="text-aux font-medium text-ink-2">{passage.title}</h2>
             <p className="mt-2 whitespace-pre-wrap break-words text-body leading-[1.8] text-ink">
-              {passage.content}
+              {content}
             </p>
           </div>
         ) : null}
@@ -43,7 +45,7 @@ export function PassagePanel({ passage, mobileOpen, onToggle }: PassagePanelProp
           {passage.title}
         </h2>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
-          <p className="whitespace-pre-wrap break-words text-body leading-[1.8] text-ink">{passage.content}</p>
+          <p className="whitespace-pre-wrap break-words text-body leading-[1.8] text-ink">{content}</p>
         </div>
       </div>
     </>

@@ -345,12 +345,14 @@ await check('E22 断点续练：练 3 题后首页出现「继续上次练习」
   }
 
   await goto(`${BASE}/`);
-  const resume = page.locator('a', { hasText: '继续上次练习' });
+  const resume = page.getByRole('link', { name: /继续上次练习.*第/ });
   assert((await resume.count()) === 1, '答了 3 题后首页应出现「继续上次练习」');
   const resumeText = ((await resume.first().textContent()) ?? '').replace(/\s+/g, ' ');
   assert(/第\s*4\s*\/\s*5\s*题/.test(resumeText), `细条应显示当前位置（第 4/5 题），实际：${resumeText}`);
 
-  await Promise.all([page.waitForURL(/\/practice\?group=/), resume.first().click()]);
+  const cardResume = page.locator('article').filter({ hasText: '大学英语' }).getByRole('link', { name: '继续上次练习' });
+  assert((await cardResume.getAttribute('href')) === (await resume.getAttribute('href')), '英语科目卡应续答同一个组');
+  await Promise.all([page.waitForURL(/\/practice\?group=/), cardResume.click()]);
   assert(page.url().includes(`group=${created.group.id}`), `应回到原组 ${created.group.id}，实际 ${page.url()}`);
   await page.waitForSelector('[aria-label="选项"]');
   const body = await page.textContent('body');
@@ -372,6 +374,7 @@ await check('E22b 未作答点「下一题」跳过：进度前进但不写 atte
   await page.waitForTimeout(400);
   const body = await page.textContent('body');
   assert(/第\s*2\s*\/\s*5\s*题/.test(body), '跳过一题后应前进到第 2 题');
+  assert((await page.getByRole('progressbar').getAttribute('aria-valuenow')) === '0', '跳过一题后已答进度应为 0%');
   assert((await page.locator('section[aria-label="解析"]').count()) === 0, '跳过不应产生判分反馈');
 
   const after = await apiFetch('/api/stats');
@@ -438,6 +441,23 @@ await check('E23 考试中：刷新后答案仍在、倒计时在走、交卷确
 });
 
 // ============================================================================
+// 科目卡根据该科进度直接续答或打开专项抽屉。
+async function checkSubjectCardAction() {
+  const actions = page.locator('section[aria-label="科目"] article').locator('button, a');
+  assert((await actions.count()) === 2, '两张科目卡都应有练习入口');
+  const action = actions.first();
+  const href = await action.getAttribute('href');
+  if (href) {
+    assert(/^\/practice\?group=.+/.test(href), '续练链接应包含原组 ID');
+    await Promise.all([page.waitForURL(new URL(href, BASE).href), action.click()]);
+    await page.waitForSelector('[aria-label="选项"]');
+  } else {
+    assert((await action.textContent()).trim() === '开始练习', '无未完成组时应显示开始练习');
+    await action.click();
+    await page.getByRole('dialog', { name: /选择练什么/ }).waitFor({ state: 'visible' });
+  }
+}
+
 // E24 首页与 /api/stats 的关系（SSR 渲染，浏览器端不请求该接口）
 // ============================================================================
 await check('E24 阻断 /api/stats 不影响首页（今日进度走 SSR，科目卡仍可开刷）', async () => {
@@ -452,16 +472,9 @@ await check('E24 阻断 /api/stats 不影响首页（今日进度走 SSR，科�
   });
 
   await goto(`${BASE}/`);
-  const cardButtons = page.locator('[data-open-sheet]');
-  assert((await cardButtons.count()) >= 2, '首页应有 2 张科目卡主按钮');
-  await cardButtons.first().click();
-  const dialog = page.getByRole('dialog');
-  await dialog.waitFor({ state: 'visible', timeout: 3000 });
-  const text = ((await dialog.textContent()) ?? '').replace(/\s+/g, ' ');
-  assert(/选择练什么/.test(text), `点科目卡应打开专项抽屉，实际：${text}`);
-
   const bodyText = (await page.textContent('body')) ?? '';
   assert(!/统计暂时不可用/.test(bodyText), '正常路径不应出现降级文案');
+  await checkSubjectCardAction();
   assert(statsCalls.length === 0, `首页不应在浏览器端请求 /api/stats（实际 ${statsCalls.length} 次）`);
   await context.unroute('**/api/stats**');
 });
@@ -494,13 +507,7 @@ await check('E25 统计查询失败降级：数字「—」+ 提示文案 + 科�
     assert(dashes >= 3, `今日进度三个数字都应显示「—」，实际出现 ${dashes} 个`);
 
     // 科目卡照常渲染且可点（局部降级，不是整页白屏）
-    const cardButtons = page.locator('[data-open-sheet]');
-    assert((await cardButtons.count()) >= 2, '统计失败时科目卡仍必须渲染');
-    await cardButtons.first().click();
-    const dialog = page.getByRole('dialog');
-    await dialog.waitFor({ state: 'visible', timeout: 3000 });
-    const dialogText = ((await dialog.textContent()) ?? '').replace(/\s+/g, ' ');
-    assert(/选择练什么/.test(dialogText), '统计失败时也应能打开专项抽屉直接开刷');
+    await checkSubjectCardAction();
   } finally {
     if (renamed) db.exec('ALTER TABLE wrong_book_qa_degraded RENAME TO wrong_book');
     db.close();

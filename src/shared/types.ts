@@ -220,12 +220,16 @@ export interface ResultByTypeRow {
   fullScore?: number;
 }
 
-export interface ResultWrongItem {
+export interface ResultReviewItem {
   questionId: string;
   stem: string;
   type: QuestionType;
   userAnswer: string[];
   answer: string[];
+}
+
+export interface ResultCorrectItem extends ResultReviewItem {
+  options: Option[];
 }
 
 export interface GroupResult {
@@ -239,7 +243,8 @@ export interface GroupResult {
   subjectId: SubjectId;
   subjectName: string;
   byType: ResultByTypeRow[];
-  wrongItems: ResultWrongItem[];
+  wrongItems: ResultReviewItem[];
+  correctItems: ResultCorrectItem[];
   skippedCount: number;
   hint: string | null;
 }
@@ -256,11 +261,12 @@ export interface ExamResult {
   unanswered: number;
   correct: number;
   wrongCount: number;
-  usedSec: number;
+  usedSec: number | null;
   autoSubmitted: boolean;
   submittedAt: string | null;
   byType: ResultByTypeRow[];
-  wrongItems: ResultWrongItem[];
+  wrongItems: ResultReviewItem[];
+  correctItems: ResultCorrectItem[];
 }
 
 // ---------- 错题本 / 收藏 ----------
@@ -351,7 +357,7 @@ export interface ExamSubmitResult {
   correct: number;
   wrongCount: number;
   unanswered: number;
-  usedSec: number;
+  usedSec: number | null;
   autoSubmitted: boolean;
   resultUrl: string;
 }

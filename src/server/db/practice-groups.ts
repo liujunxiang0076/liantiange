@@ -151,16 +151,22 @@ export function finish(id: string, at: string = nowIso()): void {
   );
 }
 
-/** 最近一个未完成组（继续上次练习） */
-export function latestUnfinished(userId: string): PracticeGroupRow | null {
-  const row = db
+/** 每科最近一个可续答的组，最近活动的科目排在最前。 */
+export function latestUnfinishedBySubject(userId: string): PracticeGroupRow[] {
+  return db
     .prepare(
-      `SELECT ${COLUMNS} FROM practice_groups
-        WHERE user_id = ? AND finished_at IS NULL
-        ORDER BY updated_at DESC LIMIT 1`,
+      `SELECT ${COLUMNS} FROM (
+         SELECT *, rowid AS insertion_order,
+                ROW_NUMBER() OVER (PARTITION BY subject_id ORDER BY updated_at DESC, rowid DESC) AS rank
+           FROM practice_groups
+          WHERE user_id = ? AND finished_at IS NULL AND answered < total
+       ) WHERE rank = 1 ORDER BY updated_at DESC, insertion_order DESC`,
     )
-    .get(userId) as PracticeGroupRow | undefined;
-  return row ?? null;
+    .all(userId) as PracticeGroupRow[];
+}
+
+export function latestUnfinished(userId: string): PracticeGroupRow | null {
+  return latestUnfinishedBySubject(userId)[0] ?? null;
 }
 
 /** 该组已作答的题 id（刷新恢复用） */

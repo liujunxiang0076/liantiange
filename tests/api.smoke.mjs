@@ -118,6 +118,17 @@ test('建组 → 判分 → 错题本 → 结果页', async (t) => {
     assert.ok(item.wrongCount >= 1);
   }
 
+  for (const question of created.payload.data.questions.slice(1)) {
+    const next = await call('/api/attempts', {
+      method: 'POST',
+      body: JSON.stringify({ questionId: question.id, groupId: group.id, answer: ['T'] }),
+    });
+    assert.equal(next.status, 200);
+  }
+  const resume = await call('/api/practice/resume');
+  assert.equal(resume.status, 200);
+  assert.notEqual(resume.payload.data.group?.id, group.id, '答满后离开也不应再提示续答');
+
   const finished = await call(`/api/practice/groups/${group.id}/finish`, { method: 'POST', body: '{}' });
   assert.equal(finished.status, 200);
   assert.ok(finished.payload.data.resultUrl.includes('/result?group='));
@@ -126,6 +137,10 @@ test('建组 → 判分 → 错题本 → 结果页', async (t) => {
   assert.equal(result.status, 200);
   assert.equal(result.payload.data.kind, 'group');
   assert.ok(Array.isArray(result.payload.data.byType));
+  const { correct, correctItems, wrongItems } = result.payload.data;
+  assert.equal(correctItems.length, correct);
+  assert.equal(correctItems.length + wrongItems.length, group.total);
+  for (const item of correctItems) assert.deepEqual(item.userAnswer, item.answer);
 });
 
 test('组卷 → 交卷（幂等）→ 统计', async (t) => {
@@ -157,6 +172,7 @@ test('组卷 → 交卷（幂等）→ 统计', async (t) => {
     body: JSON.stringify({ answers: {} }),
   });
   assert.equal(first.status, 200);
+  assert.equal(first.payload.data.usedSec, 0, '白卷没有首次作答，用时应为 0');
   const second = await call(`/api/exams/${exam.id}/submit`, {
     method: 'POST',
     body: JSON.stringify({ answers: {} }),
