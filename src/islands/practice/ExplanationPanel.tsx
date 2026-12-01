@@ -9,7 +9,7 @@ interface Generation {
   error?: string;
 }
 
-const ExplanationContext = createContext<{
+export const ExplanationContext = createContext<{
   enabled: boolean;
   byQuestion: Record<string, Generation>;
   generate: (id: string, force: boolean) => Promise<void>;
@@ -33,10 +33,11 @@ export function ExplanationProvider({ enabled, children }: { enabled: boolean; c
   return <ExplanationContext.Provider value={{ enabled, byQuestion, generate }}>{children}</ExplanationContext.Provider>;
 }
 
-export function ExplanationPanel({ questionId, explanation, aiGenerated }: ExplanationData & { questionId: string }) {
+export function ExplanationPanel({ questionId, explanation, aiGenerated, notes }: ExplanationData & { questionId: string }) {
   const context = useContext(ExplanationContext);
   const state = context?.byQuestion[questionId];
   const current = state?.result ?? { explanation, aiGenerated };
+  const annotations = state?.result?.notes ?? notes;
   const hasExplanation = !!current.explanation;
   const actionText = hasExplanation ? '重新解析' : 'AI 生成解析';
   const busyText = hasExplanation ? '正在重新生成解析…' : '正在生成解析…';
@@ -44,16 +45,21 @@ export function ExplanationPanel({ questionId, explanation, aiGenerated }: Expla
     <section aria-label="解析" className="fade-in mt-2 border-l-2 border-line bg-surface-2 py-2 pl-4 pr-2">
       <h3 className="text-aux font-medium text-ink-2">解析</h3>
       <div aria-live="polite">
+        {annotations?.manual && <p className="mt-1 text-aux text-ink">人工说明 · {annotations.manual}</p>}
+        {annotations?.review && <p className="mt-1 text-aux text-ink">待复核 · {annotations.review}</p>}
         {current.explanation ? (
           <>
-            <p className="mt-1 whitespace-pre-wrap break-words text-body leading-[1.7] text-ink">
-              {normalizeQuestionText(current.explanation)}
-            </p>
+            {(current.aiGenerated || current.explanation !== annotations?.manual) && (
+              <p className="mt-1 whitespace-pre-wrap break-words text-body leading-[1.7] text-ink">
+                {normalizeQuestionText(current.explanation)}
+              </p>
+            )}
             {current.aiGenerated && <small className="text-tiny text-ink-2">AI 生成解析，仅供参考</small>}
           </>
         ) : (
           <p className="mt-1 text-aux text-ink-2">暂无解析</p>
         )}
+        {state?.busy && <p role="status" className="mt-1 text-aux text-ink-2">大概需要半分钟，可以先做下一题。</p>}
         {context?.enabled && (
           <button type="button" disabled={state?.busy} className="block min-h-[44px] text-aux text-brand disabled:text-ink-2"
             onKeyDown={(event) => { if (event.key === 'Enter') event.stopPropagation(); }}

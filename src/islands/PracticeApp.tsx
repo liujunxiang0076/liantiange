@@ -194,6 +194,7 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
                     answer: result.answer,
                     explanation: result.explanation,
                     aiGenerated: result.aiGenerated,
+                    notes: result.notes,
                     source: result.source,
                   },
                 },
@@ -531,11 +532,7 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
                     rightAnswer={currentResult.answer}
                     userAnswer={currentResult.userAnswer}
                   />
-                  <ExplanationPanel
-                    questionId={current.id}
-                    explanation={currentResult.explanation}
-                    aiGenerated={currentResult.aiGenerated}
-                  />
+                  <ExplanationPanel questionId={current.id} {...currentResult} />
                 </>
               ) : null}
 

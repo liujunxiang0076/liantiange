@@ -134,6 +134,7 @@ practiceRoutes.get('/groups/:id', (c) => {
       answer: question.answer,
       explanation: question.explanation,
       aiGenerated: question.aiGenerated,
+      notes: question.notes,
       source: question.source,
     };
   }

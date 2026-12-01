@@ -1,9 +1,10 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import type { ExplanationBatchResult } from '../../shared/types.ts';
 import { readJsonBody, type AppEnv } from '../context.ts';
-import { countMissing, getAiStatus, getModelConfig, nextMissing, saveConfig } from '../db/ai-explanations.ts';
-import { explainQuestion, testConnection } from '../lib/ai-explanations.ts';
+import { getModelConfig, saveConfig } from '../db/ai-explanations.ts';
+import { getAiStatus, setBatchAction } from '../db/explanation-batch.ts';
+import { testConnection } from '../lib/ai-explanations.ts';
+import { wakeExplanationBatch } from '../lib/explanation-batch.ts';
 import { isAdmin } from '../lib/page-auth.ts';
 import { requireSession } from '../middleware/auth.ts';
 import { AppError } from '../middleware/error.ts';
@@ -25,6 +26,7 @@ const configSchema = z.object({
     } catch { return false; }
   }, 'Base URL 需为 HTTP(S) 地址，请移除账号、查询参数和片段').transform((url) => url.replace(/\/+$/, '')),
   model: z.string().trim().min(1, '请填写模型名').max(255),
+  dailyLimit: z.number().int().positive('每日调用上限至少为 1 次').safe().optional(),
   apiKey: z.string().trim().max(4096).regex(/^[!-~]*$/, 'API Key 格式无效').nullable().optional()
     .transform((key) => key === '' ? undefined : key),
 });
@@ -35,6 +37,7 @@ adminAiRoutes.post('/', async (c) => {
   const parsed = configSchema.safeParse(await readJsonBody(c));
   if (!parsed.success) throw new AppError('INVALID_INPUT', parsed.error.issues[0].message);
   saveConfig(parsed.data);
+  wakeExplanationBatch();
   return ok(c, getAiStatus());
 });
 
@@ -51,21 +54,11 @@ adminAiRoutes.post('/test', async (c) => {
   return ok(c, getAiStatus());
 });
 
-/** 一次 HTTP 请求最多处理一题。游标让管理员可以越过失败题继续下一批。 */
+const batchSchema = z.object({ action: z.enum(['resume', 'pause']).default('resume') });
+
 adminAiRoutes.post('/batch', async (c) => {
-  const after = c.req.query('after') ?? '';
-  const questionId = nextMissing(after) ?? (after ? nextMissing('') : null);
-  let error: string | null = null;
-  if (questionId) {
-    try {
-      await explainQuestion(questionId);
-    } catch (caught) {
-      if (!(caught instanceof AppError)) throw caught;
-      error = caught.message;
-    }
-  }
-  return ok<ExplanationBatchResult>(c, {
-    questionId, processed: questionId ? 1 : 0, succeeded: questionId && !error ? 1 : 0,
-    failed: error ? 1 : 0, remaining: countMissing(), error,
-  });
+  const { action } = batchSchema.parse(await readJsonBody(c));
+  setBatchAction(action);
+  wakeExplanationBatch();
+  return ok(c, getAiStatus());
 });

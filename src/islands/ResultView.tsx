@@ -95,7 +95,7 @@ function WrongList({
               正确 <span className="text-correct">{answerText(item.answer)}</span>
             </p>
           </button>
-          <ExplanationPanel questionId={item.questionId} explanation={item.explanation} aiGenerated={item.aiGenerated} />
+          <ExplanationPanel {...item} />
         </li>
       ))}
     </ul>
@@ -257,7 +257,7 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
                   <p className="text-tiny text-ink-2">
                     我的答案 {answerText(item.userAnswer)} · 正确答案 {answerText(item.answer)}
                   </p>
-                  <ExplanationPanel questionId={item.questionId} explanation={item.explanation} aiGenerated={item.aiGenerated} />
+                  <ExplanationPanel {...item} />
                 </li>
               ))}
             </ul>

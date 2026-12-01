@@ -102,6 +102,7 @@ attemptRoutes.post('/', async (c) => {
       answer: question.answer,
       explanation: question.explanation,
       aiGenerated: question.aiGenerated,
+      notes: question.notes,
       source: question.source,
       wrongBook: wrongBookDb.toState(wrongRow),
       group: groupState,

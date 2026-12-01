@@ -62,7 +62,7 @@ function WrongDetails({ item }: { item: WrongItem }): JSX.Element {
         <ul>{options.map(({ key, text }) => <li key={key}>{key}. {normalizeQuestionText(text)}</li>)}</ul>
         <p>我的答案：{item.userAnswer.join('、') || '暂无记录'}</p>
         <p>正确答案：{item.answer.join('、')}</p>
-        <ExplanationPanel questionId={item.questionId} explanation={item.explanation} aiGenerated={item.aiGenerated} />
+        <ExplanationPanel {...item} />
       </div>
     </details>
   );

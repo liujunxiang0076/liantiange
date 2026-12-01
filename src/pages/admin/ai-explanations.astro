@@ -1,12 +1,12 @@
 ---
 import AppLayout from '../../layouts/AppLayout.astro';
 import AiExplanationSettings from '../../islands/AiExplanationSettings.tsx';
-import { getAiStatus } from '../../server/db/ai-explanations.ts';
-import { explanationReview } from '../../server/db/explanation-seeds.ts';
-import { getRow } from '../../server/db/questions.ts';
+import { getAiStatus } from '../../server/db/explanation-batch.ts';
+import { listExplanationAnnotations } from '../../server/db/questions.ts';
 
 // /admin 下的页面统一由 src/middleware.ts 校验管理员身份。
 Astro.response.headers.set('Cache-Control', 'private, no-store');
+const annotations = listExplanationAnnotations();
 ---
 
 <AppLayout title="AI 解析配置 · 练题阁">
@@ -16,14 +16,15 @@ Astro.response.headers.set('Cache-Control', 'private, no-store');
       <h1 class="mt-2 text-num font-semibold text-ink">AI 解析配置</h1>
     </header>
     <AiExplanationSettings client:load initial={getAiStatus()} />
-    {explanationReview.length > 0 && (
-      <section class="space-y-2 rounded-card border border-line p-4" aria-label="待复核答案">
-        <h2 class="text-body font-medium">待复核答案（{explanationReview.length}）</h2>
-        {explanationReview.map((item) => (
+    {annotations.length > 0 && (
+      <section class="space-y-2 rounded-card border border-line p-4" aria-label="人工说明与待复核答案">
+        <h2 class="text-body font-medium">人工说明与待复核答案（{annotations.length}）</h2>
+        {annotations.map((item) => (
           <article class="space-y-1 text-aux">
             <p class="text-tiny text-ink-2">{item.id} · 题库标注 {item.answer.join('、')}</p>
-            <p>{getRow(item.id)?.stem}</p>
-            <p class="text-ink-2">{item.issue}</p>
+            <p>{item.stem}</p>
+            {item.notes?.manual && <p class="text-ink-2">人工说明 · {item.notes.manual}</p>}
+            {item.notes?.review && <p class="text-ink-2">待复核 · {item.notes.review}</p>}
           </article>
         ))}
       </section>

@@ -6,6 +6,7 @@
  * 普通练习答对 → 不动 wrong_book
  */
 import { db } from './index.ts';
+import { toExplanation } from './questions.ts';
 import { expandTypeFilter, MASTER_CONSECUTIVE_CORRECT } from '../../shared/constants.ts';
 import type {
   QuestionType,
@@ -112,6 +113,7 @@ interface WrongItemRow {
   user_answer: string | null;
   explanation: string | null;
   ai_generated: number;
+  manual_note: string | null;
   question_id: string;
   type: QuestionType;
   subject_id: SubjectId;
@@ -155,7 +157,7 @@ export function list(filter: WrongFilter): { items: WrongItem[]; total: number }
   const rows = db
     .prepare(
       `SELECT w.question_id AS question_id, q.type AS type, q.subject_id AS subject_id,
-              q.options, q.answer, q.explanation, q.ai_generated,
+              q.options, q.answer, q.explanation, q.ai_generated, q.manual_note,
               (SELECT a.user_answer FROM attempts a
                 WHERE a.user_id = w.user_id AND a.question_id = w.question_id
                   AND a.is_correct = 0 AND a.user_answer != '[]'
@@ -176,8 +178,7 @@ export function list(filter: WrongFilter): { items: WrongItem[]; total: number }
       options: JSON.parse(row.options),
       answer: JSON.parse(row.answer),
       userAnswer: JSON.parse(row.user_answer ?? '[]'),
-      explanation: row.explanation?.trim() || null,
-      aiGenerated: row.ai_generated === 1,
+      ...toExplanation({ ...row, id: row.question_id }),
       passageId: row.passage_id,
       wrongCount: row.wrong_count,
       consecutiveCorrect: row.consecutive_correct,
