@@ -1,6 +1,6 @@
 {
-  "expectedTotal": 559,
-  "pendingTotal": 4,
+  "expectedTotal": 563,
+  "pendingTotal": 0,
   "subjects": [
     {
       "subjectId": "autocontrol",
@@ -37,7 +37,7 @@
     {
       "subjectId": "english4",
       "subjectName": "大学英语（4）",
-      "expected": 276,
+      "expected": 280,
       "types": [
         {
           "type": "grammar",
@@ -52,7 +52,7 @@
         {
           "type": "category",
           "label": "找出不同类别的词语",
-          "expected": 1
+          "expected": 5
         },
         {
           "type": "cloze",
@@ -77,13 +77,7 @@
   ],
   "pending": {
     "file": "大学英语（4）期末复习指导（-4-.docx）",
-    "count": 4,
-    "groups": [
-      {
-        "group": "找出不同类别的词语",
-        "count": 4,
-        "reason": "原件未标明唯一答案"
-      }
-    ]
+    "count": 0,
+    "groups": []
   }
 }

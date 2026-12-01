@@ -30,12 +30,17 @@ export function ExamIntroCard({
   onStart,
 }: ExamIntroCardProps): JSX.Element {
   const preset = EXAM_PRESETS[subjectId];
+  const sectionSummary = preset.sections.map(({ label, count }) => `${label} ${count} 题`).join('、');
 
   return (
     <section className="flex flex-col gap-6 py-4" aria-label="考试设置">
       <div className="flex flex-col gap-2">
         <h1 className="text-num font-semibold text-ink">模拟考试</h1>
-        <p className="text-aux text-ink-2">按真实结构组卷，考试中不判分、不显示答案。</p>
+        <p className="text-aux text-ink-2">
+          本卷共 {preset.totalQuestions} 题，包括{sectionSummary}。
+          {subjectId === 'english4' && '语法、翻译和找不同可在专项练习中作答。'}
+          交卷后可查看成绩和答案。
+        </p>
       </div>
 
       <div className="flex flex-col gap-2">

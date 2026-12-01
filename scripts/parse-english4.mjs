@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 大学英语（4）docx → data/banks/english4.json（篇章题及具有唯一答案标记的散题）
+ * 大学英语（4）docx → data/banks/english4.json（篇章题及已核定答案的散题）
  *                    + data/pending/english4-no-answer.json（待确认清单）
  *
  * 硬规则（ARCHITECTURE R2 / 附录解析规则契约）：
@@ -13,7 +13,7 @@
  */
 import path from 'node:path';
 import { readDocxBlocks } from './lib/docx.mjs';
-import { writeJsonFile, projectRoot } from './lib/io.mjs';
+import { readJsonFile, writeJsonFile, projectRoot } from './lib/io.mjs';
 import { writeManifest } from './lib/manifest.mjs';
 import {
   collapseSpaces,
@@ -469,7 +469,7 @@ function translationItems(blocks) {
   return items;
 }
 
-function categoryItems(blocks) {
+function categoryItems(blocks, reviews) {
   const items = [];
   for (const block of blocks) {
     if (/^示例|^[（(]/.test(block.text)) continue;
@@ -480,7 +480,17 @@ function categoryItems(blocks) {
     }
     if (words.length !== 4) throw Error(`分类题词数错误：${block.text}`);
     const options = toOptions(words);
-    items.push({stem:'找出不同类别的词语', options, answer:options.filter(o => o.text === block.redText.trim()).map(o=>o.key)});
+    const markedWord = block.redText.trim();
+    // 无原件标记时只采用整组词语都吻合的核查记录，答案字母取当前选项的位置。
+    const review = markedWord ? undefined : reviews.find(({ words: reviewedWords }) =>
+      reviewedWords.length === words.length && reviewedWords.every(word => words.includes(word))
+    );
+    const answerWord = markedWord || review?.answerWord;
+    items.push({
+      stem: '找出不同类别的词语',
+      options,
+      answer: options.filter(option => option.text === answerWord).map(option => option.key),
+    });
   }
   return items;
 }
@@ -549,11 +559,12 @@ async function main() {
   if (counts.reading_choice !== 35) errors.push(`阅读选择题量期望 35，实际 ${counts.reading_choice}`);
   if (counts.total !== 140) errors.push(`英语合计期望 140，实际 ${counts.total}`);
 
+  const categoryReview = await readJsonFile(path.join(ROOT, 'data', 'source', 'english4-category-review.json'));
   const pendingGroups = [];
   for (const [type, group, items] of [
     ['grammar', '语法', grammarItems(ranges.get('grammar'))],
     ['translation', '句子翻译选择', translationItems(ranges.get('translation'))],
-    ['category', '找出不同类别的词语', categoryItems(ranges.get('category'))],
+    ['category', '找出不同类别的词语', categoryItems(ranges.get('category'), categoryReview.items)],
   ]) {
     const unresolved = [];
     let confirmed = 0;
@@ -596,7 +607,7 @@ async function main() {
   await writeJsonFile(OUT_PENDING, {
     subjectId: 'english4',
     source: ANSWER_SOURCE_NAME,
-    note: '原件未标明唯一答案，仅在待补充清单展示。',
+    note: '此清单列出仍需补充答案或分类依据的题目。',
     counts: { total: pendingTotal },
     groups: pendingGroups,
   });
@@ -610,9 +621,8 @@ async function main() {
     `  完型 ${cloze.passages.length} 篇 × 10 = ${counts.cloze}；阅读判断 ${judge.passages.length} 篇 × 5 = ${counts.reading_judge}；阅读选择 ${choice.passages.length} 篇 × 5 = ${counts.reading_choice}`,
   );
   console.log(`  合计 ${counts.total}`);
-  console.log(
-    `  待补充 ${pendingTotal} = ${pendingGroups.map((g) => `${g.group} ${g.count}`).join(' + ')}`,
-  );
+  const pendingDetail = pendingGroups.map((g) => `${g.group} ${g.count}`).join(' + ');
+  console.log(`  待补充 ${pendingTotal}${pendingDetail ? ` = ${pendingDetail}` : ''}`);
   if (warnings.length > 0) {
     console.log(`  ⚠ 警告 ${warnings.length} 条：`);
     for (const message of warnings.slice(0, 10)) console.log(`     - ${message}`);
