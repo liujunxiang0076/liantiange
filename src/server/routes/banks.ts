@@ -4,7 +4,8 @@
  */
 import { Hono } from 'hono';
 import { buildBanksData } from '../db/banks.ts';
-import { requireUserId } from '../context.ts';
+import { isAdmin } from '../lib/page-auth.ts';
+import { AppError } from '../middleware/error.ts';
 import type { AppEnv } from '../context.ts';
 import { requireSession } from '../middleware/auth.ts';
 import { ok } from '../respond.ts';
@@ -14,6 +15,6 @@ export const bankRoutes = new Hono<AppEnv>();
 bankRoutes.use('*', requireSession);
 
 bankRoutes.get('/', (c) => {
-  requireUserId(c);
+  if (!isAdmin(c.get('userEmail'))) throw new AppError('NOT_FOUND', '页面不存在');
   return ok(c, buildBanksData());
 });

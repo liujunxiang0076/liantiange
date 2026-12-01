@@ -47,3 +47,7 @@ export function loginUrlFor(url: URL): string {
   const next = `${url.pathname}${url.search}`;
   return `/login?next=${encodeURIComponent(next)}`;
 }
+
+export function isAdmin(email: string): boolean {
+  return email === 'admin@liantiange.local';
+}

@@ -173,6 +173,10 @@ test('组卷 → 交卷（幂等）→ 统计', async (t) => {
 test('对账接口覆盖全部 9 种题型', async (t) => {
   if (!reachable) return t.skip('服务未启动');
   const banks = await call('/api/banks');
+  if (EMAIL !== 'admin@liantiange.local') {
+    assert.equal(banks.status, 404);
+    return;
+  }
   assert.equal(banks.status, 200);
   const data = banks.payload.data;
   assert.equal(data.audit.length, 9);

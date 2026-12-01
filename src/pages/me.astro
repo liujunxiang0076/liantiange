@@ -7,7 +7,7 @@ import AppLayout from '../layouts/AppLayout.astro';
 import MeStats from '../islands/MeStats.tsx';
 import DailyBars from '../islands/DailyBars.tsx';
 import ChangePasswordForm from '../islands/ChangePasswordForm.tsx';
-import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
+import { getPageUser, isAdmin, loginUrlFor } from '../server/lib/page-auth.ts';
 import { daily as dailyStats, perSubject } from '../server/db/stats.ts';
 
 const user = getPageUser(Astro.request);
@@ -30,12 +30,12 @@ const daily = dailyStats(user.userId, 14, -480);
       {/* 竖排三个等宽：危险动作（退出登录）降级为文字按钮，不与普通操作同权重 */}
       <div class="flex flex-col gap-2">
         <ChangePasswordForm client:visible />
-        <a
+        {isAdmin(user.email) && (<a
           href="/admin/banks"
           class="flex h-[48px] w-full items-center justify-center rounded-control border border-line bg-white text-aux text-ink active:bg-surface-2"
         >
           题库对账
-        </a>
+        </a>)}
         <button
           type="button"
           id="logout-button"

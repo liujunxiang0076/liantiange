@@ -7,13 +7,15 @@ import AppLayout from '../../layouts/AppLayout.astro';
 import AuditTable from '../../components/AuditTable.astro';
 import PendingBanks from '../../components/PendingBanks.astro';
 import ImportLogList from '../../components/ImportLogList.astro';
-import { getPageUser, loginUrlFor } from '../../server/lib/page-auth.ts';
+import { getPageUser, isAdmin, loginUrlFor } from '../../server/lib/page-auth.ts';
 import { buildBanksData } from '../../server/db/banks.ts';
 
 const user = getPageUser(Astro.request);
 if (!user) {
   return Astro.redirect(loginUrlFor(Astro.url));
 }
+
+if (!isAdmin(user.email)) return Astro.redirect("/");
 
 const data = buildBanksData();
 const statusText = data.summary.ok ? '已对账' : '存在差异';
