@@ -105,6 +105,10 @@ export interface WrongFilter {
 }
 
 interface WrongItemRow {
+  options: string;
+  answer: string;
+  user_answer: string | null;
+  explanation: string | null;
   question_id: string;
   type: QuestionType;
   subject_id: SubjectId;
@@ -140,6 +144,11 @@ export function list(filter: WrongFilter): { items: WrongItem[]; total: number }
   const rows = db
     .prepare(
       `SELECT w.question_id AS question_id, q.type AS type, q.subject_id AS subject_id,
+              q.options, q.answer, q.explanation,
+              (SELECT a.user_answer FROM attempts a
+                WHERE a.user_id = w.user_id AND a.question_id = w.question_id
+                  AND a.is_correct = 0 AND a.user_answer != '[]'
+                ORDER BY a.created_at DESC, a.rowid DESC LIMIT 1) AS user_answer,
               q.stem AS stem, q.passage_id AS passage_id, w.wrong_count AS wrong_count,
               w.consecutive_correct AS consecutive_correct, w.last_wrong_at AS last_wrong_at,
               w.mastered_at AS mastered_at
@@ -156,6 +165,10 @@ export function list(filter: WrongFilter): { items: WrongItem[]; total: number }
       type: row.type,
       subjectId: row.subject_id,
       stem: row.stem,
+      options: JSON.parse(row.options),
+      answer: JSON.parse(row.answer),
+      userAnswer: JSON.parse(row.user_answer ?? '[]'),
+      explanation: row.explanation,
       passageId: row.passage_id,
       wrongCount: row.wrong_count,
       consecutiveCorrect: row.consecutive_correct,

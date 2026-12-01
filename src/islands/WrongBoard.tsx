@@ -42,6 +42,24 @@ const STATUS_OPTIONS = [
   { value: 'mastered', label: '已掌握' },
 ];
 
+function WrongDetails({ item }: { item: WrongItem }): JSX.Element {
+  const options = item.type === 'judge' || item.type === 'reading_judge'
+    ? [{ key: 'T', text: '正确' }, { key: 'F', text: '错误' }]
+    : item.options;
+  return (
+    <details className="whitespace-normal break-words">
+      <summary className="cursor-pointer text-ink">{summary(item.stem, 60)}</summary>
+      <div className="mt-2 space-y-2">
+        <p className="whitespace-pre-wrap">{item.stem}</p>
+        <ul>{options.map(({ key, text }) => <li key={key}>{key}. {text}</li>)}</ul>
+        <p>我的答案：{item.userAnswer.join('、') || '暂无记录'}</p>
+        <p>正确答案：{item.answer.join('、')}</p>
+        <p>解析：{item.explanation?.trim() || '暂无解析'}</p>
+      </div>
+    </details>
+  );
+}
+
 export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.Element {
   const [tab, setTab] = useState<Tab>(initialTab);
   const [status, setStatus] = useState<StatusFilter>('pending');
@@ -251,7 +269,9 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
                     key={item.questionId}
                     className="rounded-card border border-line bg-white px-4 py-2"
                   >
-                    <p className="truncate text-aux text-ink">{summary(item.stem, 52)}</p>
+                    {isWrong ? <WrongDetails item={wrongItem} /> : (
+                      <p className="truncate text-aux text-ink">{summary(item.stem, 52)}</p>
+                    )}
                     <div className="mt-1 flex items-center gap-2 text-tiny text-ink-2">
                       <span>{TYPE_META[item.type].label}</span>
                       {isWrong ? (
@@ -312,7 +332,7 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
                   return (
                     <tr key={item.questionId} className="border-b border-line last:border-b-0">
                       <td className="max-w-[420px] truncate py-2 pr-4 text-ink">
-                        {summary(item.stem, 60)}
+                        {isWrong ? <WrongDetails item={wrongItem} /> : summary(item.stem, 60)}
                       </td>
                       <td className="py-2 text-ink-2">{TYPE_META[item.type].label}</td>
                       {isWrong ? (

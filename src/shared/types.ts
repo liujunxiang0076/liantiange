@@ -259,6 +259,10 @@ export interface ExamResult {
 
 // ---------- 错题本 / 收藏 ----------
 export interface WrongItem {
+  options: Option[];
+  userAnswer: string[];
+  answer: string[];
+  explanation: string | null;
   questionId: string;
   type: QuestionType;
   subjectId: SubjectId;
