@@ -9,8 +9,10 @@ import { apiGet, apiPost, errorMessage } from '../lib/api.ts';
 import { answerText, humanDuration, normalizeQuestionText, percent, summary } from '../lib/format.ts';
 import { ErrorLine } from './ui/ErrorLine.tsx';
 import { Skeleton } from './ui/Skeleton.tsx';
+import { ExplanationPanel, ExplanationProvider } from './practice/ExplanationPanel.tsx';
 
 export interface ResultViewProps {
+  aiEnabled: boolean;
   kind: 'group' | 'exam';
   id: string;
 }
@@ -103,6 +105,7 @@ function WrongList({
             ) : (
               <div className="px-4 py-2">{content}</div>
             )}
+            <ExplanationPanel questionId={item.questionId} explanation={item.explanation} aiGenerated={item.aiGenerated} />
           </li>
         );
       })}
@@ -110,7 +113,7 @@ function WrongList({
   );
 }
 
-export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
+export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Element {
   const [data, setData] = useState<ResultData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -197,7 +200,7 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
   const praise = praiseFor(accuracy);
 
   return (
-    <>
+    <ExplanationProvider enabled={aiEnabled}>
       <div className="flex flex-col gap-6 py-4 pb-[calc(var(--bar-h)+var(--safe-b)+24px)]">
         <header className="score-in flex flex-col gap-1">
           <p className="text-tiny text-ink-2">{isExam ? '模拟考试' : '本组练习'}</p>
@@ -263,6 +266,7 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
                   <p className="text-tiny text-ink-2">
                     我的答案 {answerText(item.userAnswer)} · 正确答案 {answerText(item.answer)}
                   </p>
+                  <ExplanationPanel questionId={item.questionId} explanation={item.explanation} aiGenerated={item.aiGenerated} />
                 </li>
               ))}
             </ul>
@@ -290,7 +294,7 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
           </button>
         </div>
       </div>
-    </>
+    </ExplanationProvider>
   );
 }
 

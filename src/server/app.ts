@@ -11,6 +11,7 @@ import type { AppEnv } from './context.ts';
 import { serverErrorHandler } from './middleware/error.ts';
 import { fail } from './respond.ts';
 import { attemptRoutes } from './routes/attempts.ts';
+import { adminAiRoutes } from './routes/admin-ai-explanations.ts';
 import { authRoutes } from './routes/auth.ts';
 import { bankRoutes } from './routes/banks.ts';
 import { examRoutes } from './routes/exams.ts';
@@ -56,6 +57,7 @@ export function createApp(): Hono<AppEnv> {
   app.route('/api/exams', examRoutes);
   app.route('/api/stats', statsRoutes);
   app.route('/api/banks', bankRoutes);
+  app.route('/api/admin/ai-explanations', adminAiRoutes);
 
   return app;
 }

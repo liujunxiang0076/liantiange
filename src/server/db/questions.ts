@@ -27,12 +27,13 @@ export interface QuestionRow {
   options: string;
   answer: string;
   explanation: string | null;
+  ai_generated: number;
   source: string | null;
   sort_order: number;
 }
 
 const COLUMNS =
-  'id, subject_id, passage_id, type, stem, options, answer, explanation, source, sort_order';
+  'id, subject_id, passage_id, type, stem, options, answer, explanation, ai_generated, source, sort_order';
 
 function parseOptions(raw: string): Option[] {
   try {
@@ -86,6 +87,7 @@ export interface QuestionWithAnswer {
   options: Option[];
   answer: string[];
   explanation: string | null;
+  aiGenerated: boolean;
   source: string | null;
 }
 
@@ -101,7 +103,8 @@ export function getWithAnswer(id: string): QuestionWithAnswer | null {
     stem: row.stem,
     options: parseOptions(row.options),
     answer: parseAnswer(row.answer),
-    explanation: row.explanation,
+    explanation: row.explanation?.trim() || null,
+    aiGenerated: row.ai_generated === 1,
     source: row.source,
   };
 }
@@ -340,7 +343,8 @@ const INSERT_SQL = `INSERT INTO questions
     stem        = excluded.stem,
     options     = excluded.options,
     answer      = excluded.answer,
-    explanation = excluded.explanation,
+    explanation = COALESCE(NULLIF(TRIM(excluded.explanation), ''), questions.explanation),
+    ai_generated = CASE WHEN NULLIF(TRIM(excluded.explanation), '') IS NULL THEN questions.ai_generated ELSE 0 END,
     source      = excluded.source,
     sort_order  = excluded.sort_order`;
 

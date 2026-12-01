@@ -1,0 +1,32 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import AiExplanationSettings from '../../islands/AiExplanationSettings.tsx';
+import { getAiStatus } from '../../server/db/ai-explanations.ts';
+import { explanationReview } from '../../server/db/explanation-seeds.ts';
+import { getRow } from '../../server/db/questions.ts';
+
+// /admin 下的页面统一由 src/middleware.ts 校验管理员身份。
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+---
+
+<AppLayout title="AI 解析配置 · 练题阁">
+  <div class="mx-auto max-w-[680px] space-y-5 py-4">
+    <header>
+      <a href="/admin/banks" class="text-aux text-brand">题库管理</a>
+      <h1 class="mt-2 text-num font-semibold text-ink">AI 解析配置</h1>
+    </header>
+    <AiExplanationSettings client:load initial={getAiStatus()} />
+    {explanationReview.length > 0 && (
+      <section class="space-y-2 rounded-card border border-line p-4" aria-label="待复核答案">
+        <h2 class="text-body font-medium">待复核答案（{explanationReview.length}）</h2>
+        {explanationReview.map((item) => (
+          <article class="space-y-1 text-aux">
+            <p class="text-tiny text-ink-2">{item.id} · 题库标注 {item.answer.join('、')}</p>
+            <p>{getRow(item.id)?.stem}</p>
+            <p class="text-ink-2">{item.issue}</p>
+          </article>
+        ))}
+      </section>
+    )}
+  </div>
+</AppLayout>

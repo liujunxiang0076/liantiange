@@ -5,6 +5,7 @@
 import AppLayout from '../layouts/AppLayout.astro';
 import ResultView from '../islands/ResultView.tsx';
 import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
+import { hasExplanationKey } from '../server/db/ai-explanations.ts';
 
 const user = getPageUser(Astro.request);
 if (!user) {
@@ -20,7 +21,7 @@ const id = examId ?? groupId ?? '';
 <AppLayout title="练习结果 · 练题阁">
   {
     id ? (
-      <ResultView client:load kind={kind} id={id} />
+      <ResultView client:load kind={kind} id={id} aiEnabled={hasExplanationKey()} />
     ) : (
       <div class="flex flex-col items-center gap-4 py-16">
         <p class="text-aux text-ink-2">未找到该次练习记录</p>

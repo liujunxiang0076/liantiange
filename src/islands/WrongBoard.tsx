@@ -12,11 +12,13 @@ import { ChipRow } from './ui/ChipRow.tsx';
 import { ErrorLine } from './ui/ErrorLine.tsx';
 import { SegmentedTabs } from './ui/SegmentedTabs.tsx';
 import { Skeleton } from './ui/Skeleton.tsx';
+import { ExplanationPanel, ExplanationProvider } from './practice/ExplanationPanel.tsx';
 
 type Tab = 'wrong' | 'favorite';
 type StatusFilter = 'pending' | 'mastered';
 
 export interface WrongBoardProps {
+  aiEnabled: boolean;
   initialTab: Tab;
   initialCount: number;
 }
@@ -59,13 +61,13 @@ function WrongDetails({ item }: { item: WrongItem }): JSX.Element {
         <ul>{options.map(({ key, text }) => <li key={key}>{key}. {normalizeQuestionText(text)}</li>)}</ul>
         <p>我的答案：{item.userAnswer.join('、') || '暂无记录'}</p>
         <p>正确答案：{item.answer.join('、')}</p>
-        <p>解析：{normalizeQuestionText(item.explanation?.trim() || '暂无解析')}</p>
+        <ExplanationPanel questionId={item.questionId} explanation={item.explanation} aiGenerated={item.aiGenerated} />
       </div>
     </details>
   );
 }
 
-export function WrongBoard({ initialTab, initialCount }: WrongBoardProps): JSX.Element {
+export function WrongBoard({ initialTab, initialCount, aiEnabled }: WrongBoardProps): JSX.Element {
   const [tab, setTab] = useState<Tab>(initialTab);
   const [status, setStatus] = useState<StatusFilter>('pending');
   const [subject, setSubject] = useState('all');
@@ -150,7 +152,7 @@ export function WrongBoard({ initialTab, initialCount }: WrongBoardProps): JSX.E
   const heading = tab === 'favorite' ? '收藏题目' : status === 'mastered' ? '已掌握错题' : '待复习错题';
 
   return (
-    <>
+    <ExplanationProvider enabled={aiEnabled}>
       <div className="flex flex-col gap-4 py-4 pb-[calc(var(--bar-h)+var(--safe-b)+24px)]">
         <header className="flex flex-col gap-1">
           <p className="text-numlg font-semibold leading-none tabular-nums text-ink">{count ?? '—'}</p>
@@ -388,7 +390,7 @@ export function WrongBoard({ initialTab, initialCount }: WrongBoardProps): JSX.E
           }}
         />
       </div>
-    </>
+    </ExplanationProvider>
   );
 }
 

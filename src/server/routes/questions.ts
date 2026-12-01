@@ -16,6 +16,7 @@
  *   questions   已按组内顺序带 index 的 DTO，物理上不含 answer / explanation
  */
 import { Hono } from 'hono';
+import { z } from 'zod';
 import {
   QUESTION_TYPES,
   SUBJECT_IDS,
@@ -23,8 +24,10 @@ import {
   isPassageType,
 } from '../../shared/constants.ts';
 import type { QuestionType, QuestionsData, SubjectId } from '../../shared/types.ts';
-import { parseLimit, parseOffset, queryParam, requireUserId } from '../context.ts';
+import { parseLimit, parseOffset, queryParam, readJsonBody, requireUserId } from '../context.ts';
 import type { AppEnv } from '../context.ts';
+import { canReviewExplanation } from '../db/ai-explanations.ts';
+import { explainQuestion } from '../lib/ai-explanations.ts';
 import * as passagesDb from '../db/passages.ts';
 import * as questionsDb from '../db/questions.ts';
 import { requireSession } from '../middleware/auth.ts';
@@ -34,6 +37,15 @@ import { ok } from '../respond.ts';
 export const questionRoutes = new Hono<AppEnv>();
 
 questionRoutes.use('*', requireSession);
+
+const explainSchema = z.object({ force: z.boolean().default(false) });
+
+questionRoutes.post('/:id/explain', async (c) => {
+  const id = c.req.param('id');
+  if (!canReviewExplanation(requireUserId(c), id)) throw new AppError('NOT_FOUND', '提交本题后即可查看解析');
+  const { force } = explainSchema.parse(await readJsonBody(c));
+  return ok(c, await explainQuestion(id, force));
+});
 
 function parseSubject(raw: string | undefined): SubjectId {
   if (!raw || !SUBJECT_IDS.includes(raw as SubjectId)) {

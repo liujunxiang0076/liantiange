@@ -23,6 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import seeds from '../data/explanations.json' with { type: 'json' };
 
 const BASE = process.env.LT_BASE ?? 'http://127.0.0.1:4399';
 const EMAIL = process.env.LT_EMAIL ?? 'admin@liantiange.local';
@@ -226,11 +227,11 @@ await check('E19a 单选题点选即判：整行变色 + 对勾/叉图标 + 高�
   assert((await correctIcon.count()) === 1, '正确项应出现对勾图标');
   assert((await computedColor(correctIcon)) === 'rgb(22, 163, 74)', `对勾应为 #16A34A，实际 ${await computedColor(correctIcon)}`);
 
-  // ③ 解析区：原件无解析 → 「暂无解析 · 来源：xxx」，不留空盒
+  // ③ 本组第一题已有种子解析，判分后同时显示正文和来源标注。
   const explanation = page.locator('section[aria-label="解析"]');
   const text = ((await explanation.textContent()) ?? '').replace(/\s+/g, ' ');
-  assert(text.includes('暂无解析'), `解析区应显示「暂无解析」，实际：${text}`);
-  assert(/来源：/.test(text), `解析区应带来源文件名，实际：${text}`);
+  assert(text.includes(seeds[question.id]), '解析区应显示本题的种子解析');
+  assert(text.includes('AI 生成解析，仅供参考'), '种子解析应有 AI 标注');
 });
 
 await check('E19b 判分后本题锁定：点其他选项无反应（不可改答案/不重复提交）', async () => {

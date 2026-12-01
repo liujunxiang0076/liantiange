@@ -5,6 +5,7 @@
 import { TYPE_META } from '../../shared/constants.ts';
 import type {
   ExamResult,
+  ExplanationData,
   GroupResult,
   Option,
   QuestionType,
@@ -14,7 +15,7 @@ import type {
   SubjectId,
 } from '../../shared/types.ts';
 
-export interface ResultQuestion {
+export interface ResultQuestion extends ExplanationData {
   id: string;
   type: QuestionType;
   stem: string;
@@ -80,6 +81,8 @@ function collectReviewItems(outcomes: PerQuestionOutcome[]) {
       type: question.type,
       userAnswer: attempt.userAnswer,
       answer: question.answer,
+      explanation: question.explanation,
+      aiGenerated: question.aiGenerated,
     };
     if (attempt.isCorrect) correctItems.push({ ...item, options: question.options });
     else wrongItems.push(item);

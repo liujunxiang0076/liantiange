@@ -30,7 +30,7 @@ import { ErrorLine } from './ui/ErrorLine.tsx';
 import { Skeleton } from './ui/Skeleton.tsx';
 import { AnswerSheet } from './practice/AnswerSheet.tsx';
 import type { AnswerSheetSection } from './practice/AnswerSheet.tsx';
-import { ExplanationPanel } from './practice/ExplanationPanel.tsx';
+import { ExplanationPanel, ExplanationProvider } from './practice/ExplanationPanel.tsx';
 import { FeedbackPanel } from './practice/FeedbackPanel.tsx';
 import { PassagePanel } from './practice/PassagePanel.tsx';
 import { PracticeBar } from './practice/PracticeBar.tsx';
@@ -38,6 +38,7 @@ import { ProgressHeader } from './practice/ProgressHeader.tsx';
 import { QuestionCard } from './practice/QuestionCard.tsx';
 
 export interface PracticeAppProps {
+  aiEnabled: boolean;
   groupId: string | null;
   questionId: string | null;
 }
@@ -55,7 +56,7 @@ interface FavoriteListResponse {
   items: Array<{ questionId: string }>;
 }
 
-export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Element {
+export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps): JSX.Element {
   const [status, setStatus] = useState<Status>('loading');
   const [loadError, setLoadError] = useState<string | null>(null);
   const [detail, setDetail] = useState<PracticeGroupDetail | null>(null);
@@ -172,6 +173,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
                     correct: result.correct,
                     answer: result.answer,
                     explanation: result.explanation,
+                    aiGenerated: result.aiGenerated,
                     source: result.source,
                   },
                 },
@@ -442,7 +444,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
   const needsSubmit = current.type === 'multiple' && currentResult === null;
 
   return (
-    <>
+    <ExplanationProvider enabled={aiEnabled}>
       <div className={`mx-auto w-full ${CONTAINER}`}>
         <div className="flex flex-col gap-4 lg:flex-row lg:gap-6 lg:py-4">
           {/* 左：题型切换（≥1100 常驻，解决「换题型必须回首页」） */}
@@ -509,8 +511,9 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
                     userAnswer={currentResult.userAnswer}
                   />
                   <ExplanationPanel
+                    questionId={current.id}
                     explanation={currentResult.explanation}
-                    source={currentResult.source}
+                    aiGenerated={currentResult.aiGenerated}
                   />
                 </>
               ) : null}
@@ -586,7 +589,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
           }}
         />
       </BottomSheet>
-    </>
+    </ExplanationProvider>
   );
 }
 

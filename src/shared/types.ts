@@ -30,6 +30,7 @@ export type ErrorCode =
   | 'NOT_FOUND'
   | 'CONFLICT'
   | 'RATE_LIMITED'
+  | 'AI_PROVIDER_ERROR'
   | 'EXAM_EXPIRED'
   | 'INTERNAL';
 
@@ -150,7 +151,7 @@ export interface PracticePayload {
   questions: QuestionDTO[];
 }
 
-export type SavedPracticeResult = Pick<AttemptResult, 'correct' | 'answer' | 'explanation' | 'source'> & {
+export type SavedPracticeResult = Pick<AttemptResult, 'correct' | 'answer' | 'explanation' | 'aiGenerated' | 'source'> & {
   userAnswer: string[];
 };
 
@@ -198,11 +199,32 @@ export interface WrongBookState {
   lastWrongAt: string;
 }
 
-export interface AttemptResult {
+export interface ExplanationData {
+  explanation: string | null;
+  aiGenerated: boolean;
+}
+
+export interface AiExplanationStatus {
+  baseUrl: string;
+  model: string;
+  keyConfigured: boolean;
+  todayCalls: number;
+  missing: number;
+}
+
+export interface ExplanationBatchResult {
+  questionId: string | null;
+  processed: number;
+  succeeded: number;
+  failed: number;
+  remaining: number;
+  error: string | null;
+}
+
+export interface AttemptResult extends ExplanationData {
   questionId: string;
   correct: boolean;
   answer: string[];
-  explanation: string | null;
   source: string | null;
   wrongBook: WrongBookState | null;
   group: { id: string; answered: number; correct: number; cursor: number; total: number } | null;
@@ -220,7 +242,7 @@ export interface ResultByTypeRow {
   fullScore?: number;
 }
 
-export interface ResultReviewItem {
+export interface ResultReviewItem extends ExplanationData {
   questionId: string;
   stem: string;
   type: QuestionType;
@@ -270,11 +292,10 @@ export interface ExamResult {
 }
 
 // ---------- 错题本 / 收藏 ----------
-export interface WrongItem {
+export interface WrongItem extends ExplanationData {
   options: Option[];
   userAnswer: string[];
   answer: string[];
-  explanation: string | null;
   questionId: string;
   type: QuestionType;
   subjectId: SubjectId;

@@ -6,6 +6,7 @@
 import AppLayout from '../layouts/AppLayout.astro';
 import PracticeApp from '../islands/PracticeApp.tsx';
 import { getPageUser, loginUrlFor } from '../server/lib/page-auth.ts';
+import { hasExplanationKey } from '../server/db/ai-explanations.ts';
 
 const user = getPageUser(Astro.request);
 if (!user) {
@@ -17,5 +18,5 @@ const questionId = Astro.url.searchParams.get('question');
 ---
 
 <AppLayout title="答题 · 练题阁" wide>
-  <PracticeApp client:load groupId={groupId} questionId={questionId} />
+  <PracticeApp client:load groupId={groupId} questionId={questionId} aiEnabled={hasExplanationKey()} />
 </AppLayout>

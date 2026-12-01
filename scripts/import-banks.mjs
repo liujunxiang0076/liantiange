@@ -11,6 +11,7 @@ import { readJsonFile, projectRoot } from './lib/io.mjs';
 import { BANK_EXPECTATION } from '../src/shared/constants.ts';
 import * as banksDb from '../src/server/db/banks.ts';
 import { db, tx } from '../src/server/db/index.ts';
+import { importExplanationSeeds } from '../src/server/db/explanation-seeds.ts';
 import * as passagesDb from '../src/server/db/passages.ts';
 import * as questionsDb from '../src/server/db/questions.ts';
 import { nowIso } from '../src/server/lib/time.ts';
@@ -158,6 +159,7 @@ async function main() {
   for (const source of SOURCES) {
     results.push(await importSubject(source));
   }
+  importExplanationSeeds(db);
   for (const result of results) {
     const staleNote =
       result.keptBecauseAttempted > 0

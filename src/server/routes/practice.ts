@@ -131,6 +131,7 @@ practiceRoutes.get('/groups/:id', (c) => {
       correct: attempt.is_correct === 1,
       answer: question.answer,
       explanation: question.explanation,
+      aiGenerated: question.aiGenerated,
       source: question.source,
     };
   }

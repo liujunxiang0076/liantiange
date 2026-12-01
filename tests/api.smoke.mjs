@@ -6,6 +6,7 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import seeds from '../data/explanations.json' with { type: 'json' };
 
 const BASE = process.env.LT_BASE ?? 'http://localhost:4321';
 const EMAIL = process.env.LT_EMAIL ?? 'admin@liantiange.local';
@@ -108,7 +109,8 @@ test('建组 → 判分 → 错题本 → 结果页', async (t) => {
   const data = judged.payload.data;
   assert.equal(typeof data.correct, 'boolean');
   assert.ok(Array.isArray(data.answer) && data.answer.length > 0, '判分后必须返回正确答案');
-  assert.equal(data.explanation, null, '原件无解析，必须为 null');
+  assert.equal(data.explanation, seeds[questionId], '判分后应读到已导入的种子解析');
+  assert.equal(data.aiGenerated, true);
 
   if (data.correct === false) {
     const wrong = await call('/api/wrong?status=pending');

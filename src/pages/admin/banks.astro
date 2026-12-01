@@ -28,6 +28,7 @@ const logs = showAllImports ? data.imports : data.imports.slice(0, 3);
   <div class="flex flex-col gap-4 py-4">
     <header class="flex flex-col gap-1">
       <h1 class="text-num font-semibold text-ink">题库管理</h1>
+      <a href="/admin/ai-explanations" class="w-fit py-2 text-aux text-brand">AI 解析配置</a>
       <p class="text-aux text-ink-2">
         应有 {data.summary.expected} 题 · 已导入 {data.summary.imported} 题 ·
         <span class:list={[data.summary.ok ? 'text-correct' : 'text-wrong']}>
