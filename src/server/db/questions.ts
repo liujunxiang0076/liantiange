@@ -159,6 +159,54 @@ function buildTypeClause(types: QuestionType[]): { sql: string; params: string[]
   return { sql: ` AND type IN (${types.map(() => '?').join(', ')})`, params: types };
 }
 
+/** 建练习组按未答比例从高到低选；一篇内的小题始终一起进组。 */
+export function pickPracticeIds(filter: PickFilter & {
+  userId: string;
+  mode: 'sequential' | 'random';
+  excludeRecent?: boolean;
+}): string[] {
+  const types = buildTypeClause(filter.types);
+  const params: unknown[] = [filter.userId, filter.subjectId, ...types.params];
+  let conditions = types.sql;
+  if (filter.passageId) {
+    conditions += ' AND passage_id = ?';
+    params.push(filter.passageId);
+  }
+  if (filter.mode === 'random' && filter.excludeRecent !== false) {
+    // 随机散题沿用最近作答排除规则；按篇抽取时不能排掉篇内的个别题。
+    conditions += ` AND (passage_id IS NOT NULL OR id NOT IN (
+      SELECT question_id FROM attempts WHERE user_id = ? AND json_array_length(user_answer) > 0
+      ORDER BY created_at DESC, rowid DESC LIMIT ?
+    ))`;
+    params.push(filter.userId, RANDOM_EXCLUDE_RECENT);
+  }
+  const order = filter.mode === 'random'
+    ? 'RANDOM()'
+    : 'MAX(a.last_answered), COALESCE(p.sort_order, MIN(q.sort_order)), COALESCE(q.passage_id, q.id)';
+  const units = db.prepare(
+    `WITH answered AS (
+       SELECT question_id, MAX(created_at) AS last_answered FROM attempts
+       WHERE user_id = ? AND json_array_length(user_answer) > 0 GROUP BY question_id
+     ), candidates AS (
+       SELECT id, passage_id, sort_order FROM questions WHERE subject_id = ?${conditions}
+     )
+     SELECT json_group_array(q.id ORDER BY q.sort_order, q.id) AS ids
+     FROM candidates q
+     LEFT JOIN answered a ON a.question_id = q.id
+     LEFT JOIN passages p ON p.id = q.passage_id
+     GROUP BY q.passage_id, COALESCE(q.passage_id, q.id)
+     ORDER BY 1.0 * COUNT(a.question_id) / COUNT(*), ${order}
+     LIMIT ?`,
+  ).all(...params, filter.limit) as Array<{ ids: string }>;
+
+  const ids: string[] = [];
+  for (const unit of units) {
+    ids.push(...(JSON.parse(unit.ids) as string[]));
+    if (ids.length >= filter.limit) break;
+  }
+  return ids;
+}
+
 /** 顺序取题（非篇章题或混题型） */
 export function pickSequential(filter: PickFilter): string[] {
   const typeClause = buildTypeClause(filter.types);
@@ -247,7 +295,7 @@ export function pickPassagesRandom(
 }
 
 /**
- * 统一取题入口（供 practice / questions 路由复用）。
+ * 题库浏览的顺序与分页独立于新练习组的作答优先级。
  * - 有 passageId：该篇全部题
  * - 全是篇章题型：整篇成组（返回完整篇章，不会出现半篇）
  * - 其他：按 sort_order 顺序 / 随机

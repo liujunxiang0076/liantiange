@@ -256,6 +256,7 @@ export interface ResultCorrectItem extends ResultReviewItem {
 
 export interface GroupResult {
   kind: 'group';
+  nextPractice?: { type: QuestionType; mode: 'sequential' | 'special' | 'random'; limit: number };
   id: string;
   total: number;
   answered: number;

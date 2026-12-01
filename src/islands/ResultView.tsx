@@ -117,7 +117,8 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
   const [data, setData] = useState<ResultData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [retrying, setRetrying] = useState(false);
+  const [starting, setStarting] = useState<'wrong' | 'next' | null>(null);
+  const retrying = starting !== null;
   const [retryError, setRetryError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -146,23 +147,24 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
     };
   }, [kind, id, reloadKey]);
 
-  const retryWrong = useCallback(async (questionId?: string) => {
+  const startGroup = useCallback(async (options: NonNullable<GroupResult['nextPractice']> | {
+    mode: 'wrong'; questionId?: string; limit: number;
+  }) => {
     if (!data) return;
-    setRetrying(true);
+    setStarting(options.mode === 'wrong' ? 'wrong' : 'next');
     setRetryError(null);
     try {
       const payload = await apiPost<{ group: { id: string } }>('/api/practice/groups', {
         subjectId: data.subjectId,
-        mode: 'wrong',
-        questionId,
-        limit: 20,
+        ...options,
       });
       window.location.assign(`/practice?group=${payload.group.id}`);
     } catch (caught) {
       setRetryError(errorMessage(caught));
-      setRetrying(false);
+      setStarting(null);
     }
   }, [data]);
+  const retryWrong = (questionId?: string) => startGroup({ mode: 'wrong', questionId, limit: 20 });
 
   if (loading) {
     return (
@@ -188,6 +190,7 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
   }
 
   const isExam = data.kind === 'exam';
+  const nextPractice = data.kind === 'group' ? data.nextPractice : null;
   const total = isExam ? data.correct + data.wrongCount + data.unanswered : data.total;
   const correct = data.correct;
   const accuracy = total > 0 ? correct / total : 0;
@@ -273,10 +276,10 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
           )}
         </details>
 
-        {retryError ? <ErrorLine message={retryError} /> : null}
       </div>
 
       <div className="fixed-bar z-30">
+        {retryError ? <p role="alert" className="px-4 pt-2 text-center text-aux text-wrong">{retryError}</p> : null}
         <div className="mx-auto flex h-[56px] w-full max-w-page items-center gap-2 px-4">
           <a
             href="/"
@@ -284,13 +287,19 @@ export function ResultView({ kind, id, aiEnabled }: ResultViewProps): JSX.Elemen
           >
             返回首页
           </a>
+          {nextPractice && (
+            <button type="button" disabled={retrying} onClick={() => void startGroup(nextPractice)}
+              className="flex h-[44px] flex-1 items-center justify-center rounded-control border border-line text-aux font-medium text-brand active:bg-brand-soft">
+              {starting === 'next' ? '正在组题…' : '练下一组'}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => void retryWrong()}
             disabled={retrying || data.wrongItems.length === 0}
             className="flex h-[44px] flex-[2] items-center justify-center rounded-control border border-transparent bg-brand text-body font-medium text-white transition-colors duration-press active:bg-brand-press disabled:border-line disabled:bg-white disabled:text-ink-2"
           >
-            {retrying ? '正在组题…' : '重练错题'}
+            {starting === 'wrong' ? '正在组题…' : '重练错题'}
           </button>
         </div>
       </div>

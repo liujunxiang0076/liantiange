@@ -5,7 +5,7 @@ import { getViteConfig } from 'astro/config';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 
 // 使用 Astro 自带的 Vite 编译页面。middlewareMode 允许在没有监听端口时运行。
-export async function createPageRenderer(t, base) {
+export async function createTestVite(t) {
   const fromAstro = createRequire(import.meta.resolve('astro'));
   const { createServer } = await import(pathToFileURL(fromAstro.resolve('vite')));
   const config = await getViteConfig({
@@ -15,6 +15,11 @@ export async function createPageRenderer(t, base) {
   }, { logLevel: 'error' })({ command: 'serve', mode: 'test' });
   const vite = await createServer(config);
   t.after(() => vite.close());
+  return vite;
+}
+
+export async function createPageRenderer(t, base) {
+  const vite = await createTestVite(t);
   const container = await AstroContainer.create({
     manifest: { middleware: () => vite.ssrLoadModule('/src/middleware.ts') },
   });

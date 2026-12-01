@@ -43,6 +43,7 @@ export function ExamTimer({ expiresAt, answered, total, onExpire }: ExamTimerPro
     >
       <p className="text-aux text-ink-2">
         已答 <span className="tabular-nums text-ink">{answered}</span> / {total}
+        <span className="ml-2 text-tiny">离开页面后仍会计时</span>
       </p>
       <p
         className={`text-body font-semibold tabular-nums transition-colors duration-color ${

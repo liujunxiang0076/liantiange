@@ -47,11 +47,14 @@ const actionClass = `mt-4 flex h-[48px] w-full items-center justify-center round
   </div>
 
   <p class="mt-1 text-tiny text-ink-2">
-    累计作答 {subject.attemptTotal} 次{started ? ` · 正确率 ${accuracy} · 已覆盖 ${attempted}/${total} 题` : ''}
+    累计作答 {subject.attemptTotal} 次{started ? ` · 正确率 ${accuracy} · 已覆盖 ${attempted}/${total} 题（重复作答不增加覆盖数）` : ''}
   </p>
 
   {resumeId ? (
-    <a href={`/practice?group=${resumeId}`} class={actionClass}>继续上次练习</a>
+    <div class="flex items-baseline gap-2">
+      <a href={`/practice?group=${resumeId}`} class={actionClass}>继续上次练习</a>
+      <button type="button" data-open-sheet={subject.id} class="min-h-[48px] shrink-0 rounded-control border border-line px-4 text-aux text-brand">换专项</button>
+    </div>
   ) : (
     <button type="button" data-open-sheet={subject.id} class={actionClass}>开始练习</button>
   )}

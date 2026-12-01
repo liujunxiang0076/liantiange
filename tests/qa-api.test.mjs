@@ -696,7 +696,9 @@ test('QA-10 交卷幂等：重复交卷返回首次结果，不重复写 attempt
   assert.equal(first.status, 200);
   const statsAfterFirst = await call('/api/stats');
   const attemptsAfterFirst = statsAfterFirst.payload.data.totals.attempted;
-  assert.equal(attemptsAfterFirst, statsBefore.payload.data.totals.attempted + 50, '交卷应一次性写 50 条 attempts');
+  assert.equal(attemptsAfterFirst, statsBefore.payload.data.totals.attempted + 5, '学习统计只计有答案的 5 题');
+  const rows = openDb()?.prepare('SELECT COUNT(*) AS n FROM attempts WHERE exam_id = ?');
+  if (rows) assert.equal(rows.get(exam.exam.id).n, 50);
 
   const second = await call(`/api/exams/${exam.exam.id}/submit`, {
     method: 'POST',
@@ -708,7 +710,8 @@ test('QA-10 交卷幂等：重复交卷返回首次结果，不重复写 attempt
   assert.equal(second.payload.data.examId, first.payload.data.examId);
 
   const statsAfterSecond = await call('/api/stats');
-  assert.equal(statsAfterSecond.payload.data.totals.attempted, attemptsAfterFirst, '重复交卷不得再写 attempts');
+  assert.equal(statsAfterSecond.payload.data.totals.attempted, attemptsAfterFirst);
+  if (rows) assert.equal(rows.get(exam.exam.id).n, 50, '重复交卷不得再写 attempts');
 });
 
 test('QA-11a 超时交卷（POST /submit）：返回 409 EXAM_EXPIRED + details.resultUrl', async (t) => {

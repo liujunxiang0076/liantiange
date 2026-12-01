@@ -136,7 +136,7 @@ test('考试结果按加权分数着色，60 分绿色、59 分红色', async t 
   }
 });
 
-test('错题筛选按科目、题型和状态组合生效，可展开详情，状态和连对进度分列', async t => {
+test('错题筛选按科目、题型和状态组合生效，可展开详情并在状态列查看掌握进度', async t => {
   const { page, api } = await learner(t);
   const pending = questions.get('ac-single-081');
   const mastered = questions.get('ac-single-082');
@@ -171,10 +171,10 @@ test('错题筛选按科目、题型和状态组合生效，可展开详情，�
   assert.equal(await rows.count(), 1);
   const headers = await table.getByRole('columnheader').allTextContents();
   const statusColumn = headers.indexOf('状态');
-  const progressColumn = headers.indexOf('连续答对');
-  assert.ok(statusColumn >= 0 && progressColumn >= 0 && statusColumn !== progressColumn);
-  assert.equal(await row.getByRole('cell').nth(statusColumn).innerText(), '待复习');
-  assert.equal(await row.getByRole('cell').nth(progressColumn).innerText(), '1/2');
+  assert.ok(statusColumn >= 0);
+  assert.ok(!headers.includes('连续答对'));
+  assert.equal(await row.getByRole('cell').nth(statusColumn).innerText(), '待复习 · 连对 1/2');
+  await page.getByText(/错题重练时连续答对 2 次即标为已掌握/).waitFor();
 
   const details = row.locator('details');
   assert.equal(await details.getAttribute('open'), null);
@@ -190,7 +190,6 @@ test('错题筛选按科目、题型和状态组合生效，可展开详情，�
   await manual.waitFor();
   assert.equal(await rows.count(), 1);
   assert.equal(await manual.getByRole('cell').nth(statusColumn).innerText(), '已掌握');
-  assert.equal(await manual.getByRole('cell').nth(progressColumn).innerText(), '0/2');
 });
 
 test('练习页和收藏列表都能取消收藏，刷新后两处同步', async t => {
@@ -246,6 +245,7 @@ test('同题重答按次数显示在首页与我的，窄屏顶栏的首页链�
   for (const [name, count] of [['自动控制原理', 2], ['大学英语（4）', 1]]) {
     const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) });
     await card.getByText(`累计作答 ${count} 次`, { exact: false }).waitFor();
+    await card.getByText(/已覆盖 1\/.*重复作答不增加覆盖数/).waitFor();
   }
 });
 
@@ -273,6 +273,96 @@ test('从首页续做后可回看已交题的选择、正误与解析，已答�
   const detail = await api(`/api/practice/groups/${group.id}`);
   assert.deepEqual(detail.answeredQuestionIds, [first.id]);
   assert.deepEqual(detail.results[first.id].userAnswer, [wrong]);
+});
+
+for (const width of [390, 1280]) {
+  test(`${width}px 换专项失败可重试，换组后可从练习页和首页找回第 8 题`, async t => {
+    const { page, api } = await learner(t);
+    await page.setViewportSize({ width, height: 900 });
+    const first = await singleGroup(api, 20);
+    for (const [i, q] of first.questions.slice(0, 7).entries()) {
+      await api('/api/attempts', {
+        groupId: first.group.id, questionId: q.id, answer: i === 1 ? [wrongKey(q)] : questions.get(q.id).answer,
+      });
+    }
+    const original = `/practice?group=${first.group.id}`;
+    await page.goto(original);
+    const eighth = page.getByText(first.questions[7].stem, { exact: true });
+    await eighth.waitFor();
+    await page.getByRole('button', { name: '答题卡', exact: true }).click();
+    const sheet = page.getByRole('dialog', { name: '答题卡' });
+    for (const [label, color] of [['第 1 题，答对', green], ['第 2 题，答错', red]]) {
+      assert.equal(await sheet.getByRole('button', { name: label, exact: true })
+        .evaluate(el => getComputedStyle(el).color), color);
+    }
+    assert.equal(await sheet.getByRole('button', { name: '第 8 题，未作答' }).getAttribute('aria-current'), 'step');
+    await sheet.getByRole('button', { name: '关闭' }).click();
+
+    const switchButton = page.getByRole('button', { name: '换专项', exact: true });
+    await switchButton.click();
+    const chooser = page.getByRole('dialog', { name: '换专项' });
+    await page.route('**/api/practice/groups', route => route.fulfill({
+      status: 503, contentType: 'application/json',
+      body: JSON.stringify({ data: null, error: { code: 'INTERNAL', message: '组题暂时不可用' } }),
+    }), { times: 1 });
+    if (width === 390) await chooser.getByRole('combobox', { name: '专项科目' }).selectOption('english4');
+    const topic = chooser.getByRole('button', { name: width === 390 ? /^找出不同类别的词语/ : /^多选/ });
+    await topic.click();
+    await chooser.getByRole('alert').filter({ hasText: '组题暂时不可用' }).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('group'), first.group.id);
+    await topic.click();
+    await page.waitForURL(url => url.pathname === '/practice' && url.searchParams.get('group') !== first.group.id);
+    await switchButton.click();
+    if (width === 390) await chooser.getByRole('combobox', { name: '专项科目' }).selectOption('autocontrol');
+    const oldGroup = chooser.getByRole('link', { name: /单选 · 已答 7\/20/ });
+    assert.equal(await oldGroup.getAttribute('href'), original);
+    await oldGroup.click();
+    await eighth.waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('group'), first.group.id);
+
+    await page.goto('/');
+    const card = page.getByRole('article').filter({ hasText: '自动控制原理' });
+    await card.getByRole('link', { name: '继续上次练习', exact: true }).waitFor();
+    await card.getByRole('button', { name: '换专项' }).click();
+    await page.getByRole('dialog').getByRole('link', { name: /单选 · 已答 7\/20/ }).click();
+    await eighth.waitFor();
+    await page.getByRole('button', { name: '下一题' }).click();
+    await page.reload();
+    await page.getByText(first.questions[8].stem, { exact: true }).waitFor();
+    for (const q of first.questions.slice(7)) {
+      await api('/api/attempts', { groupId: first.group.id, questionId: q.id, answer: questions.get(q.id).answer });
+    }
+    const { resultUrl } = await api(`/api/practice/groups/${first.group.id}/finish`, {});
+    await page.goto(resultUrl);
+    await page.getByRole('button', { name: '练下一组' }).click();
+    await page.waitForURL(url => url.pathname === '/practice');
+    const next = await api('/api/practice/groups/' + new URL(page.url()).searchParams.get('group'));
+    assert.equal(next.questions[0].id, 'ac-single-021');
+  });
+}
+
+test('考试离开时提示计时，取消可留在原题，返回后沿用同一截止时间', async t => {
+  const { page, api } = await learner(t);
+  const { exam } = await api('/api/exams', { subjectId: 'autocontrol' });
+  await page.goto('/exam');
+  await page.getByText('离开页面后仍会计时').waitFor();
+  const home = page.getByRole('link', { name: '首页', exact: true });
+  for (const leave of [false, true]) {
+    const handled = page.waitForEvent('dialog').then(async dialog => {
+      assert.equal(dialog.type(), 'confirm');
+      assert.match(dialog.message(), /继续计时/);
+      if (leave) await dialog.accept();
+      else await dialog.dismiss();
+    });
+    await Promise.all([handled, home.click()]);
+    if (leave) await page.waitForURL(url => url.pathname === '/');
+    assert.equal(new URL(page.url()).pathname, leave ? '/' : '/exam');
+  }
+  await page.goto('/exam');
+  await page.getByRole('timer').waitFor();
+  const active = await api('/api/exams/active');
+  assert.equal(active.exam.id, exam.id);
+  assert.equal(active.exam.expiresAt, exam.expiresAt);
 });
 
 test('已登录的普通账号直接访问 /admin/banks 会重定向到首页', async t => {

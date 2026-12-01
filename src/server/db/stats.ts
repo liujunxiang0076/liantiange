@@ -42,7 +42,7 @@ export function wrongPending(userId: string, subjectId?: SubjectId): number {
 
 function attemptPoints(userId: string, fromIso: string | null, toIso: string | null): AttemptPointRow[] {
   const params: unknown[] = [userId];
-  let sql = 'SELECT created_at, is_correct FROM attempts WHERE user_id = ?';
+  let sql = 'SELECT created_at, is_correct FROM attempts WHERE user_id = ? AND json_array_length(user_answer) > 0';
   if (fromIso) {
     sql += ' AND created_at >= ?';
     params.push(fromIso);
@@ -84,7 +84,7 @@ export function perSubject(userId: string): SubjectStats[] {
       .prepare(
         `SELECT COUNT(*) AS attempted, COALESCE(SUM(a.is_correct), 0) AS correct
            FROM attempts a JOIN questions q ON q.id = a.question_id
-          WHERE a.user_id = ? AND q.subject_id = ?`,
+          WHERE a.user_id = ? AND q.subject_id = ? AND json_array_length(a.user_answer) > 0`,
       )
       .get(userId, subject.subjectId) as { attempted: number; correct: number } | undefined;
 

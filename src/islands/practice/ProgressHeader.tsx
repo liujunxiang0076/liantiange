@@ -12,6 +12,7 @@ export interface ProgressHeaderProps {
   /** 篇章题时的「篇章名 · 第 X / 10 空」 */
   sectionLabel: string | null;
   onOpenSheet: () => void;
+  onOpenTopics?: () => void;
 }
 
 export function ProgressHeader({
@@ -20,6 +21,7 @@ export function ProgressHeader({
   topLabel,
   sectionLabel,
   onOpenSheet,
+  onOpenTopics,
 }: ProgressHeaderProps): JSX.Element {
   return (
     <div
@@ -31,6 +33,12 @@ export function ProgressHeader({
           <span className="font-medium text-ink">{topLabel}</span>
           {sectionLabel ? <span className="ml-2 text-ink-2">{sectionLabel}</span> : null}
         </p>
+        {onOpenTopics && (
+          <button type="button" onClick={onOpenTopics}
+            className="min-h-[44px] shrink-0 rounded-control px-2 text-aux text-brand active:bg-brand-soft">
+            换专项
+          </button>
+        )}
         <button
           type="button"
           onClick={onOpenSheet}
