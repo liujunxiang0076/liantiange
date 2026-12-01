@@ -20,8 +20,6 @@ import type {
   QuestionType,
   SubjectId,
 } from '../../shared/types.ts';
-import { newImportLogId } from '../lib/id.ts';
-import { nowIso } from '../lib/time.ts';
 import { db } from './index.ts';
 
 export interface TypeCountRow {
@@ -34,7 +32,7 @@ export interface TypeCountRow {
 export function countsByType(): TypeCountRow[] {
   return db
     .prepare(
-      'SELECT subject_id AS subjectId, type AS type, COUNT(*) AS total FROM questions GROUP BY subject_id, type',
+      'SELECT subject_id AS subjectId, type AS type, COUNT(*) AS total FROM active_questions GROUP BY subject_id, type',
     )
     .all() as TypeCountRow[];
 }
@@ -42,7 +40,7 @@ export function countsByType(): TypeCountRow[] {
 /** 答案分布（如判断 T/F、单选 A/B/C/D） */
 export function answerDistribution(subjectId: SubjectId, type: QuestionType): Record<string, number> {
   const rows = db
-    .prepare('SELECT answer FROM questions WHERE subject_id = ? AND type = ?')
+    .prepare('SELECT answer FROM active_questions WHERE subject_id = ? AND type = ?')
     .all(subjectId, type) as Array<{ answer: string }>;
   const out: Record<string, number> = {};
   for (const row of rows) {
@@ -62,7 +60,7 @@ export function answerDistribution(subjectId: SubjectId, type: QuestionType): Re
 
 export function passageCountByType(subjectId: SubjectId, type: QuestionType): number {
   const row = db
-    .prepare('SELECT COUNT(*) AS c FROM passages WHERE subject_id = ? AND type = ?')
+    .prepare('SELECT COUNT(*) AS c FROM active_passages WHERE subject_id = ? AND type = ?')
     .get(subjectId, type) as { c: number } | undefined;
   return row?.c ?? 0;
 }
@@ -104,43 +102,6 @@ export function importLogs(limit = 20): ImportLogItem[] {
 export function lastImport(): ImportLogItem | null {
   const rows = importLogs(1);
   return rows[0] ?? null;
-}
-
-export interface InsertImportLogInput {
-  subjectId: SubjectId | null;
-  file: string;
-  questionCount: number;
-  passageCount: number;
-  status: 'ok' | 'failed';
-  detail: string | null;
-}
-
-export function insertImportLog(input: InsertImportLogInput): ImportLogItem {
-  const id = newImportLogId();
-  const createdAt = nowIso();
-  db.prepare(
-    `INSERT INTO import_logs (id, subject_id, file, question_count, passage_count, status, detail, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).run(
-    id,
-    input.subjectId,
-    input.file,
-    input.questionCount,
-    input.passageCount,
-    input.status,
-    input.detail,
-    createdAt,
-  );
-  return {
-    id,
-    file: input.file,
-    subjectId: input.subjectId,
-    questionCount: input.questionCount,
-    passageCount: input.passageCount,
-    status: input.status,
-    detail: input.detail,
-    createdAt,
-  };
 }
 
 // ---------------------------------------------------------------- 对账数据装配

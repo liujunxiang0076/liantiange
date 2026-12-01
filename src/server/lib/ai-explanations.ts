@@ -3,6 +3,7 @@ import { getModelConfig, reserveProviderCall, saveGeneratedExplanation } from '.
 import type { ModelConfig } from '../db/ai-explanations.ts';
 import * as passages from '../db/passages.ts';
 import { getWithAnswer, type QuestionWithAnswer } from '../db/questions.ts';
+import { logEvent } from './observability.ts';
 import { AppError } from '../middleware/error.ts';
 
 const MAX_ATTEMPTS = 3;
@@ -91,6 +92,7 @@ async function requestCompletion(config: ModelConfig, messages: Message[], probe
         if (response.ok && !data?.error) throw new AppError('AI_PROVIDER_ERROR', '模型服务返回了无效的响应，请检查 Base URL');
         throw providerError(response.status, raw);
       }
+      logEvent('MODEL_RATE_LIMIT', { count: 1, attempt, waitMs: attempt === MAX_ATTEMPTS ? 0 : RATE_LIMIT_WAIT_MS });
       if (attempt === MAX_ATTEMPTS) {
         throw new AppError('RATE_LIMITED', `模型服务限流，已尝试 ${attempt} 次，请${probe ? '稍后复测' : '稍后重试'}`);
       }
@@ -116,7 +118,7 @@ export async function testConnection(config: ModelConfig): Promise<void> {
 async function generate(question: QuestionWithAnswer, force: boolean): Promise<ExplanationData> {
   if (!question.answer.some((key) => key.trim())) throw new AppError('INVALID_INPUT', '缺少标准答案，无法生成解析');
   const text = await requestCompletion(getModelConfig(), messagesFor(question));
-  return saveGeneratedExplanation(question.id, text, force);
+  return saveGeneratedExplanation(question.id, text, force, question.answer);
 }
 
 /** 同题、同生成模式的并发请求共享一次模型调用。 */

@@ -60,11 +60,12 @@ node scripts/create-user.mjs --help    # 其实没有 --help，参数就这两�
 | `pnpm build` / `pnpm start` | 构建 / 生产启动 |
 | `pnpm migrate` | 只跑迁移（`migrations/*.sql`，幂等；服务启动时也会自动跑） |
 | `pnpm parse:banks` | docx → `data/banks/*.json` + `data/pending/english4-no-answer.json` + `manifest.json` |
-| `pnpm verify:banks` | 硬断言题量/答案分布/篇内完整性，打印对账报告，不一致非 0 退出 |
+| `pnpm verify:banks` | 校验题量、答案分布和篇内完整性，生成 `dist/bank-release.json` |
 | `pnpm import:banks` | JSON → SQLite 幂等导入 + 写 `import_logs` + 打印对账 |
 | `pnpm setup` | 上面四个串起来（首次必跑） |
+| `pnpm release:banks` | 比对已挂载卷与发布清单，`--apply` 在有差异时导入并复算 |
 | `pnpm create-user` / `pnpm reset-password` | 账号 |
-| `pnpm test` | 单测 + 端到端冒烟（冒烟需先 `pnpm dev`，未启动则自动 skip） |
+| `pnpm test` | 隔离库测试及发布恢复冒烟，本地 HTTPS 验证用 OpenSSL 生成临时证书 |
 
 ---
 
@@ -100,17 +101,18 @@ tests/                      grading / parsers / api.smoke
 | `/me` | SSR 账号行 + 3 个 island | 统计、近 14 天柱状图、改密码（其他设备失效） |
 | `/admin/banks` | **纯 SSR 零 JS** | 对账 9 行 + 待补充清单 + 导入记录，只读 |
 
-题库真源是 JSON：**改题 = 改 JSON → `pnpm import:banks` → 打开 `/admin/banks` 对账**。
+题库真源是 JSON。发布时在挂载卷内运行 `pnpm release:banks`，有差异时受控导入并复算。[发布必查项](docs/DEPLOY.md)
 没有在线题库编辑器（PRD X7）。
 
 ---
 
-## 4. API 速查（25 个端点，全部 `{data,error}` 包）
+## 4. API 速查
 
 除 `POST /api/auth/login`、`GET /api/health` 外都需要 `lt_session` cookie（未登录 401 `UNAUTHORIZED`）。
 
 | 方法 | 路径 |
 |---|---|
+| GET | `/api/banks/version`（普通会话，题数和内容摘要）· `/api/admin/backup`（管理员 HTTPS，原始 SQLite 快照） |
 | POST | `/api/auth/login` · `/api/auth/logout` · `/api/auth/change-password` |
 | GET | `/api/auth/me` · `/api/health` · `/api/subjects` · `/api/questions` |
 | POST | `/api/practice/groups` · `/api/practice/groups/:id/finish` |
@@ -129,8 +131,7 @@ tests/                      grading / parsers / api.smoke
 ## 5. 数据与备份
 
 - SQLite 唯一真源：`data/liantiange.db`（WAL 模式，已 gitignore）。
-- 手动备份：`cp data/liantiange.db backups/liantiange-$(date +%F).db`
-  （WAL 模式下建议 `sqlite3 data/liantiange.db ".backup backups/x.db"`，或先停服务再 cp）。
+- 管理员通过 HTTPS 导出 SQLite 在线一致性快照，Muse 的 VM 拉取、加密并存入卷外服务器。备份保留 7 天，恢复演练从独立目录核验历史进度。[发布与恢复手册](docs/DEPLOY.md)
 - `localStorage` 只存「当前未提交的一组练习进度」，清缓存不丢错题与统计。
 
 ## 6. 题库事实（验收基准）

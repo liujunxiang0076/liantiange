@@ -14,7 +14,7 @@ function readSettings(day: string): Settings {
   return db.prepare(`SELECT base_url AS baseUrl, model, api_key <> '' AS keyConfigured,
       daily_limit AS dailyLimit, batch_state AS batchState,
       COALESCE((SELECT calls FROM ai_explanation_daily_calls WHERE day = ?), 0) AS todayCalls,
-      (SELECT COUNT(*) FROM questions WHERE ${missingExplanation}) AS missing
+      (SELECT COUNT(*) FROM active_questions WHERE ${missingExplanation}) AS missing
     FROM ai_explanation_config WHERE id = 1`).get(day) as Settings;
 }
 
@@ -32,7 +32,7 @@ function plan(settings: Settings, now: string): BatchPlan {
   }
 
   // 可立即处理的题排在冷却中的题之前。每次重新选题，运行中新增的错题和收藏也能优先。
-  const next = db.prepare(`SELECT q.id, b.retry_at AS retryAt FROM questions q
+  const next = db.prepare(`SELECT q.id, b.retry_at AS retryAt FROM active_questions q
     JOIN subjects s ON s.id = q.subject_id
     LEFT JOIN ai_explanation_batch_items b ON b.question_id = q.id
     LEFT JOIN (SELECT question_id, MAX(last_wrong_at) AS last_wrong FROM wrong_book GROUP BY question_id) w

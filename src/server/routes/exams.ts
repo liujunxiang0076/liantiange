@@ -13,7 +13,7 @@ import type { AppEnv } from '../context.ts';
 import * as attemptsDb from '../db/attempts.ts';
 import * as examsDb from '../db/exams.ts';
 import type { ExamRow } from '../db/exams.ts';
-import { db } from '../db/index.ts';
+import { immediateTransaction } from '../db/index.ts';
 import * as questionsDb from '../db/questions.ts';
 import * as subjectsDb from '../db/subjects.ts';
 import * as wrongBookDb from '../db/wrong-book.ts';
@@ -111,7 +111,7 @@ function gradeConfirmedExam(exam: ExamRow, auto: boolean, at: string): void {
   });
 }
 
-const submitExam = db.transaction((id: string, userId: string, body?: z.infer<typeof submitSchema>) => {
+const submitExam = immediateTransaction((id: string, userId: string, body?: z.infer<typeof submitSchema>) => {
   let exam = requireExam(id, userId);
   if (exam.submitted_at) return { result: storedResult(exam, userId), expired: false };
   const at = nowIso();
@@ -133,7 +133,7 @@ const submitExam = db.transaction((id: string, userId: string, body?: z.infer<ty
   }
   gradeConfirmedExam(exam, expired, at);
   return { result: storedResult(requireExam(id, userId), userId), expired };
-}).immediate;
+});
 
 /** 组卷 + 开考 */
 examRoutes.post('/', async (c) => {
@@ -233,7 +233,7 @@ examRoutes.post('/:id/first-answer', (c) => {
   return ok(c, {});
 });
 
-const saveDraft = db.transaction((id: string, userId: string, body: z.infer<typeof draftSchema>) => {
+const saveDraft = immediateTransaction((id: string, userId: string, body: z.infer<typeof draftSchema>) => {
   const exam = requireExam(id, userId);
   const at = nowIso();
   const details = { resultUrl: `/result?exam=${id}` };
@@ -244,7 +244,7 @@ const saveDraft = db.transaction((id: string, userId: string, body: z.infer<type
   const hasSelection = Object.values(body.changes).some(change => change.value.length > 0);
   const first = validFirstTime(exam, body.firstAnsweredAt, at) ?? (hasSelection ? at : null);
   return examsDb.saveAnswers(exam, body.changes, first);
-}).immediate;
+});
 
 /** 批量确认本次改动的题。回传服务端版本，晚到的请求也能恢复正确选项。 */
 examRoutes.post('/:id/answers', async (c) => {

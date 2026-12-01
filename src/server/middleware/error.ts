@@ -35,14 +35,15 @@ function zodDetails(error: ZodError): ZodIssueSummary[] {
 }
 
 export const serverErrorHandler: ErrorHandler<AppEnv> = (error, c) => {
-  const requestId = c.get('requestId') ?? '-';
   if (error instanceof AppError) {
+    c.set('errorCategory', error.code);
     return fail(c, error.code, error.message, error.details);
   }
   if (error instanceof ZodError) {
+    c.set('errorCategory', 'INVALID_INPUT');
     return fail(c, 'INVALID_INPUT', '参数校验失败', zodDetails(error));
   }
-  console.error('[api]', requestId, c.req.method, c.req.path, error);
+  c.set('errorCategory', error instanceof Error && error.name === 'SqliteError' ? 'DATABASE_ERROR' : 'INTERNAL');
   return fail(c, 'INTERNAL', '服务异常，请稍后重试');
 };
 
