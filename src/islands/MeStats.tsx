@@ -30,7 +30,7 @@ export function MeStats({ bySubject }: MeStatsProps): JSX.Element {
                 <dd className="text-num text-ink font-semibold leading-none tabular-nums">
                   {subject.attempted}
                 </dd>
-                <dt className="text-tiny text-ink-2">已练</dt>
+                <dt className="text-tiny text-ink-2">累计作答次数</dt>
               </div>
               <div className="flex flex-col gap-1">
                 <dd className="text-num text-ink font-semibold leading-none tabular-nums">

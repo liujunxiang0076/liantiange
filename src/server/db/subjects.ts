@@ -114,6 +114,7 @@ export function listWithCounts(userId: string): SubjectWithCounts[] {
       ...subject,
       questionCount,
       attemptedCount,
+      attemptTotal: acc.total,
       accuracy: acc.total > 0 ? acc.correct / acc.total : 0,
       byType,
       passages,

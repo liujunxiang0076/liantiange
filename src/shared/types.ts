@@ -177,6 +177,7 @@ export interface PassageSummary {
 export interface SubjectWithCounts extends Subject {
   questionCount: number;
   attemptedCount: number;
+  attemptTotal: number;
   accuracy: number;
   byType: TypeCount[];
   passages: PassageSummary[];

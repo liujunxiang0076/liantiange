@@ -35,7 +35,7 @@ const buttonClass =
     aria-valuemin="0"
     aria-valuemax={total}
     aria-valuenow={attempted}
-    aria-label={`${subject.name} 已练 ${attempted} / ${total} 题`}
+    aria-label={`${subject.name} 已练去重题数 ${attempted} / ${total} 题`}
   >
     <div
       class="h-full rounded-full bg-brand transition-[width] duration-count ease-out"
@@ -45,7 +45,7 @@ const buttonClass =
   </div>
 
   <p class="mt-1 text-tiny text-ink-2">
-    {started ? `已练 ${attempted} 题 · 正确率 ${accuracy}` : '还没开始，先练 20 题试试'}
+    累计作答 {subject.attemptTotal} 次{started ? ` · 正确率 ${accuracy} · 已覆盖 ${attempted}/${total} 题` : ''}
   </p>
 
   <button

@@ -95,7 +95,7 @@ export function HomeDashboard({ today, subjects }: HomeDashboardProps): JSX.Elem
             <span className="text-num font-semibold leading-none tabular-nums text-ink">
               {today ? attempted : '—'}
             </span>
-            <span className="text-tiny text-ink-2">今日已练</span>
+            <span className="text-tiny text-ink-2">今日作答次数</span>
           </div>
           <div className="flex flex-col gap-1">
             <span className="text-num font-semibold leading-none tabular-nums text-ink">
