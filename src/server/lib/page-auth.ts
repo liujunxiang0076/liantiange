@@ -49,5 +49,5 @@ export function loginUrlFor(url: URL): string {
 }
 
 export function isAdmin(email: string): boolean {
-  return email === 'admin@liantiange.local';
+  return email === 'admin' || email === 'admin@liantiange.local';
 }

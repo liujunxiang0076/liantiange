@@ -164,7 +164,7 @@ test('组卷 → 交卷（幂等）→ 统计', async (t) => {
 
 test('对账接口覆盖全部 9 种题型', async (t) => {
   const banks = await call('/api/banks');
-  if (EMAIL !== 'admin@liantiange.local') {
+  if (!['admin', 'admin@liantiange.local'].includes(EMAIL.trim().toLowerCase())) {
     assert.equal(banks.status, 404);
     return;
   }
