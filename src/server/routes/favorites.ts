@@ -47,6 +47,13 @@ favoriteRoutes.post('/', async (c) => {
   return ok(c, { favorited: true }, 201);
 });
 
+favoriteRoutes.post('/remove', async (c) => {
+  const userId = requireUserId(c);
+  const { questionId } = addSchema.parse(await readJsonBody(c));
+  favoritesDb.remove(userId, questionId);
+  return ok(c, { favorited: false });
+});
+
 /** DELETE /api/favorites/:qid */
 favoriteRoutes.delete('/:qid', (c) => {
   const userId = requireUserId(c);

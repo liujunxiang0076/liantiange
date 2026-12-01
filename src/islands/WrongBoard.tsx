@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { QUESTION_TYPES, TYPE_META } from '../shared/constants.ts';
 import type { FavoriteItem, SubjectId, WrongListData, WrongItem } from '../shared/types.ts';
-import { apiDelete, apiGet, apiPost, errorMessage } from '../lib/api.ts';
+import { apiGet, apiPost, errorMessage } from '../lib/api.ts';
 import { relativeTime, summary } from '../lib/format.ts';
 import { ActionBar } from './ui/ActionBar.tsx';
 import { ChipRow } from './ui/ChipRow.tsx';
@@ -136,14 +136,14 @@ export function WrongBoard({ initialTab, pendingCount }: WrongBoardProps): JSX.E
 
   const unfavorite = useCallback(async (questionId: string) => {
     try {
-      await apiDelete(`/api/favorites/${questionId}`);
+      await apiPost('/api/favorites/remove', { questionId });
       setFavoriteData((previous) =>
-        previous
+        previous?.items.some((item) => item.questionId === questionId)
           ? { items: previous.items.filter((item) => item.questionId !== questionId), total: previous.total - 1 }
           : previous,
       );
-    } catch {
-      // 取消失败时保持列表不变
+    } catch (caught) {
+      setError(errorMessage(caught));
     }
   }, []);
 

@@ -21,7 +21,7 @@ import type {
   SubjectWithCounts,
 } from '../shared/types.ts';
 import { TYPE_META } from '../shared/constants.ts';
-import { apiDelete, apiGet, apiPost, errorMessage } from '../lib/api.ts';
+import { apiGet, apiPost, errorMessage } from '../lib/api.ts';
 import { useAsync } from '../lib/useAsync.ts';
 import { clearProgress, readProgress, saveProgress } from '../lib/storage.ts';
 import { ActionBar, BarButton } from './ui/ActionBar.tsx';
@@ -301,7 +301,7 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
     const isFavorite = favorites.has(current.id);
     try {
       if (isFavorite) {
-        await apiDelete(`/api/favorites/${current.id}`);
+        await apiPost('/api/favorites/remove', { questionId: current.id });
         setFavorites((previous) => {
           const next = new Set(previous);
           next.delete(current.id);
@@ -311,8 +311,8 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
         await apiPost('/api/favorites', { questionId: current.id });
         setFavorites((previous) => new Set(previous).add(current.id));
       }
-    } catch {
-      // 收藏失败不影响答题，静默
+    } catch (caught) {
+      window.alert(errorMessage(caught));
     } finally {
       setFavoriteBusy(false);
     }
