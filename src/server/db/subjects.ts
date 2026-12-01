@@ -57,7 +57,7 @@ function typeAggregates(subjectId: SubjectId, userId: string): AggregateRow[] {
       `SELECT q.type AS type,
               COUNT(*) AS total,
               SUM(CASE WHEN a.question_id IS NULL THEN 0 ELSE 1 END) AS attempted
-         FROM questions q
+         FROM active_questions q
          LEFT JOIN (SELECT DISTINCT question_id FROM attempts
                      WHERE user_id = ? AND json_array_length(user_answer) > 0) a
                 ON a.question_id = q.id

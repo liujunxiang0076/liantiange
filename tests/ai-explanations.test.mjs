@@ -235,6 +235,7 @@ for (const exhausted of [false, true]) {
       if (requests.length === 1) return new Response('free_campaign_global_limit', { status: 503 });
       return requests.length === 3 && !exhausted ? completion() : new Response(null, { status: 429 });
     };
+    const logged = t.mock.method(console, 'error', () => {});
     t.mock.timers.enable({ apis: ['setTimeout'] });
     const pending = call(adminApi + '/test', admin, { baseUrl: baseUrl + '/probe', model: '未保存', apiKey: 'mock-probe' });
     for (const n of [1, 2]) {
@@ -245,6 +246,9 @@ for (const exhausted of [false, true]) {
       t.mock.timers.tick(1);
     }
     const response = await pending;
+    const limits = logged.mock.calls.map(call => JSON.parse(call.arguments[0])).filter(event => event.category === 'MODEL_RATE_LIMIT');
+    assert.deepEqual(limits.map(event => event.waitMs), exhausted ? [20_000, 20_000, 0] : [20_000, 20_000]);
+    assert.ok(limits.every(event => event.count === 1 && event.requestId === limits[0].requestId && event.release));
     assert.equal(response.status, exhausted ? 429 : 200);
     if (exhausted) assert.match(response.error.message, /3 次.*稍后复测/);
     assert.equal((await status()).todayCalls, 3);
@@ -563,4 +567,25 @@ test('重复启动共用一个串行任务，按需生成与批量合并，暂�
   await control('resume');
   assert.equal((await status()).batch.succeeded, 2);
   assert.equal(requests.length, 2);
+});
+
+test('生成中标准答案变化时不把旧回复写回，按新答案重新生成才清除待复核', async () => {
+  const id = 'ac-judge-001';
+  await configure();
+  await answer(id, { answer: ['T'] });
+  const old = read(db, id);
+  const gate = Promise.withResolvers();
+  reply = async () => { await gate.promise; return completion(); };
+  const pending = explain(id, { force: true });
+  await setImmediate();
+  db.prepare('UPDATE questions SET answer = ?, ai_review_required = 1 WHERE id = ?').run('["T"]', id);
+  gate.resolve();
+  assert.equal((await pending).status, 409);
+  assert.deepEqual(read(db, id), old);
+  assert.equal((await explain(id)).data.notes.answerChanged, true);
+  reply = () => completion();
+  const updated = await explain(id, { force: true });
+  assert.equal(updated.status, 200);
+  assert.equal(updated.data.notes?.answerChanged, undefined);
+  assert.equal(db.prepare('SELECT ai_review_required FROM questions WHERE id = ?').pluck().get(id), 0);
 });

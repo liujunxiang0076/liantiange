@@ -38,6 +38,7 @@ export function ExplanationPanel({ questionId, explanation, aiGenerated, notes }
   const state = context?.byQuestion[questionId];
   const current = state?.result ?? { explanation, aiGenerated };
   const annotations = state?.result?.notes ?? notes;
+  const answerChanged = (state?.result ? state.result.notes : notes)?.answerChanged;
   const hasExplanation = !!current.explanation;
   const actionText = hasExplanation ? '重新解析' : 'AI 生成解析';
   const busyText = hasExplanation ? '正在重新生成解析…' : '正在生成解析…';
@@ -46,6 +47,7 @@ export function ExplanationPanel({ questionId, explanation, aiGenerated, notes }
       <h3 className="text-aux font-medium text-ink-2">解析</h3>
       <div aria-live="polite">
         {annotations?.manual && <p className="mt-1 text-aux text-ink">人工说明 · {annotations.manual}</p>}
+        {answerChanged && <p className="mt-1 text-aux text-ink">待复核 · 此 AI 解析按旧标准答案生成。</p>}
         {annotations?.review && <p className="mt-1 text-aux text-ink">待复核 · {annotations.review}</p>}
         {current.explanation ? (
           <>

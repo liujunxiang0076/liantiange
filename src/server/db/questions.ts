@@ -31,12 +31,13 @@ export interface QuestionRow {
   explanation: string | null;
   ai_generated: number;
   manual_note: string | null;
+  ai_review_required: number;
   source: string | null;
   sort_order: number;
 }
 
 const COLUMNS =
-  'id, subject_id, passage_id, type, stem, options, answer, explanation, ai_generated, manual_note, source, sort_order';
+  'id, subject_id, passage_id, type, stem, options, answer, explanation, ai_generated, manual_note, ai_review_required, source, sort_order';
 
 function parseOptions(raw: string): Option[] {
   try {
@@ -81,13 +82,14 @@ export function getRow(id: string): QuestionRow | null {
   return row ?? null;
 }
 
-export function toExplanation(row: Pick<QuestionRow, 'id' | 'explanation' | 'ai_generated' | 'manual_note'>): ExplanationData {
+export function toExplanation(row: Pick<QuestionRow, 'id' | 'explanation' | 'ai_generated' | 'manual_note' | 'ai_review_required'>): ExplanationData {
   const manual = row.manual_note?.trim() || undefined;
   const review = explanationReview.find((entry) => entry.id === row.id)?.issue;
+  const answerChanged = row.ai_review_required === 1;
   return {
     explanation: row.explanation?.trim() || null,
     aiGenerated: row.ai_generated === 1,
-    ...(manual || review ? { notes: { manual, review } } : {}),
+    ...(manual || review || answerChanged ? { notes: { manual, review, ...(answerChanged ? { answerChanged } : {}) } } : {}),
   };
 }
 
@@ -131,9 +133,9 @@ export function rowsByIds(ids: string[]): QuestionRow[] {
 }
 
 export function listExplanationAnnotations() {
-  const manualIds = db.prepare("SELECT id FROM questions WHERE NULLIF(TRIM(manual_note), '') IS NOT NULL ORDER BY id")
+  const annotatedIds = db.prepare("SELECT id FROM questions WHERE ai_review_required = 1 OR NULLIF(TRIM(manual_note), '') IS NOT NULL ORDER BY id")
     .pluck().all() as string[];
-  const ids = new Set([...explanationReview.map((entry) => entry.id), ...manualIds]);
+  const ids = new Set([...explanationReview.map((entry) => entry.id), ...annotatedIds]);
   return rowsByIds([...ids]).map((row) => ({
     id: row.id, stem: row.stem, answer: parseAnswer(row.answer), notes: toExplanation(row).notes,
   }));
@@ -146,7 +148,7 @@ export function toDTOs(ids: string[], startIndex = 0): QuestionDTO[] {
 export function countByType(subjectId: SubjectId): Array<{ type: QuestionType; total: number }> {
   const rows = db
     .prepare(
-      'SELECT type AS type, COUNT(*) AS total FROM questions WHERE subject_id = ? GROUP BY type',
+      'SELECT type AS type, COUNT(*) AS total FROM active_questions WHERE subject_id = ? GROUP BY type',
     )
     .all(subjectId) as Array<{ type: QuestionType; total: number }>;
   return rows;
@@ -154,13 +156,13 @@ export function countByType(subjectId: SubjectId): Array<{ type: QuestionType; t
 
 export function countTotal(subjectId: SubjectId): number {
   const row = db
-    .prepare('SELECT COUNT(*) AS c FROM questions WHERE subject_id = ?')
+    .prepare('SELECT COUNT(*) AS c FROM active_questions WHERE subject_id = ?')
     .get(subjectId) as { c: number } | undefined;
   return row?.c ?? 0;
 }
 
 export function countAll(): number {
-  const row = db.prepare('SELECT COUNT(*) AS c FROM questions').get() as { c: number } | undefined;
+  const row = db.prepare('SELECT COUNT(*) AS c FROM active_questions').get() as { c: number } | undefined;
   return row?.c ?? 0;
 }
 
@@ -207,7 +209,7 @@ export function pickPracticeIds(filter: PickFilter & {
        SELECT question_id, MAX(created_at) AS last_answered FROM attempts
        WHERE user_id = ? AND json_array_length(user_answer) > 0 GROUP BY question_id
      ), candidates AS (
-       SELECT id, passage_id, sort_order FROM questions WHERE subject_id = ?${conditions}
+       SELECT id, passage_id, sort_order FROM active_questions WHERE subject_id = ?${conditions}
      )
      SELECT json_group_array(q.id ORDER BY q.sort_order, q.id) AS ids
      FROM candidates q
@@ -230,7 +232,7 @@ export function pickPracticeIds(filter: PickFilter & {
 export function pickSequential(filter: PickFilter): string[] {
   const typeClause = buildTypeClause(filter.types);
   const params: unknown[] = [filter.subjectId, ...typeClause.params];
-  let sql = `SELECT id FROM questions WHERE subject_id = ?${typeClause.sql}`;
+  let sql = `SELECT id FROM active_questions WHERE subject_id = ?${typeClause.sql}`;
   if (filter.passageId) {
     sql += ' AND passage_id = ?';
     params.push(filter.passageId);
@@ -245,7 +247,7 @@ export function pickSequential(filter: PickFilter): string[] {
 export function pickRandom(filter: PickFilter & { userId: string | null; excludeRecent?: boolean }): string[] {
   const typeClause = buildTypeClause(filter.types);
   const params: unknown[] = [filter.subjectId, ...typeClause.params];
-  let sql = `SELECT id FROM questions WHERE subject_id = ?${typeClause.sql}`;
+  let sql = `SELECT id FROM active_questions WHERE subject_id = ?${typeClause.sql}`;
   if (filter.passageId) {
     sql += ' AND passage_id = ?';
     params.push(filter.passageId);
@@ -274,7 +276,7 @@ export function pickWholePassages(
   const placeholders = effective.map(() => '?').join(', ');
   const passageRows = db
     .prepare(
-      `SELECT id FROM passages WHERE subject_id = ? AND type IN (${placeholders})
+      `SELECT id FROM active_passages WHERE subject_id = ? AND type IN (${placeholders})
        ORDER BY sort_order, id LIMIT ? OFFSET ?`,
     )
     .all(subjectId, ...effective, passageLimit, passageOffset) as Array<{ id: string }>;
@@ -282,7 +284,7 @@ export function pickWholePassages(
   const questionIds: string[] = [];
   for (const passageId of passageIds) {
     const rows = db
-      .prepare('SELECT id FROM questions WHERE passage_id = ? ORDER BY sort_order, id')
+      .prepare('SELECT id FROM active_questions WHERE passage_id = ? ORDER BY sort_order, id')
       .all(passageId) as Array<{ id: string }>;
     for (const row of rows) questionIds.push(row.id);
   }
@@ -299,14 +301,14 @@ export function pickPassagesRandom(
   const placeholders = effective.map(() => '?').join(', ');
   const rows = db
     .prepare(
-      `SELECT id FROM passages WHERE subject_id = ? AND type IN (${placeholders}) ORDER BY sort_order, id`,
+      `SELECT id FROM active_passages WHERE subject_id = ? AND type IN (${placeholders}) ORDER BY sort_order, id`,
     )
     .all(subjectId, ...effective) as Array<{ id: string }>;
   const passageIds = shuffle(rows.map((row) => row.id)).slice(0, passageCount);
   const questionIds: string[] = [];
   for (const passageId of passageIds) {
     const questions = db
-      .prepare('SELECT id FROM questions WHERE passage_id = ? ORDER BY sort_order, id')
+      .prepare('SELECT id FROM active_questions WHERE passage_id = ? ORDER BY sort_order, id')
       .all(passageId) as Array<{ id: string }>;
     for (const question of questions) questionIds.push(question.id);
   }
@@ -328,7 +330,7 @@ export function pickIds(
 ): string[] {
   if (filter.passageId) {
     const rows = db
-      .prepare('SELECT id FROM questions WHERE passage_id = ? ORDER BY sort_order, id LIMIT ?')
+      .prepare('SELECT id FROM active_questions WHERE passage_id = ? ORDER BY sort_order, id LIMIT ?')
       .all(filter.passageId, filter.limit) as Array<{ id: string }>;
     return rows.map((row) => row.id);
   }
@@ -339,8 +341,8 @@ export function pickIds(
     const sizes = db
       .prepare(
         `SELECT p.id AS id, p.sort_order AS sortOrder,
-                (SELECT COUNT(*) FROM questions q WHERE q.passage_id = p.id) AS cnt
-           FROM passages p
+                (SELECT COUNT(*) FROM active_questions q WHERE q.passage_id = p.id) AS cnt
+           FROM active_passages p
           WHERE p.subject_id = ? AND p.type IN (${filter.types.map(() => '?').join(', ')})
           ORDER BY p.sort_order, p.id`,
       )
@@ -356,7 +358,7 @@ export function pickIds(
     const questionIds: string[] = [];
     for (const passageId of chosen) {
       const rows = db
-        .prepare('SELECT id FROM questions WHERE passage_id = ? ORDER BY sort_order, id')
+        .prepare('SELECT id FROM active_questions WHERE passage_id = ? ORDER BY sort_order, id')
         .all(passageId) as Array<{ id: string }>;
       for (const row of rows) questionIds.push(row.id);
     }
@@ -384,70 +386,4 @@ function shuffle<T>(items: T[]): T[] {
     }
   }
   return copy;
-}
-
-// ---------------------------------------------------------------- 导入（写入）
-export interface UpsertQuestionInput {
-  id: string;
-  subjectId: SubjectId;
-  passageId: string | null;
-  type: QuestionType;
-  stem: string;
-  options: Option[];
-  answer: string[];
-  explanation: string | null;
-  source: string | null;
-  sortOrder: number;
-}
-
-const INSERT_SQL = `INSERT INTO questions
-  (id, subject_id, passage_id, type, stem, options, answer, explanation, manual_note, source, sort_order, created_at)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  ON CONFLICT(id) DO UPDATE SET
-    subject_id  = excluded.subject_id,
-    passage_id  = excluded.passage_id,
-    type        = excluded.type,
-    stem        = excluded.stem,
-    options     = excluded.options,
-    answer      = excluded.answer,
-    manual_note = COALESCE(NULLIF(TRIM(excluded.manual_note), ''), questions.manual_note),
-    explanation = CASE WHEN questions.ai_generated = 1 THEN questions.explanation
-      ELSE COALESCE(NULLIF(TRIM(excluded.explanation), ''), questions.explanation) END,
-    source      = excluded.source,
-    sort_order  = excluded.sort_order`;
-
-export function upsertMany(items: UpsertQuestionInput[], createdAt: string): number {
-  const statement = db.prepare(INSERT_SQL);
-  for (const item of items) {
-    statement.run(
-      item.id,
-      item.subjectId,
-      item.passageId,
-      item.type,
-      item.stem,
-      JSON.stringify(item.options),
-      JSON.stringify(item.answer),
-      item.explanation,
-      item.explanation,
-      item.source,
-      item.sortOrder,
-      createdAt,
-    );
-  }
-  return items.length;
-}
-
-export function listAllIds(subjectId: SubjectId): string[] {
-  const rows = db
-    .prepare('SELECT id FROM questions WHERE subject_id = ?')
-    .all(subjectId) as Array<{ id: string }>;
-  return rows.map((row) => row.id);
-}
-
-export function deleteByIds(ids: string[]): number {
-  if (ids.length === 0) return 0;
-  const statement = db.prepare('DELETE FROM questions WHERE id = ?');
-  let removed = 0;
-  for (const id of ids) removed += statement.run(id).changes;
-  return removed;
 }

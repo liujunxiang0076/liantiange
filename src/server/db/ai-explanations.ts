@@ -54,12 +54,15 @@ export function canReviewExplanation(userId: string, id: string): boolean {
 }
 
 /** 普通生成只填空缺，重新解析允许覆盖，均返回最终落库的版本。 */
-export function saveGeneratedExplanation(id: string, text: string, force: boolean): ExplanationData {
+export function saveGeneratedExplanation(id: string, text: string, force: boolean, answer: string[]): ExplanationData {
   db.prepare(`UPDATE questions SET manual_note = COALESCE(manual_note,
       CASE WHEN ai_generated = 0 THEN NULLIF(TRIM(explanation), '') END),
-    explanation = ?, ai_generated = 1
-    WHERE id = ? AND (? OR ${missingExplanation})`).run(text, id, force ? 1 : 0);
+    explanation = ?, ai_generated = 1, ai_review_required = 0
+    WHERE id = ? AND json(answer) = json(?) AND (? OR ${missingExplanation})`).run(text, id, JSON.stringify(answer), force ? 1 : 0);
   const row = getRow(id);
   if (!row) throw new AppError('NOT_FOUND', '题目不存在');
+  if (JSON.stringify(JSON.parse(row.answer)) !== JSON.stringify(answer)) {
+    throw new AppError('CONFLICT', '题库答案已更新，请重新生成解析');
+  }
   return toExplanation(row);
 }

@@ -74,7 +74,7 @@ export function perSubject(userId: string): SubjectStats[] {
   const subjects = db
     .prepare(
       `SELECT s.id AS subjectId, s.name AS name,
-              (SELECT COUNT(*) FROM questions q WHERE q.subject_id = s.id) AS questionCount
+              (SELECT COUNT(*) FROM active_questions q WHERE q.subject_id = s.id) AS questionCount
          FROM subjects s ORDER BY s.sort_order`,
     )
     .all() as SubjectAggRow[];

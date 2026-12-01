@@ -27,14 +27,14 @@ const { logs } = Astro.props;
             </div>
             <div class="flex items-center justify-between gap-2 text-tiny text-ink-2">
               <span>{dateTime(log.createdAt)}</span>
-              <span class="inline-flex items-center gap-1">
+              <span class="inline-flex min-w-0 items-center gap-1">
                 <span
                   class:list={[
                     'inline-block h-[6px] w-[6px] rounded-full',
                     log.status === 'ok' ? 'bg-correct' : 'bg-wrong',
                   ]}
                 />
-                {log.detail ?? log.status}
+                <span class="min-w-0 [overflow-wrap:anywhere]">{log.detail ?? log.status}</span>
               </span>
             </div>
           </li>

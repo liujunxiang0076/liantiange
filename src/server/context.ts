@@ -14,6 +14,7 @@ export interface AppEnv {
     /** sessions.id（token 哈希） */
     sessionId: string;
     requestId: string;
+    errorCategory?: string;
     ip: string;
   };
 }

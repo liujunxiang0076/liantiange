@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import react from '@astrojs/react';
+import { buildAppVersion } from './src/server/lib/release.ts';
 
 // Node standalone 按需加载页面。把任务接到服务启动入口，重启后无需等待首个 HTTP 请求。
 const adapter = node({ mode: 'standalone' });
@@ -9,7 +10,8 @@ const configureNode = adapter.hooks['astro:config:done'];
 adapter.hooks['astro:config:done'] = (context) => configureNode({
   ...context,
   setAdapter: (options) => context.setAdapter({
-    ...options, serverEntrypoint: fileURLToPath(new URL('./src/server/standalone.ts', import.meta.url)),
+    ...options, exports: [...options.exports, 'renderRequest', 'releaseVersion'],
+    serverEntrypoint: fileURLToPath(new URL('./src/server/standalone.ts', import.meta.url)),
   }),
 });
 adapter.hooks['astro:server:setup'] = async ({ server }) => {
@@ -30,6 +32,7 @@ export default defineConfig({
     host: true,
   },
   vite: {
+    define: { __LIANTIANGE_BUILD_VERSION__: JSON.stringify(buildAppVersion()) },
     ssr: {
       external: ['better-sqlite3'],
     },

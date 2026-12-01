@@ -203,7 +203,7 @@ export interface WrongBookState {
 export interface ExplanationData {
   explanation: string | null;
   aiGenerated: boolean;
-  notes?: { manual?: string; review?: string };
+  notes?: { manual?: string; review?: string; answerChanged?: boolean };
 }
 
 export interface AiExplanationStatus {

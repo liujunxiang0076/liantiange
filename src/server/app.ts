@@ -9,6 +9,8 @@
 import { Hono } from 'hono';
 import type { AppEnv } from './context.ts';
 import { serverErrorHandler } from './middleware/error.ts';
+import { requestLog, logEvent } from './lib/observability.ts';
+import { backupRoutes } from './routes/backup.ts';
 import { fail } from './respond.ts';
 import { attemptRoutes } from './routes/attempts.ts';
 import { adminAiRoutes } from './routes/admin-ai-explanations.ts';
@@ -34,7 +36,12 @@ export function createApp(): Hono<AppEnv> {
     const requestId = incoming && incoming.length > 0 ? incoming : crypto.randomUUID();
     c.set('requestId', requestId);
     c.header('x-request-id', requestId);
-    return next();
+    return requestLog.run({ requestId, started: performance.now() }, async () => {
+      await next();
+      if (c.res.status >= 400) {
+        logEvent(c.get('errorCategory') ?? `HTTP_${c.res.status}`, { status: c.res.status, method: c.req.method, route: c.req.routePath });
+      }
+    });
   });
 
   // ② 统一异常 → { data:null, error:{code,message} }
@@ -57,6 +64,7 @@ export function createApp(): Hono<AppEnv> {
   app.route('/api/exams', examRoutes);
   app.route('/api/stats', statsRoutes);
   app.route('/api/banks', bankRoutes);
+  app.route('/api/admin/backup', backupRoutes);
   app.route('/api/admin/ai-explanations', adminAiRoutes);
 
   return app;

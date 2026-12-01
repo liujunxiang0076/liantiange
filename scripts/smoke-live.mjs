@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import { readFileSync } from 'node:fs';
+import { releaseFile } from '../src/server/lib/release.ts';
+
 const base = URL.parse(process.argv[2]);
 if (
   process.argv.length !== 3 || !base ||
@@ -44,8 +47,9 @@ function apiData(response) {
 }
 
 await check('健康检查 GET /api/health', async () => {
-  const data = apiData(await request('/api/health'));
-  if (data.ok !== true || data.db !== 'up') throw new Error('HTTP 200，数据库健康检查未通过');
+  const response = await request('/api/health');
+  const data = apiData(response);
+  if (data.ok !== true || !data.requestId || data.requestId !== response.headers.get('x-request-id')) throw new Error('HTTP 200，数据库健康检查未通过');
   return 'HTTP 200，数据库可读';
 });
 
@@ -103,4 +107,13 @@ await check('普通账号 GET /admin/banks', async () => {
     throw new Error('重定向响应中含有题库管理页正文');
   }
   return `HTTP ${status}，重定向到同源首页 /`;
+});
+
+await check('题库内容 GET /api/banks/version', async () => {
+  const { bank } = JSON.parse(readFileSync(releaseFile, 'utf8'));
+  const actual = apiData(await getWithSession('/api/banks/version'));
+  if (actual.total !== bank.total || actual.digest !== bank.digest) {
+    throw new Error(`BANK_MISMATCH 期望 ${bank.total}/${bank.digest}，实为 ${actual.total}/${actual.digest}`);
+  }
+  return `${actual.total} 题，SHA-256 ${actual.digest}`;
 });

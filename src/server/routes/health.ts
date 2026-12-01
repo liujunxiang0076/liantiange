@@ -3,25 +3,18 @@
  */
 import { Hono } from 'hono';
 import { pingDatabase } from '../db/index.ts';
-import { nowIso } from '../lib/time.ts';
 import { ok } from '../respond.ts';
 import type { AppEnv } from '../context.ts';
 
 export const healthRoutes = new Hono<AppEnv>();
 
 healthRoutes.get('/', (c) => {
-  let dbOk = false;
-  let dbError: string | null = null;
+  c.header('Cache-Control', 'no-store');
+  let available = false;
   try {
-    dbOk = pingDatabase();
-  } catch (error) {
-    dbError = error instanceof Error ? error.message : String(error);
+    available = pingDatabase();
+  } catch {
+    c.set('errorCategory', 'DATABASE_UNAVAILABLE');
   }
-  return ok(c, {
-    ok: dbOk,
-    db: dbOk ? 'up' : 'down',
-    dbError,
-    time: nowIso(),
-    version: '1.0.0',
-  });
+  return ok(c, { ok: available, requestId: c.get('requestId') }, available ? 200 : 503);
 });

@@ -8,15 +8,14 @@
  *   待补充 0
  */
 import path from 'node:path';
-import { readJsonFile, projectRoot } from './lib/io.mjs';
-import { writeManifest } from './lib/manifest.mjs';
+import { readJsonFile, writeJsonFile, projectRoot } from './lib/io.mjs';
+import { isDeepStrictEqual } from 'node:util';
+import { buildManifest } from './lib/manifest.mjs';
+import { readBankSources, sourceSummary, checkReleaseCounts } from './lib/bank-source.mjs';
+import { buildAppVersion, releaseFile } from '../src/server/lib/release.ts';
 import { BANK_EXPECTATION, PENDING_BANK_GROUPS, PENDING_TOTAL, TYPE_META } from '../src/shared/constants.ts';
 
 const ROOT = projectRoot();
-const BANK_FILES = {
-  autocontrol: path.join(ROOT, 'data', 'banks', 'autocontrol.json'),
-  english4: path.join(ROOT, 'data', 'banks', 'english4.json'),
-};
 const PENDING_FILE = path.join(ROOT, 'data', 'pending', 'english4-no-answer.json');
 
 const problems = [];
@@ -39,6 +38,7 @@ function checkQuestions(subjectId, questions) {
   const ids = new Set();
   const sortOrders = new Set();
   for (const question of questions) {
+    if (question.subjectId !== subjectId) fail(`题目 ${question.id} 科目与来源不符`);
     if (!question.id) fail(`${subjectId}：存在没有 id 的题目`);
     if (ids.has(question.id)) fail(`${subjectId}：题目 id 重复 ${question.id}`);
     ids.add(question.id);
@@ -72,6 +72,7 @@ function checkQuestions(subjectId, questions) {
 function checkPassages(subjectId, passages, questions) {
   const passageIds = new Set();
   for (const passage of passages) {
+    if (passage.subjectId !== subjectId) fail(`篇章 ${passage.id} 科目与来源不符`);
     if (passageIds.has(passage.id)) fail(`${subjectId}：篇章 id 重复 ${passage.id}`);
     passageIds.add(passage.id);
     if (!passage.content || passage.content.trim().length === 0) {
@@ -92,14 +93,18 @@ function checkPassages(subjectId, passages, questions) {
 }
 
 async function main() {
-  const autocontrol = await readJsonFile(BANK_FILES.autocontrol);
-  const english4 = await readJsonFile(BANK_FILES.english4);
+  const [autocontrol, english4] = readBankSources();
   const pending = await readJsonFile(PENDING_FILE);
 
   // ---- 结构校验
   checkQuestions('autocontrol', autocontrol.questions);
   checkQuestions('english4', english4.questions);
+  checkPassages('autocontrol', autocontrol.passages, autocontrol.questions);
   checkPassages('english4', english4.passages, english4.questions);
+  for (const field of ['passages', 'questions']) {
+    const ids = [...autocontrol[field], ...english4[field]].map(row => row.id);
+    if (new Set(ids).size !== ids.length) fail(`${field} 在两科中存在重复 ID`);
+  }
 
   const acQuestions = autocontrol.questions;
   const enQuestions = english4.questions;
@@ -204,10 +209,13 @@ async function main() {
     process.exit(1);
   }
 
-  const manifestFile = await writeManifest();
-  console.log(
-    `[verify-banks] 校验通过（${acTotal + enTotal} 题 + 待补充 ${pendingTotal} 题）；manifest → ${path.relative(ROOT, manifestFile)}`,
-  );
+  const declared = await readJsonFile(path.join(ROOT, 'data/banks/manifest.json'));
+  if (!isDeepStrictEqual(declared, buildManifest())) throw new Error('签入的题库清单与九类题量约定不符');
+  const bank = sourceSummary([autocontrol, english4]);
+  checkReleaseCounts(bank);
+  const output = process.argv[2] ?? releaseFile;
+  await writeJsonFile(output, { format: 1, appVersion: buildAppVersion(), bank });
+  console.log(`[verify-banks] ${bank.total} 题、英语 ${bank.englishPassages} 篇，SHA-256 ${bank.digest} → ${output}`);
 }
 
 main().catch((error) => {

@@ -24,6 +24,7 @@ const annotations = listExplanationAnnotations();
             <p class="text-tiny text-ink-2">{item.id} · 题库标注 {item.answer.join('、')}</p>
             <p>{item.stem}</p>
             {item.notes?.manual && <p class="text-ink-2">人工说明 · {item.notes.manual}</p>}
+            {item.notes?.answerChanged && <p class="text-ink-2">待复核 · 此 AI 解析按旧标准答案生成。</p>}
             {item.notes?.review && <p class="text-ink-2">待复核 · {item.notes.review}</p>}
           </article>
         ))}

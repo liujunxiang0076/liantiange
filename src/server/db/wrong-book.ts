@@ -114,6 +114,7 @@ interface WrongItemRow {
   explanation: string | null;
   ai_generated: number;
   manual_note: string | null;
+  ai_review_required: number;
   question_id: string;
   type: QuestionType;
   subject_id: SubjectId;
@@ -157,7 +158,7 @@ export function list(filter: WrongFilter): { items: WrongItem[]; total: number }
   const rows = db
     .prepare(
       `SELECT w.question_id AS question_id, q.type AS type, q.subject_id AS subject_id,
-              q.options, q.answer, q.explanation, q.ai_generated, q.manual_note,
+              q.options, q.answer, q.explanation, q.ai_generated, q.manual_note, q.ai_review_required,
               (SELECT a.user_answer FROM attempts a
                 WHERE a.user_id = w.user_id AND a.question_id = w.question_id
                   AND a.is_correct = 0 AND a.user_answer != '[]'
