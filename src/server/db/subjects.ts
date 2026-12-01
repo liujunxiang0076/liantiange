@@ -58,7 +58,8 @@ function typeAggregates(subjectId: SubjectId, userId: string): AggregateRow[] {
               COUNT(*) AS total,
               SUM(CASE WHEN a.question_id IS NULL THEN 0 ELSE 1 END) AS attempted
          FROM questions q
-         LEFT JOIN (SELECT DISTINCT question_id FROM attempts WHERE user_id = ?) a
+         LEFT JOIN (SELECT DISTINCT question_id FROM attempts
+                     WHERE user_id = ? AND json_array_length(user_answer) > 0) a
                 ON a.question_id = q.id
         WHERE q.subject_id = ?
         GROUP BY q.type`,
@@ -72,7 +73,7 @@ function accuracy(subjectId: SubjectId, userId: string): AccuracyRow {
       `SELECT COUNT(*) AS total, COALESCE(SUM(a.is_correct), 0) AS correct
          FROM attempts a
          JOIN questions q ON q.id = a.question_id
-        WHERE a.user_id = ? AND q.subject_id = ?`,
+        WHERE a.user_id = ? AND q.subject_id = ? AND json_array_length(a.user_answer) > 0`,
     )
     .get(userId, subjectId) as AccuracyRow | undefined;
   return { total: row?.total ?? 0, correct: row?.correct ?? 0 };

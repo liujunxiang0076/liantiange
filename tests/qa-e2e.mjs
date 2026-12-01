@@ -414,6 +414,7 @@ await check('E23 考试中：刷新后答案仍在、倒计时在走、交卷确
   assert(draft && draft.includes(firstQuestion.id), `选答案后应写本地草稿，实际 ${draft}`);
 
   // 刷新 → 答案仍在
+  page.once('dialog', dialog => dialog.accept());
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('[aria-label="选项"]', { timeout: 5000 });
   const restored = await optionLocator().first().evaluate((element) => element.getAttribute('aria-pressed'));
@@ -444,9 +445,12 @@ await check('E23 考试中：刷新后答案仍在、倒计时在走、交卷确
 // ============================================================================
 // 科目卡根据该科进度直接续答或打开专项抽屉。
 async function checkSubjectCardAction() {
-  const actions = page.locator('section[aria-label="科目"] article').locator('button, a');
-  assert((await actions.count()) === 2, '两张科目卡都应有练习入口');
-  const action = actions.first();
+  const cards = page.locator('section[aria-label="科目"] article');
+  assert((await cards.count()) === 2, '首页应展示两张科目卡');
+  for (const card of await cards.all()) {
+    assert((await card.locator('button[data-open-sheet]').count()) === 1, '每科均可选择专项');
+  }
+  const action = cards.first().locator('button, a').first();
   const href = await action.getAttribute('href');
   if (href) {
     assert(/^\/practice\?group=.+/.test(href), '续练链接应包含原组 ID');

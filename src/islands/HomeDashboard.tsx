@@ -6,8 +6,7 @@
  * 科目卡与「继续上次练习」条由 index.astro 直接 SSR（零 JS，首屏即有真实数字）。
  */
 import { useCallback, useEffect, useState } from 'react';
-import type { SubjectId, SubjectWithCounts } from '../shared/types.ts';
-import { apiPost, errorMessage } from '../lib/api.ts';
+import type { PracticeGroupDTO, SubjectId, SubjectWithCounts } from '../shared/types.ts';
 import { percent } from '../lib/format.ts';
 import { useCountUp } from '../lib/motion.ts';
 import { STORAGE_KEYS, hasKey, writeJson } from '../lib/storage.ts';
@@ -25,12 +24,11 @@ export interface HomeDashboardProps {
   /** null = 统计查询失败（降级为「—」+ 一行提示，不影响开刷） */
   today: HomeStats | null;
   subjects: SubjectWithCounts[];
+  groups: PracticeGroupDTO[];
 }
 
-export function HomeDashboard({ today, subjects }: HomeDashboardProps): JSX.Element {
+export function HomeDashboard({ today, subjects, groups }: HomeDashboardProps): JSX.Element {
   const [sheetSubject, setSheetSubject] = useState<SubjectId | null>(null);
-  const [starting, setStarting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [shouldAnimate] = useState(() => {
     if (typeof window === 'undefined') return false;
     return !hasKey(STORAGE_KEYS.seenHome());
@@ -54,7 +52,6 @@ export function HomeDashboard({ today, subjects }: HomeDashboardProps): JSX.Elem
       const value = trigger.dataset.openSheet;
       if (value === 'autocontrol' || value === 'english4') {
         event.preventDefault();
-        setError(null);
         setSheetSubject(value);
       }
     };
@@ -63,27 +60,6 @@ export function HomeDashboard({ today, subjects }: HomeDashboardProps): JSX.Elem
   }, []);
 
   const closeSheet = useCallback(() => setSheetSubject(null), []);
-
-  const startGroup = useCallback(
-    async (subjectId: SubjectId, type: string, passageId: string | null) => {
-      setStarting(true);
-      setError(null);
-      try {
-        const payload = await apiPost<{ group: { id: string } }>('/api/practice/groups', {
-          subjectId,
-          type,
-          mode: 'special',
-          limit: 20,
-          ...(passageId ? { passageId } : {}),
-        });
-        window.location.assign(`/practice?group=${payload.group.id}`);
-      } catch (caught) {
-        setError(errorMessage(caught));
-        setStarting(false);
-      }
-    },
-    [],
-  );
 
   const activeSubject = subjects.find((subject) => subject.id === sheetSubject) ?? null;
 
@@ -123,9 +99,7 @@ export function HomeDashboard({ today, subjects }: HomeDashboardProps): JSX.Elem
         {activeSubject ? (
           <TopicSheet
             subject={activeSubject}
-            busy={starting}
-            error={error}
-            onStart={(type, passageId) => void startGroup(activeSubject.id, type, passageId)}
+            groups={groups}
           />
         ) : null}
       </BottomSheet>

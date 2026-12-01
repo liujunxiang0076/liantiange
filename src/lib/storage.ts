@@ -75,11 +75,11 @@ export interface LocalProgress {
   cursor: number;
 }
 
-export function readProgress(groupId: string): LocalProgress {
-  const value = readJson<LocalProgress>(STORAGE_KEYS.progress(groupId), { answers: {}, cursor: 0 });
+export function readProgress(groupId: string, fallbackCursor = 0): LocalProgress {
+  const value = readJson<LocalProgress>(STORAGE_KEYS.progress(groupId), { answers: {}, cursor: fallbackCursor });
   return {
     answers: value.answers && typeof value.answers === 'object' ? value.answers : {},
-    cursor: Number.isFinite(value.cursor) ? value.cursor : 0,
+    cursor: Number.isFinite(value.cursor) ? value.cursor : fallbackCursor,
   };
 }
 

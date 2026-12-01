@@ -45,7 +45,8 @@ const STATUS_OPTIONS = [
 ];
 
 function masteryProgress(item: WrongItem): string {
-  return `${Math.min(item.consecutiveCorrect, MASTER_CONSECUTIVE_CORRECT)}/${MASTER_CONSECUTIVE_CORRECT}`;
+  if (item.masteredAt) return '已掌握';
+  return `待复习 · 连对 ${item.consecutiveCorrect}/${MASTER_CONSECUTIVE_CORRECT}`;
 }
 
 function WrongDetails({ item }: { item: WrongItem }): JSX.Element {
@@ -230,7 +231,7 @@ export function WrongBoard({ initialTab, initialCount, aiEnabled }: WrongBoardPr
         </div>
 
         {tab === 'wrong' ? (
-          <p className="text-tiny text-ink-2">连续答对 {MASTER_CONSECUTIVE_CORRECT} 次才算掌握</p>
+          <p className="text-tiny text-ink-2">错题重练时连续答对 {MASTER_CONSECUTIVE_CORRECT} 次即标为已掌握，再次答错会重新计数。</p>
         ) : null}
 
         {/* 桌面端：主按钮在筛选行右侧（不浮在页面底部） */}
@@ -280,10 +281,7 @@ export function WrongBoard({ initialTab, initialCount, aiEnabled }: WrongBoardPr
                         <>
                           <span className="text-wrong">错 {wrongItem.wrongCount} 次</span>
                           <span>{relativeTime(wrongItem.lastWrongAt)}</span>
-                          <span className="ml-auto text-right">
-                            {wrongItem.masteredAt ? '已掌握' : '待复习'}
-                            <span className="block tabular-nums">连续答对 {masteryProgress(wrongItem)}</span>
-                          </span>
+                          <span className="ml-auto text-right tabular-nums">{masteryProgress(wrongItem)}</span>
                         </>
                       ) : (
                         <>
@@ -314,7 +312,6 @@ export function WrongBoard({ initialTab, initialCount, aiEnabled }: WrongBoardPr
                       <th className="py-2 text-right font-normal">错误次数</th>
                       <th className="py-2 text-right font-normal">最近做错</th>
                       <th className="py-2 text-right font-normal">状态</th>
-                      <th className="py-2 text-right font-normal">连续答对</th>
                     </>
                   ) : (
                     <>
@@ -341,9 +338,6 @@ export function WrongBoard({ initialTab, initialCount, aiEnabled }: WrongBoardPr
                           </td>
                           <td className="py-2 text-right text-ink-2">
                             {relativeTime(wrongItem.lastWrongAt)}
-                          </td>
-                          <td className="py-2 text-right text-ink-2">
-                            {wrongItem.masteredAt ? '已掌握' : '待复习'}
                           </td>
                           <td className="py-2 text-right tabular-nums text-ink-2">
                             {masteryProgress(wrongItem)}

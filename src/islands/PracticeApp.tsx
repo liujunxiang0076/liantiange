@@ -16,14 +16,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   AttemptResult,
   PracticeGroupDetail,
+  PracticeGroupDTO,
   QuestionDTO,
-  QuestionType,
   SubjectWithCounts,
 } from '../shared/types.ts';
 import { TYPE_META } from '../shared/constants.ts';
 import { apiGet, apiPost, errorMessage } from '../lib/api.ts';
 import { useAsync } from '../lib/useAsync.ts';
+import { useMedia } from '../lib/useMedia.ts';
 import { clearProgress, readProgress, saveProgress } from '../lib/storage.ts';
+import { TopicSheet } from './TopicSheet.tsx';
 import { ActionBar, BarButton } from './ui/ActionBar.tsx';
 import { BottomSheet } from './ui/BottomSheet.tsx';
 import { ErrorLine } from './ui/ErrorLine.tsx';
@@ -49,7 +51,8 @@ type Status = 'loading' | 'ready' | 'empty' | 'error';
 const CONTAINER = 'max-w-[1240px]';
 
 interface ResumeResponse {
-  group: { id: string } | null;
+  group: PracticeGroupDTO | null;
+  groups: PracticeGroupDTO[];
 }
 
 interface FavoriteListResponse {
@@ -68,6 +71,8 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [finishing, setFinishing] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [topicsOpen, setTopicsOpen] = useState(false);
+  const closeTopics = useCallback(() => setTopicsOpen(false), []);
   const [passageOpen, setPassageOpen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const startedAtRef = useRef<number>(Date.now());
@@ -76,6 +81,14 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
   const total = questions.length;
   const current = questions[index] ?? null;
   const currentResult = current ? (detail?.results[current.id] ?? null) : null;
+  const wide = useMedia('(min-width: 1100px)');
+  const topics = useAsync(async (signal) => {
+    const [subjects, resume] = await Promise.all([
+      apiGet<{ items: SubjectWithCounts[] }>('/api/subjects', signal),
+      apiGet<ResumeResponse>('/api/practice/resume', signal),
+    ]);
+    return { subjects: subjects.items, groups: resume.groups };
+  }, [], { enabled: status === 'ready' && (wide || topicsOpen), skipIfData: true });
 
   // ---------- 载入练习组 ----------
   useEffect(() => {
@@ -96,7 +109,7 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
           return;
         }
         const payload = await apiGet<PracticeGroupDetail>(
-          `/api/practice/groups/${gid}`,
+          `/api/practice/groups/${encodeURIComponent(gid)}`,
           controller.signal,
         );
         if (!active) return;
@@ -105,8 +118,10 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
           return;
         }
         setDetail(payload);
-        const local = readProgress(payload.group.id);
+        const local = readProgress(payload.group.id, payload.group.cursor);
         let start = payload.group.cursor;
+        const savedQuestion = payload.questions[local.cursor];
+        if (savedQuestion && !payload.results[savedQuestion.id]) start = local.cursor;
         if (!payload.questions[start]) {
           // 已提交最后一题但前面有跳题时，从第一道未答题继续。
           start = Math.max(0, payload.questions.findIndex((item) => !payload.results[item.id]));
@@ -114,6 +129,11 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
         if (questionId) {
           const found = payload.questions.findIndex((item) => item.id === questionId);
           if (found >= 0) start = found;
+        }
+        if (!groupId) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('group', payload.group.id);
+          window.history.replaceState(window.history.state, '', url);
         }
         setIndex(start);
         const target = payload.questions[start];
@@ -256,6 +276,8 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
       setIndex(bounded);
       setSubmitError(null);
       const local = readProgress(detail.group.id);
+      local.cursor = bounded;
+      saveProgress(detail.group.id, local);
       const target = questions[bounded];
       setSelected(target ? (local.answers[target.id] ?? []) : []);
     },
@@ -272,13 +294,14 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
 
   // ---------- 键盘（桌面）：A–E / T F 选择，Enter 下一题 ----------
   useEffect(() => {
-    if (status !== 'ready') return undefined;
+    if (status !== 'ready' || topicsOpen || sheetOpen) return undefined;
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target;
       if (target instanceof HTMLElement) {
         const tag = target.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
+            (event.key === 'Enter' && target.closest('button, a'))) return;
       }
       if (event.key === 'Enter') {
         event.preventDefault();
@@ -298,7 +321,7 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [status, current, currentResult, onSelect, goNext]);
+  }, [status, topicsOpen, sheetOpen, current, currentResult, onSelect, goNext]);
 
   // ---------- 收藏 ----------
   const toggleFavorite = useCallback(async () => {
@@ -353,8 +376,6 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
     });
     return out;
   }, [questions, detail]);
-
-  const answeredIds = useMemo(() => new Set(detail?.answeredQuestionIds ?? []), [detail]);
 
   const currentPassage = useMemo(() => {
     if (!current?.passageId || !detail) return null;
@@ -443,29 +464,28 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
 
   const needsSubmit = current.type === 'multiple' && currentResult === null;
 
+  function topicChooser(compact = false) {
+    if (topics.error) return <ErrorLine message={errorMessage(topics.error)} onRetry={topics.retry} />;
+    if (!topics.data || !detail) return <p className="p-2 text-aux text-ink-2">正在加载专项…</p>;
+    return (
+      <PracticeTopics
+        {...topics.data}
+        currentGroup={detail.group}
+        compact={compact}
+        disabled={submitting || finishing}
+      />
+    );
+  }
+
   return (
     <ExplanationProvider enabled={aiEnabled}>
       <div className={`mx-auto w-full ${CONTAINER}`}>
         <div className="flex flex-col gap-4 lg:flex-row lg:gap-6 lg:py-4">
           {/* 左：题型切换（≥1100 常驻，解决「换题型必须回首页」） */}
           <aside className="hidden lg:block lg:w-[200px] lg:shrink-0">
-            <PracticeSidebar
-              subjectId={detail.group.subjectId}
-              currentType={detail.group.type}
-              onSwitch={(subjectId, type) => {
-                if (!window.confirm(`切换到「${TYPE_META[type].label}」会放弃当前这一组的进度，确定？`)) {
-                  return;
-                }
-                void apiPost<{ group: { id: string } }>('/api/practice/groups', {
-                  subjectId,
-                  type,
-                  mode: 'special',
-                  limit: 20,
-                })
-                  .then((payload) => window.location.assign(`/practice?group=${payload.group.id}`))
-                  .catch((caught: unknown) => window.alert(errorMessage(caught)));
-              }}
-            />
+            <div className="sticky top-[calc(52px+var(--safe-t))] max-h-[calc(100dvh-140px)] overflow-y-auto rounded-card border border-line p-2">
+              {!topicsOpen && topicChooser(true)}
+            </div>
           </aside>
 
           {/* 篇章：≥1100 常驻；<1100 折叠在题目区上方 */}
@@ -478,11 +498,12 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
           {/* 中：题目 */}
           <div className="min-w-0 flex-1 lg:max-w-[720px]">
             <ProgressHeader
-              answered={answeredIds.size}
+              answered={detail.answeredQuestionIds.length}
               total={total}
               topLabel={topLabel}
               sectionLabel={sectionLabel}
               onOpenSheet={() => setSheetOpen(true)}
+              onOpenTopics={() => setTopicsOpen(true)}
             />
 
             {currentPassage ? (
@@ -540,13 +561,13 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
             <aside className="hidden lg:block lg:w-[220px] lg:shrink-0">
               <div className="sticky top-[calc(52px+var(--safe-t))] rounded-card border border-line bg-white p-4">
                 <p className="mb-2 text-tiny text-ink-2">
-                  答题卡 {answeredIds.size}/{total}
+                  答题卡 {detail.answeredQuestionIds.length}/{total}
                 </p>
                 <div className="max-h-[calc(100dvh-260px)] overflow-y-auto">
                   <AnswerSheet
                     sections={sections}
                     index={index}
-                    answeredIds={answeredIds}
+                    results={detail.results}
                     questionIds={questionIds}
                     onPick={goTo}
                   />
@@ -581,7 +602,7 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
         <AnswerSheet
           sections={sections}
           index={index}
-          answeredIds={answeredIds}
+          results={detail.results}
           questionIds={questionIds}
           onPick={(nextIndex) => {
             goTo(nextIndex);
@@ -589,68 +610,46 @@ export function PracticeApp({ groupId, questionId, aiEnabled }: PracticeAppProps
           }}
         />
       </BottomSheet>
+      <BottomSheet open={topicsOpen} onClose={closeTopics} title="换专项">
+        {topicChooser()}
+      </BottomSheet>
     </ExplanationProvider>
   );
 }
 
-/** 左侧题型切换（桌面 ≥1100）：切换 = 丢弃当前组新建一组，需二次确认 */
-function PracticeSidebar({
-  subjectId,
-  currentType,
-  onSwitch,
+function PracticeTopics({
+  subjects, groups, currentGroup, compact, disabled,
 }: {
-  subjectId: string;
-  currentType: string | null;
-  onSwitch: (subjectId: 'autocontrol' | 'english4', type: QuestionType) => void;
+  subjects: SubjectWithCounts[];
+  groups: PracticeGroupDTO[];
+  currentGroup: PracticeGroupDTO;
+  compact: boolean;
+  disabled: boolean;
 }): JSX.Element {
-  const { data, loading } = useAsync<{ items: SubjectWithCounts[] }>(
-    (signal) => apiGet('/api/subjects', signal),
-    [],
-  );
-
-  if (loading) {
-    return (
-      <div className="flex flex-col gap-2 rounded-card border border-line bg-white p-4">
-        <Skeleton height="16px" width="60%" />
-        <Skeleton height="36px" />
-        <Skeleton height="36px" />
-      </div>
-    );
-  }
-
-  const subjects = data?.items ?? [];
+  const [subjectId, setSubjectId] = useState<string>(currentGroup.subjectId);
+  const subject = subjects.find((item) => item.id === subjectId);
   return (
-    <div className="sticky top-[calc(52px+var(--safe-t))] flex flex-col gap-2">
-      <p className="px-1 text-tiny text-ink-2">切换专项</p>
-      {subjects.map((subject) => (
-        <section
-          key={subject.id}
-          className="rounded-card border border-line bg-white p-2"
-          aria-label={subject.name}
+    <div className="flex flex-col gap-2">
+      <label className="flex flex-col gap-1 text-tiny text-ink-2">
+        专项科目
+        <select
+          value={subjectId}
+          onChange={(event) => setSubjectId(event.target.value)}
+          className="min-h-[44px] rounded-control border border-line bg-white px-2 text-aux text-ink"
         >
-          <p className="px-2 py-1 text-tiny text-ink-2">{subject.name}</p>
-          <ul className="flex flex-col">
-            {subject.byType.map((row) => {
-              const active = subject.id === subjectId && row.type === currentType;
-              return (
-                <li key={row.type}>
-                  <button
-                    type="button"
-                    onClick={() => onSwitch(subject.id as 'autocontrol' | 'english4', row.type)}
-                    aria-current={active ? 'true' : undefined}
-                    className={`flex min-h-[44px] w-full items-center justify-between rounded-control px-2 text-aux transition-colors duration-tap ${
-                      active ? 'bg-brand-soft font-medium text-brand' : 'text-ink active:bg-surface-2'
-                    }`}
-                  >
-                    <span>{row.label}</span>
-                    <span className="text-tiny tabular-nums text-ink-2">{row.total}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
+          {subjects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select>
+      </label>
+      {subject && (
+        <TopicSheet
+          key={subject.id}
+          subject={subject}
+          groups={groups}
+          compact={compact}
+          currentGroup={currentGroup}
+          disabled={disabled}
+        />
+      )}
     </div>
   );
 }

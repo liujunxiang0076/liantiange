@@ -76,12 +76,11 @@ practiceRoutes.post('/groups', async (c) => {
     origin = 'practice';
     questionIds = favoritesDb.listIds(userId, limit, body.subjectId);
   } else {
-    questionIds = questionsDb.pickIds({
+    questionIds = questionsDb.pickPracticeIds({
       subjectId: body.subjectId,
       types,
       passageId,
       limit,
-      offset: 0,
       mode: body.mode === 'random' ? 'random' : 'sequential',
       userId,
       excludeRecent: body.excludeRecent ?? true,
@@ -106,11 +105,11 @@ practiceRoutes.post('/groups', async (c) => {
   return ok(c, { group: practiceGroupsDb.toDTO(group), ...payload }, 201);
 });
 
-/** GET /api/practice/resume —— 最近未完成组（继续上次练习） */
+/** GET /api/practice/resume —— 最近一组和所有可继续的练习（按最近活动排序） */
 practiceRoutes.get('/resume', (c) => {
   const userId = requireUserId(c);
-  const row = practiceGroupsDb.latestUnfinished(userId);
-  return ok(c, { group: row ? practiceGroupsDb.toDTO(row) : null });
+  const groups = practiceGroupsDb.listUnfinished(userId).map(practiceGroupsDb.toDTO);
+  return ok(c, { group: groups[0] ?? null, groups });
 });
 
 /** GET /api/practice/groups/:id —— 刷新/重回恢复 */
@@ -195,5 +194,12 @@ practiceRoutes.get('/groups/:id/result', (c) => {
     usedSec: firstAnswer && endAt ? diffSeconds(firstAnswer.created_at, endAt) : 0,
     outcomes,
   });
+  if (group.type && group.mode !== 'wrong' && group.mode !== 'favorite') {
+    result.nextPractice = {
+      type: group.type,
+      mode: group.mode,
+      limit: Math.min(group.total, MAX_PAGE_SIZE),
+    };
+  }
   return ok(c, result);
 });

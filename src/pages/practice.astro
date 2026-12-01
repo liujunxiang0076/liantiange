@@ -15,6 +15,9 @@ if (!user) {
 
 const groupId = Astro.url.searchParams.get('group');
 const questionId = Astro.url.searchParams.get('question');
+// 浏览器可在答题组件加载期间并行取题，减少首屏骨架停留时间。
+const preload = groupId ? `/api/practice/groups/${encodeURIComponent(groupId)}` : '/api/practice/resume';
+Astro.response.headers.append('Link', `<${preload}>; rel=preload; as=fetch; crossorigin=anonymous`);
 ---
 
 <AppLayout title="答题 · 练题阁" wide>

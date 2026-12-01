@@ -222,6 +222,40 @@ export function ExamApp(): JSX.Element {
     void submit(true);
   }, [submit]);
 
+  useEffect(() => {
+    if (phase !== 'taking') return;
+    // 浏览器接管刷新、后退和关闭标签页时的文案，站内链接可给出具体原因。
+    const beforeUnload = (event: BeforeUnloadEvent) => {
+      if (submittedRef.current) return;
+      event.preventDefault();
+      event.returnValue = '离开后考试仍会继续计时';
+    };
+    const onLink = (event: MouseEvent) => {
+      const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+      if (modified || event.defaultPrevented || event.button !== 0 || submittedRef.current) return;
+      const link = event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>('a[href]:not([download])')
+        : null;
+      if (!link || (link.target && link.target !== '_self')) return;
+      const here = window.location;
+      if (link.hash && link.origin === here.origin && link.pathname === here.pathname && link.search === here.search) return;
+      if (!window.confirm('离开后考试仍会继续计时。确定离开吗？')) {
+        event.preventDefault();
+        return;
+      }
+      window.removeEventListener('beforeunload', beforeUnload);
+    };
+    const listen = () => window.addEventListener('beforeunload', beforeUnload);
+    listen();
+    window.addEventListener('pageshow', listen);
+    document.addEventListener('click', onLink);
+    return () => {
+      window.removeEventListener('pageshow', listen);
+      window.removeEventListener('beforeunload', beforeUnload);
+      document.removeEventListener('click', onLink);
+    };
+  }, [phase]);
+
   // ---------- 渲染 ----------
   if (phase === 'loading') {
     return (
