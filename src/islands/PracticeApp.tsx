@@ -234,11 +234,12 @@ export function PracticeApp({ groupId, questionId }: PracticeAppProps): JSX.Elem
     try {
       const payload = await apiPost<{ resultUrl: string }>(
         `/api/practice/groups/${detail.group.id}/finish`,
+        {},
       );
       clearProgress(detail.group.id);
       window.location.assign(payload.resultUrl);
     } catch (caught) {
-      setSubmitError(errorMessage(caught));
+      setSubmitError(`${errorMessage(caught)}。已提交的答案已保存，请再次点击「看结果」。`);
       setFinishing(false);
     }
   }, [detail, finishing]);

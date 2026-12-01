@@ -118,7 +118,7 @@ test('建组 → 判分 → 错题本 → 结果页', async (t) => {
     assert.ok(item.wrongCount >= 1);
   }
 
-  const finished = await call(`/api/practice/groups/${group.id}/finish`, { method: 'POST' });
+  const finished = await call(`/api/practice/groups/${group.id}/finish`, { method: 'POST', body: '{}' });
   assert.equal(finished.status, 200);
   assert.ok(finished.payload.data.resultUrl.includes('/result?group='));
 
