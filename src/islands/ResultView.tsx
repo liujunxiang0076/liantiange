@@ -58,10 +58,12 @@ function TypeTable({ rows, withScore }: { rows: ResultByTypeRow[]; withScore: bo
 
 function WrongList({
   items,
-  groupId,
+  onReview,
+  busy,
 }: {
   items: ResultWrongItem[];
-  groupId: string | null;
+  onReview?: (id: string) => void;
+  busy: boolean;
 }): JSX.Element {
   if (items.length === 0) {
     // 空状态左对齐（不悬在页面中间）；调用方负责同时隐藏「点错题重看」提示
@@ -82,13 +84,13 @@ function WrongList({
         );
         return (
           <li key={item.questionId}>
-            {groupId ? (
-              <a
-                href={`/practice?group=${groupId}&question=${item.questionId}`}
-                className="block min-h-[48px] px-4 py-2 transition-colors duration-tap active:bg-surface-2"
+            {onReview ? (
+              <button
+                type="button" disabled={busy} onClick={() => onReview(item.questionId)}
+                className="block w-full text-left min-h-[48px] px-4 py-2 transition-colors duration-tap active:bg-surface-2"
               >
                 {content}
-              </a>
+              </button>
             ) : (
               <div className="px-4 py-2">{content}</div>
             )}
@@ -132,7 +134,7 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
     };
   }, [kind, id, reloadKey]);
 
-  const retryWrong = useCallback(async () => {
+  const retryWrong = useCallback(async (questionId?: string) => {
     if (!data) return;
     setRetrying(true);
     setRetryError(null);
@@ -140,6 +142,7 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
       const payload = await apiPost<{ group: { id: string } }>('/api/practice/groups', {
         subjectId: data.subjectId,
         mode: 'wrong',
+        questionId,
         limit: 20,
       });
       window.location.assign(`/practice?group=${payload.group.id}`);
@@ -227,13 +230,13 @@ export function ResultView({ kind, id }: ResultViewProps): JSX.Element {
           <h2 className="text-aux font-medium text-ink">
             错题（{data.wrongItems.length}）
           </h2>
-          <WrongList items={data.wrongItems} groupId={groupId} />
+          <WrongList items={data.wrongItems} onReview={groupId ? retryWrong : undefined} busy={retrying} />
           {groupId && data.wrongItems.length > 0 ? (
-            <p className="text-tiny text-ink-2">点任意错题可回答题页重看（可再答一次）</p>
+            <p className="text-tiny text-ink-2">点任意错题可单独重答，原练习结果保留</p>
           ) : null}
         </section>
 
-        {retryError ? <ErrorLine message={retryError} onRetry={() => void retryWrong()} /> : null}
+        {retryError ? <ErrorLine message={retryError} /> : null}
       </div>
 
       <div className="fixed-bar z-30">

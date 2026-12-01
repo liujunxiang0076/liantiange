@@ -37,6 +37,7 @@ const groupSchema = z.object({
   mode: z.enum(['sequential', 'random', 'special', 'wrong', 'favorite']),
   passageId: z.string().min(1).optional(),
   limit: z.number().int().min(1).max(MAX_PAGE_SIZE).optional(),
+  questionId: z.string().min(1).optional(),
   excludeRecent: z.boolean().optional(),
 });
 
@@ -63,7 +64,14 @@ practiceRoutes.post('/groups', async (c) => {
 
   if (body.mode === 'wrong') {
     origin = 'wrong';
-    questionIds = wrongBookDb.listPendingIds(userId, limit, body.subjectId);
+    if (body.questionId) {
+      if (questionsDb.getRow(body.questionId)?.subject_id !== body.subjectId) {
+        throw new AppError('INVALID_INPUT', '该科目中找不到此题');
+      }
+      questionIds = [body.questionId];
+    } else {
+      questionIds = wrongBookDb.listPendingIds(userId, limit, body.subjectId);
+    }
   } else if (body.mode === 'favorite') {
     origin = 'practice';
     questionIds = favoritesDb.listIds(userId, limit, body.subjectId);
